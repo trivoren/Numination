@@ -1,0 +1,85 @@
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+
+export const metadata = {
+  title: "Términos — Numination AI",
+  description: "Términos y condiciones de uso de Numination AI.",
+};
+
+export default function TerminosPage() {
+  return (
+    <main className="relative">
+      <Navbar />
+      <article className="mx-auto max-w-3xl px-4 pb-24 pt-32 sm:px-6 sm:pt-40">
+        <p className="mb-3 text-[11px] uppercase tracking-[0.2em] text-white/40">
+          Legal
+        </p>
+        <h1 className="text-[36px] font-semibold leading-tight tracking-tight text-white sm:text-[48px]">
+          Términos y Condiciones
+        </h1>
+        <p className="mt-3 text-[13px] text-white/40">
+          Última actualización: {new Date().toLocaleDateString("es-CO")}
+        </p>
+
+        <div className="prose prose-invert mt-10 max-w-none space-y-6 text-[14.5px] leading-relaxed text-white/60">
+          <p>
+            Al usar Numination aceptas los siguientes términos. Si no estás de
+            acuerdo, te pedimos no utilizar el servicio.
+          </p>
+
+          <h2 className="pt-4 text-[18px] font-medium text-white">
+            1. Uso del servicio
+          </h2>
+          <p>
+            Numination es una plataforma de IA y workspace para resolver
+            problemas, desarrollar ideas y organizar trabajo. Te comprometes a
+            usarla de forma lícita y respetuosa.
+          </p>
+
+          <h2 className="pt-4 text-[18px] font-medium text-white">
+            2. Cuenta
+          </h2>
+          <p>
+            Eres responsable de mantener la seguridad de tu cuenta y de toda
+            actividad realizada desde ella.
+          </p>
+
+          <h2 className="pt-4 text-[18px] font-medium text-white">
+            3. Contenido
+          </h2>
+          <p>
+            Conservas la propiedad del contenido que creas. Nos otorgas el
+            permiso mínimo necesario para operar el servicio (procesar,
+            almacenar y mostrar tu contenido dentro de Numination).
+          </p>
+
+          <h2 className="pt-4 text-[18px] font-medium text-white">
+            4. Limitaciones
+          </h2>
+          <p>
+            Numination se ofrece &ldquo;tal cual&rdquo;. Estamos construyendo
+            activamente el producto y algunas funciones pueden cambiar o estar
+            en desarrollo.
+          </p>
+
+          <h2 className="pt-4 text-[18px] font-medium text-white">
+            5. Créditos y pagos
+          </h2>
+          <p>
+            Los sistemas de créditos y recargas que se incorporen estarán
+            sujetos a términos adicionales que se comunicarán en el momento.
+          </p>
+
+          <h2 className="pt-4 text-[18px] font-medium text-white">
+            6. Cambios
+          </h2>
+          <p>
+            Estos términos pueden actualizarse. Los cambios importantes se
+            comunicarán dentro del servicio.
+          </p>
+        </div>
+      </article>
+      <Footer />
+    </main>
+  );
+}

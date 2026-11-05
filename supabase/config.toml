@@ -1,0 +1,7 @@
+project_id = "whxqciwphwgzcshejpty"
+
+[functions.api]
+verify_jwt = false
+
+[functions.numination-updater]
+verify_jwt = true

@@ -1,0 +1,19 @@
+{
+  "name": "@numination/coder",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.117.2",
+    "simple-icons": "^16.36.0"
+  },
+  "devDependencies": {
+    "typescript": "^5",
+    "vite": "latest"
+  }
+}

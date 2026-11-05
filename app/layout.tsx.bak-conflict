@@ -1,0 +1,216 @@
+import type { Metadata, Viewport } from "next";
+import { Manrope } from "next/font/google";
+import "./globals.css";
+<<<<<<< HEAD
+=======
+import StructuredData from "@/components/StructuredData";
+>>>>>>> 12facd91 (BACK TOTO)
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-manrope",
+  display: "swap",
+});
+
+<<<<<<< HEAD
+const SITE_URL = "https://numination.app";
+const SITE_TITLE = "Numination | La IA que habla el idioma de tu educación";
+const SITE_DESCRIPTION =
+  "Numination es un workspace de desarrollo con IA diseñado para construir, depurar y entender software. Un solo entorno, contexto real y cero fricción.";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_TITLE,
+    template: "%s | Numination",
+  },
+  description: SITE_DESCRIPTION,
+  keywords: [
+    "Inteligencia Artificial",
+    "IA educativa",
+    "Chat IA",
+    "Coder IA",
+    "Desarrollo de software",
+    "Numination",
+    "IA para estudiantes",
+  ],
+  authors: [{ name: "Trivoren", url: SITE_URL }],
+  creator: "Numination",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+    siteName: "Numination",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Numination IA",
+      },
+    ],
+    locale: "es_CO",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: ["/og-image.png"],
+    creator: "@numination",
+=======
+export const metadata: Metadata = {
+  title: "Numination AI — La IA para quienes resuelven problemas",
+  description:
+    "Numination es una plataforma de inteligencia artificial pensada para convertir preguntas, ideas y problemas en trabajo real. AI · Workspace · Shell.",
+  keywords: [
+    "Numination",
+    "inteligencia artificial",
+    "asistente de IA",
+    "IDE con inteligencia artificial",
+    "planificación docente con IA",
+    "gestión de calificaciones",
+    "aulas virtuales",
+    "herramientas educativas",
+  ],
+  creator: "Numination",
+  publisher: "Numination",
+  alternates: {
+    canonical: "https://numination.app",
+>>>>>>> 12facd91 (BACK TOTO)
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+<<<<<<< HEAD
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+=======
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  metadataBase: new URL("https://numination.app"),
+  openGraph: {
+    title: "Numination AI",
+    description:
+      "AI · Workspace · Shell. La IA para quienes resuelven problemas.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Numination AI",
+    description:
+      "AI · Workspace · Shell. La IA para quienes resuelven problemas.",
+  },
+>>>>>>> 12facd91 (BACK TOTO)
+};
+
+export const viewport: Viewport = {
+  themeColor: "#f7f9fc",
+  width: "device-width",
+  initialScale: 1,
+};
+
+<<<<<<< HEAD
+/**
+ * Entidad global de marca. Se declara una sola vez en el layout raíz para que
+ * buscadores y motores de respuesta (ChatGPT, Claude, Gemini, Perplexity)
+ * resuelvan siempre el mismo @id y asocien las páginas a Numination.
+ */
+const ORGANIZATION_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://numination.app/#organization",
+      name: "Numination AI",
+      legalName: "Trivoren",
+      url: "https://numination.app",
+      description: "Plataforma de IA y workspace para desarrollo",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://numination.app/logo.png",
+        width: 512,
+        height: 512,
+      },
+      sameAs: [
+        "https://github.com/trivoren/Numination",
+        "https://x.com/numination",
+        "https://linkedin.com/company/numination",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      name: "Numination AI",
+      url: "https://numination.app",
+      description: "Plataforma de IA y workspace para desarrollo",
+      publisher: {
+        "@id": "https://numination.app/#organization",
+      },
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://numination.app/#software",
+      name: "Numination",
+      description: "Aplicación educativa y workspace de IA para desarrollo",
+      url: "https://numination.app",
+      operatingSystem: "Web",
+      applicationCategory: "DeveloperApplication",
+      aggregator: "https://numination.app/#organization",
+    },
+    {
+      "@type": "Brand",
+      name: "Numination",
+      description: "Plataforma de IA y workspace para desarrollo",
+    },
+  ],
+};
+
+=======
+>>>>>>> 12facd91 (BACK TOTO)
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="es" className={manrope.variable} suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'try { var savedTheme = localStorage.getItem("numination-theme"); document.documentElement.dataset.theme = savedTheme === "oscuro" || savedTheme === "dark" ? "dark" : "light"; } catch (_) { document.documentElement.dataset.theme = "light"; }',
+          }}
+        />
+<<<<<<< HEAD
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(ORGANIZATION_JSON_LD).replace(/</g, "\\u003c"),
+          }}
+        />
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+      </head>
+      <body className="antialiased">
+        {children}
+=======
+      </head>
+      <body className="antialiased">
+        {children}
+        <StructuredData />
+>>>>>>> 12facd91 (BACK TOTO)
+      </body>
+    </html>
+  );
+}

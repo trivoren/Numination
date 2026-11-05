@@ -1,0 +1,130 @@
+.status-shell {
+  min-height: 100vh;
+  background: var(--nm-page);
+  color: var(--nm-text);
+}
+
+.status-header {
+  height: 64px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--nm-border);
+}
+
+.status-brand {
+  color: inherit;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.status-header span {
+  opacity: .7;
+  font-size: 13px;
+}
+
+.status-content {
+  width: min(760px, 90%);
+  margin: 90px auto;
+}
+
+.status-eyebrow {
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.status-content h1 {
+  font-size: clamp(32px, 5vw, 48px);
+  letter-spacing: -2px;
+  margin: 12px 0;
+}
+
+.status-description {
+  opacity: .7;
+  line-height: 1.7;
+}
+
+.status-card {
+  margin-top: 35px;
+  padding: 24px;
+  border: 1px solid var(--nm-border);
+  border-radius: 16px;
+  background: var(--nm-surface);
+}
+
+.status-card-heading,
+.status-metadata {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.status-card-heading p {
+  opacity: .65;
+  font-size: 12px;
+}
+
+.status-indicator {
+  padding: 7px 11px;
+  border: 1px solid var(--nm-border);
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.status-indicator.is-online {
+  color: #16a34a;
+  border-color: #16a34a55;
+}
+
+.status-indicator.is-offline {
+  color: #dc2626;
+  border-color: #dc262655;
+}
+
+.status-divider {
+  height: 1px;
+  background: var(--nm-border);
+  margin: 22px 0;
+}
+
+.status-metadata {
+  margin: 12px 0;
+  font-size: 13px;
+}
+
+.status-metadata span {
+  opacity: .65;
+}
+
+.status-error {
+  font-size: 13px;
+  color: #dc2626;
+}
+
+.status-refresh {
+  margin-top: 20px;
+  border: 0;
+  border-radius: 9px;
+  padding: 11px 16px;
+  color: #fff;
+  background: #2563eb;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.status-refresh:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.status-note {
+  margin-top: 17px;
+  font-size: 12px;
+  opacity: .6;
+  line-height: 1.7;
+}

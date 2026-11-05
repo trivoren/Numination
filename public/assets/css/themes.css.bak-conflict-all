@@ -1,0 +1,131 @@
+<<<<<<< HEAD
+/**
+ * AppPalette exacta — lib/core/theme.dart (kraqinc/Numination)
+ * Default post-login: blanco
+ */
+:root,
+[data-theme="gray"],
+[data-theme="blanco"],
+[data-theme="light"] {
+  --bg: #ececec;
+  --surface: #ffffff;
+  --surface-alt: #f0f0f0;
+  --text-primary: #000000;
+  --text-secondary: #8a8a8a;
+  --border: #d8d8d8;
+  --accent: #1e88c7;
+  --danger: #ff7282;
+  --is-dark: 0;
+}
+
+[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-alt: #f4f4f4;
+  --text-primary: #000000;
+  --text-secondary: #6b6b6b;
+  --border: #e2e2e2;
+  --accent: #1e88c7;
+  --danger: #ff7282;
+  --is-dark: 0;
+}
+
+[data-theme="dark"],
+[data-theme="oscuro"] {
+  --bg: #121212;
+  --surface: #1e1e1e;
+  --surface-alt: #262626;
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0a0;
+  --border: #333333;
+  --accent: #6ed7ff;
+  --danger: #ff7282;
+  --is-dark: 1;
+}
+
+[data-theme="midnight"] {
+  --bg: #05070d;
+  --surface: #0b0f1a;
+  --surface-alt: #12182a;
+  --text-primary: #ffffff;
+  --text-secondary: #8892a8;
+  --border: #20263a;
+  --accent: #2563eb;
+  --danger: #ff7282;
+  --is-dark: 1;
+}
+
+/* Auth wizard (AuthScreen) — fijo, no sigue el tema de la app */
+.auth-app {
+  --auth-bg: #f7f9f8;
+  --auth-navy: #16325c;
+  --auth-ink: #111111;
+  --auth-muted: #8a8a8a;
+  --auth-line: #d4d4d4;
+}
+=======
+/**
+ * AppPalette exacta — lib/core/theme.dart (kraqinc/Numination)
+ * Default post-login: blanco
+ */
+:root,
+[data-theme="gray"],
+[data-theme="blanco"],
+[data-theme="light"] {
+  --bg: #ececec;
+  --surface: #ffffff;
+  --surface-alt: #f0f0f0;
+  --text-primary: #000000;
+  --text-secondary: #8a8a8a;
+  --border: #d8d8d8;
+  --accent: #1e88c7;
+  --danger: #ff7282;
+  --is-dark: 0;
+}
+
+[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-alt: #f4f4f4;
+  --text-primary: #000000;
+  --text-secondary: #6b6b6b;
+  --border: #e2e2e2;
+  --accent: #1e88c7;
+  --danger: #ff7282;
+  --is-dark: 0;
+}
+
+[data-theme="dark"],
+[data-theme="oscuro"] {
+  --bg: #121212;
+  --surface: #1e1e1e;
+  --surface-alt: #262626;
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0a0;
+  --border: #333333;
+  --accent: #6ed7ff;
+  --danger: #ff7282;
+  --is-dark: 1;
+}
+
+[data-theme="midnight"] {
+  --bg: #05070d;
+  --surface: #0b0f1a;
+  --surface-alt: #12182a;
+  --text-primary: #ffffff;
+  --text-secondary: #8892a8;
+  --border: #20263a;
+  --accent: #2563eb;
+  --danger: #ff7282;
+  --is-dark: 1;
+}
+
+/* Auth wizard (AuthScreen) — fijo, no sigue el tema de la app */
+.auth-app {
+  --auth-bg: #f7f9f8;
+  --auth-navy: #16325c;
+  --auth-ink: #111111;
+  --auth-muted: #8a8a8a;
+  --auth-line: #d4d4d4;
+}
+>>>>>>> 12facd91 (BACK TOTO)

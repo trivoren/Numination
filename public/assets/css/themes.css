@@ -1,0 +1,104 @@
+/**
+ * AppPalette exacta — lib/core/theme.dart (kraqinc/Numination)
+ * Default post-login: blanco
+ */
+:root,
+[data-theme="gray"],
+[data-theme="blanco"],
+[data-theme="light"] {
+  --bg: #ececec;
+  --surface: #ffffff;
+  --surface-alt: #f0f0f0;
+  --text-primary: #000000;
+  --text-secondary: #8a8a8a;
+  --border: #d8d8d8;
+  --accent: #1e88c7;
+  --danger: #ff7282;
+  --is-dark: 0;
+}
+
+[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-alt: #f4f4f4;
+  --text-primary: #000000;
+  --text-secondary: #6b6b6b;
+  --border: #e2e2e2;
+  --accent: #1e88c7;
+  --danger: #ff7282;
+  --is-dark: 0;
+}
+
+[data-theme="dark"],
+[data-theme="oscuro"] {
+  --bg: #121212;
+  --surface: #1e1e1e;
+  --surface-alt: #262626;
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0a0;
+  --border: #333333;
+  --accent: #6ed7ff;
+  --danger: #ff7282;
+  --is-dark: 1;
+}
+
+[data-theme="midnight"] {
+  --bg: #05070d;
+  --surface: #0b0f1a;
+  --surface-alt: #12182a;
+  --text-primary: #ffffff;
+  --text-secondary: #8892a8;
+  --border: #20263a;
+  --accent: #2563eb;
+  --danger: #ff7282;
+  --is-dark: 1;
+}
+
+/* Auth wizard (AuthScreen) — fijo, no sigue el tema de la app */
+.auth-app {
+  --auth-bg: #f7f9f8;
+  --auth-navy: #16325c;
+  --auth-ink: #111111;
+  --auth-muted: #8a8a8a;
+  --auth-line: #d4d4d4;
+}
+
+
+[data-theme="medianoche"] {
+  color-scheme: dark;
+  --bg: #05070d;
+  --surface: #0b0f1a;
+  --surface-alt: #12182a;
+  --text-primary: #f1f5ff;
+  --text-secondary: #aab4ca;
+  --border: #20263a;
+  --accent: #3b82f6;
+  --danger: #fb7185;
+  --is-dark: 1;
+}
+
+[data-theme="gris"] {
+  color-scheme: dark;
+  --bg: #17181c;
+  --surface: #202228;
+  --surface-alt: #292c33;
+  --text-primary: #f3f4f6;
+  --text-secondary: #b0b4bd;
+  --border: #383c45;
+  --accent: #60a5fa;
+  --danger: #fb7185;
+  --is-dark: 1;
+}
+
+[data-theme="morado"] {
+  color-scheme: dark;
+  --bg: #100d18;
+  --surface: #181326;
+  --surface-alt: #211a32;
+  --text-primary: #f5f0ff;
+  --text-secondary: #c1b5d6;
+  --border: #382b4f;
+  --accent: #a78bfa;
+  --danger: #fb7185;
+  --is-dark: 1;
+}

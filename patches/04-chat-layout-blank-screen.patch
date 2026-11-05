@@ -1,0 +1,98 @@
+--- a/public/chat.html
++++ b/public/chat.html
+@@ -11,12 +11,10 @@
+   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+   <script src="/assets/js/escritura.js"></script>
+   <script src="/assets/js/thoughts-ui.js"></script>
+-  
+-</head>
+ 
+   <style>
+     /* ═══════════════════════════════════════════════════════════════
+-       SISTEMA DE TEMAS (Exactos a las capturas)
++       TEMA FIJO DEL CHAT
+        ═══════════════════════════════════════════════════════════════ */
+     [data-theme="blanco"] {
+       --bg: #ffffff;
+@@ -33,55 +31,6 @@
+       --switch-active: #1877f2;
+       --shadow: 0 4px 12px rgba(0,0,0,0.05);
+     }
+-
+-    [data-theme="gris"] {
+-      --bg: #f0f1f3;
+-      --bg-soft: #e8eaed;
+-      --bg-hover: #dde0e5;
+-      --text: #050505;
+-      --text-sub: #65676b;
+-      --border: #d2d6dd;
+-      --accent: #1877f2;
+-      --accent-soft: #e7f3ff;
+-      --danger: #dc2626;
+-      --success: #16a34a;
+-      --switch-bg: #ccc;
+-      --switch-active: #1877f2;
+-      --shadow: 0 4px 12px rgba(0,0,0,0.08);
+-    }
+-
+-    [data-theme="oscuro"] {
+-      --bg: #0a0a0c;
+-      --bg-soft: #141416;
+-      --bg-hover: #1e1e22;
+-      --text: #f4f4f5;
+-      --text-sub: #a1a1aa;
+-      --border: #26262c;
+-      --accent: #3b82f6;
+-      --accent-soft: rgba(59,130,246,0.15);
+-      --danger: #ef4444;
+-      --success: #10b981;
+-      --switch-bg: #3f3f46;
+-      --switch-active: #3b82f6;
+-      --shadow: 0 4px 20px rgba(0,0,0,0.5);
+-    }
+-
+-    [data-theme="medianoche"] {
+-      --bg: #0f1116;
+-      --bg-soft: #181b22;
+-      --bg-hover: #20242d;
+-      --text: #f0f2f5;
+-      --text-sub: #8b919b;
+-      --border: #2a2f3a;
+-      --accent: #4090ff;
+-      --accent-soft: rgba(64,144,255,0.15);
+-      --danger: #ff5555;
+-      --success: #4dff88;
+-      --switch-bg: #3a4150;
+-      --switch-active: #4090ff;
+-      --shadow: 0 4px 20px rgba(0,0,0,0.4);
+-    }
+-
+     * {
+       box-sizing: border-box;
+       margin: 0;
+@@ -326,16 +275,6 @@
+     .credits-label { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+     .credits-amount { font-size: 64px; font-weight: 800; line-height: 1; margin-bottom: 12px; }
+     .credits-desc { font-size: 14px; color: var(--text-sub); }
+-
+-    .theme-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+-    .theme-card { display: flex; align-items: center; gap: 16px; padding: 16px; border: 1px solid var(--border); border-radius: 16px; cursor: pointer; }
+-    .theme-card.is-active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+-    .theme-preview { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); }
+-    .theme-dot { width: 16px; height: 16px; border-radius: 50%; background: var(--accent); }
+-    .theme-name { flex: 1; font-weight: 600; font-size: 16px; }
+-    .theme-check { color: var(--accent); display: none; }
+-    .theme-card.is-active .theme-check { display: block; }
+-
+     @media (min-width: 769px) {
+       .menu-btn { display: none; }
+       .sidebar { transform: none !important; }
+@@ -551,8 +490,6 @@
+           Nuevo Chat
+         </button>
+       </div>
+-
+-      </div>
+     </aside>
+ 
+     <!-- MAIN AREA -->

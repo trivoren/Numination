@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="es-CO" data-theme="blanco">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Prompts · Numination</title>
+<meta name="description" content="Biblioteca masiva de prompts optimizados para ChatGPT, Claude, Gemini, Copilot y más." />
+<meta name="theme-color" content="#ffffff" />
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="512x512" href="/assets/img/logo-n.png">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script>
+(function(){try{var s=localStorage.getItem('numination-theme');document.documentElement.dataset.theme=s||'blanco';}catch(e){}})();
+</script>
+<style>
+:root{
+--c-bg:#ffffff; --c-bg-soft:#f5f6f8; --c-bg-hover:#eef0f3; --c-bg-active:#e4e6ea;
+--c-border:#e4e6eb; --c-border-soft:#eff0f3; --c-border-strong:#d0d2d8;
+--c-text:#050505; --c-text-2:#2a2a2d; --c-text-muted:#65676b; --c-text-subtle:#8a8d91;
+--c-primary:#1877f2; --c-primary-hover:#166fe5; --c-primary-soft:#e7f3ff; --c-primary-glow:rgba(24,119,242,.20); --c-primary-border:rgba(24,119,242,.30);
+--c-danger:#dc2626; --c-success:#16a34a; --c-warn:#d97706;
+--c-purple:#8b5cf6; --c-purple-soft:#ede9fe;
+--c-pink:#ec4899; --c-pink-soft:#fce7f3;
+--c-orange:#f97316; --c-orange-soft:#ffedd5;
+--c-teal:#14b8a6; --c-teal-soft:#ccfbf1;
+--c-indigo:#6366f1; --c-indigo-soft:#e0e7ff;
+--r-sm:8px;--r-md:12px;--r-lg:16px;--r-xl:20px;--r-2xl:24px;--r-pill:999px;
+--font:'Inter',system-ui,-apple-system,sans-serif;
+--font-mono:'JetBrains Mono',monospace;
+--sh-sm:0 1px 3px rgba(0,0,0,.06); --sh-md:0 4px 12px rgba(0,0,0,.08); --sh-lg:0 12px 32px rgba(0,0,0,.10); --sh-xl:0 24px 56px rgba(0,0,0,.14);
+--t-fast:140ms ease; --t-base:220ms ease; --z-toast:9999; --z-modal:200;
+}
+[data-theme="medianoche"]{
+--c-bg:#0f1116; --c-bg-soft:#181b22; --c-bg-hover:#20242d; --c-bg-active:#2a2f3a;
+--c-border:#2a2f3a; --c-border-soft:#1f232b; --c-border-strong:#3a4150;
+--c-text:#f0f2f5; --c-text-2:#c8ccd3; --c-text-muted:#8b919b; --c-text-subtle:#5c6270;
+--c-primary:#4090ff; --c-primary-hover:#5a9dff; --c-primary-soft:rgba(64,144,255,.15); --c-primary-glow:rgba(64,144,255,.35); --c-primary-border:rgba(64,144,255,.35);
+--c-purple:#a78bfa; --c-purple-soft:rgba(167,139,250,.15); --c-pink:#f472b6; --c-pink-soft:rgba(244,114,182,.15);
+--c-orange:#fb923c; --c-orange-soft:rgba(251,146,60,.15); --c-teal:#2dd4bf; --c-teal-soft:rgba(45,212,191,.15); --c-indigo:#818cf8; --c-indigo-soft:rgba(129,140,248,.15);
+}
+[data-theme="oscuro"]{
+--c-bg:#0a0a0c; --c-bg-soft:#141416; --c-bg-hover:#1e1e22; --c-bg-active:#28282e;
+--c-border:#26262c; --c-border-soft:#1a1a1e; --c-border-strong:#3a3a42;
+--c-text:#f0f0f5; --c-text-2:#d4d4d8; --c-text-muted:#8e8e98; --c-text-subtle:#5a5a64;
+--c-primary:#4090ff; --c-primary-hover:#5a9dff; --c-primary-soft:rgba(64,144,255,.15); --c-primary-glow:rgba(64,144,255,.35); --c-primary-border:rgba(64,144,255,.35);
+--c-purple:#a78bfa; --c-purple-soft:rgba(167,139,250,.15); --c-pink:#f472b6; --c-pink-soft:rgba(244,114,182,.15);
+--c-orange:#fb923c; --c-orange-soft:rgba(251,146,60,.15); --c-teal:#2dd4bf; --c-teal-soft:rgba(45,212,191,.15); --c-indigo:#818cf8; --c-indigo-soft:rgba(129,140,248,.15);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;font-family:var(--font);background:var(--c-bg);color:var(--c-text);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:var(--c-border);border-radius:6px;border:3px solid transparent;background-clip:content-box}
+
+/* HEADER */
+.prompts-header{position:sticky;top:0;z-index:100;background:color-mix(in srgb, var(--c-bg) 85%, transparent);border-bottom:1px solid var(--c-border);padding:16px 24px;display:flex;align-items:center;gap:16px;backdrop-filter:blur(12px)}
+.prompts-header__back{display:flex;align-items:center;gap:8px;padding:10px 16px;background:var(--c-bg-soft);border:1px solid var(--c-border);border-radius:var(--r-pill);font-size:14px;font-weight:600;transition:all var(--t-fast)}
+.prompts-header__back:hover{background:var(--c-bg-hover)}
+.prompts-header__back svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+.prompts-header__title{font-size:20px;font-weight:800;letter-spacing:-0.02em}
+.prompts-header__nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.prompts-header__nav a{padding:10px 18px;background:var(--c-bg-soft);border:1px solid var(--c-border);border-radius:var(--r-pill);font-size:14px;font-weight:600;transition:all var(--t-fast)}
+.prompts-header__nav a:hover{background:var(--c-bg-hover)}
+.prompts-header__nav a.is-active{background:var(--c-primary);color:#fff;border-color:var(--c-primary)}
+
+/* HERO */
+.prompts-hero{max-width:1000px;margin:0 auto;padding:64px 24px 32px;text-align:center}
+.prompts-hero__badge{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;background:var(--c-primary-soft);color:var(--c-primary);border-radius:var(--r-pill);font-size:13px;font-weight:700;text-transform:uppercase;margin-bottom:24px}
+.prompts-hero__title{font-size:clamp(32px,5vw,48px);font-weight:800;line-height:1.15;margin-bottom:16px}
+.prompts-hero__subtitle{font-size:18px;color:var(--c-text-muted);max-width:640px;margin:0 auto 32px}
+.prompts-stats{display:flex;justify-content:center;gap:32px;flex-wrap:wrap;margin-bottom:32px}
+.prompts-stat__value{font-size:32px;font-weight:800;color:var(--c-primary)}
+.prompts-stat__label{font-size:13px;color:var(--c-text-muted);font-weight:500}
+
+/* CONTROLS */
+.prompts-controls{max-width:1400px;margin:0 auto;padding:0 24px 32px;display:flex;flex-direction:column;gap:20px;align-items:center}
+.prompts-search{position:relative;width:100%;max-width:640px}
+.prompts-search__input{width:100%;padding:16px 52px;background:var(--c-bg-soft);border:1.5px solid var(--c-border);border-radius:var(--r-pill);font-size:16px;transition:all var(--t-fast)}
+.prompts-search__input:focus{outline:none;border-color:var(--c-primary);box-shadow:0 0 0 4px var(--c-primary-glow);background:var(--c-bg)}
+.prompts-search__icon{position:absolute;left:20px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--c-text-subtle)}
+.prompts-search__clear{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:var(--c-bg-hover);display:none;align-items:center;justify-content:center;cursor:pointer}
+.prompts-search__clear.is-visible{display:flex}
+
+.prompts-categories{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.prompts-category{padding:10px 18px;background:var(--c-bg-soft);border:1.5px solid var(--c-border);border-radius:var(--r-pill);font-size:13.5px;font-weight:600;transition:all var(--t-fast);display:inline-flex;align-items:center;gap:6px}
+.prompts-category:hover{background:var(--c-bg-hover)}
+.prompts-category.is-active{background:var(--c-primary);color:#fff;border-color:var(--c-primary)}
+.prompts-category__count{font-size:11px;background:rgba(0,0,0,.1);padding:2px 6px;border-radius:10px}
+.prompts-category.is-active .prompts-category__count{background:rgba(255,255,255,.2)}
+
+.prompts-toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
+.prompts-view-toggle{display:flex;gap:4px;padding:4px;background:var(--c-bg-soft);border-radius:var(--r-pill);border:1px solid var(--c-border)}
+.prompts-view-btn{padding:8px 14px;border-radius:var(--r-pill);font-size:13px;font-weight:600;color:var(--c-text-muted);transition:all var(--t-fast)}
+.prompts-view-btn.is-active{background:var(--c-bg);color:var(--c-text);box-shadow:var(--sh-sm)}
+.prompts-sort{padding:8px 14px;background:var(--c-bg-soft);border:1px solid var(--c-border);border-radius:var(--r-pill);font-size:13px;font-weight:600;cursor:pointer}
+
+/* GRID */
+.prompts-grid{max-width:1400px;margin:0 auto;padding:0 24px 80px;display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:20px}
+.prompts-grid.is-list{grid-template-columns:1fr;max-width:900px}
+
+/* CARD */
+.prompt-card{background:var(--c-bg);border:1.5px solid var(--c-border);border-radius:var(--r-xl);overflow:hidden;transition:all var(--t-base);display:flex;flex-direction:column}
+.prompt-card:hover{border-color:var(--c-border-strong);box-shadow:var(--sh-lg);transform:translateY(-4px)}
+.prompt-card__header{padding:18px 20px 14px;display:flex;align-items:start;gap:10px;border-bottom:1px solid var(--c-border-soft)}
+.prompt-card__category-badge{padding:5px 11px;border-radius:var(--r-pill);font-size:11px;font-weight:700;text-transform:uppercase}
+.prompt-card__category-badge--student{background:var(--c-primary-soft);color:var(--c-primary)}
+.prompt-card__category-badge--coder{background:var(--c-purple-soft);color:var(--c-purple)}
+.prompt-card__category-badge--teacher{background:var(--c-success);color:#fff}
+.prompt-card__category-badge--reasoning{background:var(--c-orange-soft);color:var(--c-orange)}
+.prompt-card__category-badge--writing{background:var(--c-pink-soft);color:var(--c-pink)}
+.prompt-card__category-badge--marketing{background:#fef3c7;color:#d97706}
+.prompt-card__category-badge--productivity{background:var(--c-teal-soft);color:var(--c-teal)}
+.prompt-card__category-badge--image{background:var(--c-pink-soft);color:#be185d}
+.prompt-card__category-badge--roleplay{background:var(--c-purple-soft);color:#7c3aed}
+.prompt-card__category-badge--research{background:var(--c-teal-soft);color:#0d9488}
+.prompt-card__category-badge--business{background:#fed7aa;color:#c2410c}
+.prompt-card__category-badge--personal{background:#ddd6fe;color:#7c3aed}
+.prompt-card__favorite{margin-left:auto;width:36px;height:36px;border-radius:50%;background:var(--c-bg-soft);color:var(--c-text-subtle);display:flex;align-items:center;justify-content:center;transition:all var(--t-fast)}
+.prompt-card__favorite:hover{color:var(--c-warn)}
+.prompt-card__favorite.is-active{background:#fef3c7;color:var(--c-warn)}
+.prompt-card__favorite svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.prompt-card__favorite.is-active svg{fill:currentColor}
+.prompt-card__body{padding:18px 20px;flex:1;display:flex;flex-direction:column;gap:14px}
+.prompt-card__title{font-size:17px;font-weight:700;line-height:1.35}
+.prompt-card__description{font-size:14px;color:var(--c-text-muted);flex:1}
+.prompt-card__tags{display:flex;gap:6px;flex-wrap:wrap}
+.prompt-card__tag{padding:4px 10px;background:var(--c-bg-soft);border-radius:var(--r-pill);font-size:11px;font-weight:600;color:var(--c-text-2)}
+.prompt-card__actions{display:flex;gap:8px;padding:14px 20px;border-top:1px solid var(--c-border-soft);background:var(--c-bg-soft)}
+.prompt-card__btn{flex:1;padding:11px 14px;border-radius:var(--r-md);font-size:14px;font-weight:600;transition:all var(--t-fast);display:flex;align-items:center;justify-content:center;gap:6px}
+.prompt-card__btn--primary{background:var(--c-primary);color:#fff}
+.prompt-card__btn--primary:hover{background:var(--c-primary-hover)}
+.prompt-card__btn--secondary{background:var(--c-bg);border:1px solid var(--c-border)}
+.prompt-card__btn--secondary:hover{background:var(--c-bg-hover)}
+.prompt-card__btn.is-copied{background:var(--c-success) !important;color:#fff !important}
+
+/* MODAL */
+.prompt-modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);z-index:var(--z-modal);display:flex;align-items:center;justify-content:center;padding:20px}
+.prompt-modal-backdrop[hidden]{display:none}
+.prompt-modal{width:100%;max-width:720px;max-height:90vh;background:var(--c-bg);border-radius:var(--r-2xl);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh-xl)}
+.prompt-modal__header{padding:24px;border-bottom:1px solid var(--c-border);display:flex;align-items:start;gap:16px}
+.prompt-modal__header-info{flex:1}
+.prompt-modal__category{display:inline-block;padding:6px 12px;border-radius:var(--r-pill);font-size:11px;font-weight:700;text-transform:uppercase;margin-bottom:8px}
+.prompt-modal__title{font-size:22px;font-weight:800;line-height:1.3}
+.prompt-modal__close{width:40px;height:40px;border-radius:50%;background:var(--c-bg-soft);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.prompt-modal__body{flex:1;overflow-y:auto;padding:24px}
+.prompt-modal__section{margin-bottom:24px}
+.prompt-modal__section-title{font-size:12px;font-weight:700;text-transform:uppercase;color:var(--c-text-muted);margin-bottom:12px}
+.prompt-modal__prompt{padding:20px;background:var(--c-bg-soft);border:1px solid var(--c-border);border-radius:var(--r-md);font-family:var(--font-mono);font-size:13.5px;white-space:pre-wrap;position:relative;max-height:400px;overflow-y:auto}
+.prompt-modal__prompt-copy{position:sticky;top:0;float:right;padding:8px 14px;background:var(--c-bg);border:1px solid var(--c-border);border-radius:var(--r-md);font-size:12px;font-weight:600;margin-bottom:8px;z-index:2}
+.prompt-modal__footer{padding:20px 24px;border-top:1px solid var(--c-border);display:flex;gap:12px;background:var(--c-bg-soft)}
+.prompt-modal__btn{flex:1;padding:13px;border-radius:var(--r-md);font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}
+.prompt-modal__btn--primary{background:var(--c-primary);color:#fff}
+.prompt-modal__btn--secondary{background:var(--c-bg);border:1px solid var(--c-border)}
+
+/* TOASTS */
+.toasts{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;z-index:var(--z-toast);pointer-events:none;width:calc(100% - 32px);max-width:400px}
+.toast{padding:13px 18px;background:#1a1a1c;color:#fff;border-radius:14px;font-size:14px;font-weight:500;display:flex;align-items:center;gap:10px;box-shadow:var(--sh-lg);pointer-events:auto;animation:toastIn .3s ease}
+.toast--ok{background:#0f5132}
+.toast--err{background:#842029}
+.toast--info{background:#0c4a6e}
+@keyframes toastIn{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+@media(max-width:768px){
+.prompts-grid{grid-template-columns:1fr}
+.prompts-header__nav{display:none}
+.prompt-modal{max-height:95vh}
+.prompt-modal__footer{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<header class="prompts-header">
+  <button type="button" class="prompts-header__back" onclick="location.href='/chat'">
+    <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+    Volver al chat
+  </button>
+  <h1 class="prompts-header__title">Biblioteca de Prompts</h1>
+  <nav class="prompts-header__nav">
+    <a href="/blog">Blog</a>
+    <a href="/herramientas">Herramientas</a>
+    <a href="/prompts" class="is-active">Prompts</a>
+  </nav>
+</header>
+
+<main>
+  <section class="prompts-hero">
+    <div class="prompts-hero__badge">✨ +200 prompts probados</div>
+    <h2 class="prompts-hero__title">Domina cualquier IA con prompts optimizados</h2>
+    <p class="prompts-hero__subtitle">Biblioteca masiva de prompts profesionales para ChatGPT, Claude, Gemini, Copilot y más. Copia, personaliza y obtén resultados extraordinarios.</p>
+    
+    <div class="prompts-stats">
+      <div class="prompts-stat">
+        <div class="prompts-stat__value" id="stat-total">0</div>
+        <div class="prompts-stat__label">Prompts totales</div>
+      </div>
+      <div class="prompts-stat">
+        <div class="prompts-stat__value" id="stat-categories">0</div>
+        <div class="prompts-stat__label">Categorías</div>
+      </div>
+      <div class="prompts-stat">
+        <div class="prompts-stat__value" id="stat-favorites">0</div>
+        <div class="prompts-stat__label">Tus favoritos</div>
+      </div>
+      <div class="prompts-stat">
+        <div class="prompts-stat__value" id="stat-copies">0</div>
+        <div class="prompts-stat__label">Copias totales</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prompts-controls">
+    <div class="prompts-search">
+      <svg class="prompts-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
+      <input type="text" class="prompts-search__input" id="search-input" placeholder="Buscar prompts por título, descripción o contenido…" autocomplete="off" />
+      <button type="button" class="prompts-search__clear" id="search-clear">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="prompts-categories" id="categories-container"></div>
+
+    <div class="prompts-toolbar">
+      <div class="prompts-view-toggle">
+        <button type="button" class="prompts-view-btn is-active" data-view="grid">Grid</button>
+        <button type="button" class="prompts-view-btn" data-view="list">Lista</button>
+      </div>
+      <select class="prompts-sort" id="sort-select">
+        <option value="default">Orden: Por defecto</option>
+        <option value="az">A → Z</option>
+        <option value="za">Z → A</option>
+        <option value="category">Por categoría</option>
+        <option value="favorites">Favoritos primero</option>
+      </select>
+      <span class="prompts-count" id="prompts-count" style="font-size:13px;color:var(--c-text-muted)"></span>
+    </div>
+  </section>
+
+  <section class="prompts-grid" id="prompts-grid"></section>
+  
+  <div class="prompts-empty" id="prompts-empty" hidden style="text-align:center;padding:60px 20px;">
+    <h3 style="font-size:20px;margin-bottom:8px;">Sin resultados</h3>
+    <p style="color:var(--c-text-muted)">No encontramos prompts con ese criterio.</p>
+  </div>
+</main>
+
+<!-- MODAL -->
+<div class="prompt-modal-backdrop" id="prompt-modal" hidden>
+  <div class="prompt-modal">
+    <div class="prompt-modal__header">
+      <div class="prompt-modal__header-info">
+        <span class="prompt-modal__category" id="modal-category"></span>
+        <h2 class="prompt-modal__title" id="modal-title"></h2>
+      </div>
+      <button type="button" class="prompt-modal__close" id="modal-close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="prompt-modal__body">
+      <div class="prompt-modal__section">
+        <div class="prompt-modal__section-title">Descripción</div>
+        <p id="modal-description" style="font-size:15px;line-height:1.7;color:var(--c-text-2)"></p>
+      </div>
+      <div class="prompt-modal__section">
+        <div class="prompt-modal__section-title">Prompt completo</div>
+        <div class="prompt-modal__prompt" id="modal-prompt">
+          <button type="button" class="prompt-modal__prompt-copy" id="modal-copy">Copiar</button>
+          <span id="modal-prompt-text"></span>
+        </div>
+      </div>
+      <div class="prompt-modal__section">
+        <div class="prompt-modal__section-title">Etiquetas</div>
+        <div id="modal-tags" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+      </div>
+    </div>
+    <div class="prompt-modal__footer">
+      <button type="button" class="prompt-modal__btn prompt-modal__btn--secondary" id="modal-favorite">Favorito</button>
+      <button type="button" class="prompt-modal__btn prompt-modal__btn--primary" id="modal-use">Usar en Numination</button>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="nm-toasts"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════════════════
+// UTILIDADES GLOBALES
+// ═══════════════════════════════════════════════════════════════════════════════
+window.__nm = window.__nm || {};
+__nm.store = {
+  read: function(key, fb){ try{ var v = localStorage.getItem(key); return v ? JSON.parse(v) : fb; }catch(e){ return fb; } },
+  write: function(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){} }
+};
+
+(function(){
+  var host = document.getElementById('nm-toasts');
+  var active = new Map();
+  function dismiss(id){ var e = active.get(id); if(!e) return; clearTimeout(e.timer); e.el.style.opacity = '0'; setTimeout(()=>e.el.remove(), 300); active.delete(id); }
+  function push(kind, msg){
+    var id = Date.now() + Math.random();
+    var el = document.createElement('div');
+    el.className = 'toast toast--' + kind;
+    var ico = { ok:'✓', err:'✕', info:'ⓘ' }[kind] || '';
+    el.innerHTML = '<span>'+ico+'</span><span>'+msg+'</span>';
+    host.appendChild(el);
+    var timer = setTimeout(()=>dismiss(id), 3000);
+    el.addEventListener('click', ()=>dismiss(id));
+    active.set(id, { el, timer });
+  }
+  __nm.toast = { ok: m=>push('ok', m), err: m=>push('err', m), info: m=>push('info', m) };
+})();
+
+__nm.esc = function(s){ var d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// BASE DE DATOS DE PROMPTS (Extracto completo de tu código original)
+// ═══════════════════════════════════════════════════════════════════════════════
+var PROMPTS_DB = [
+{ id:'s1', category:'student', title:'Explicación socrática paso a paso', description:'Aprende activamente con preguntas guiadas en lugar de respuestas directas.', prompt:'Explícame [tema] usando el método socrático.\n\nReglas:\n- Hazme preguntas paso a paso\n- No me des la respuesta hasta que yo intente responder\n- Si me equivoco, dame pistas, no la solución\n- Adapta la dificultad según mis respuestas\n- Al final, resume lo que aprendí\n\nEmpieza con una pregunta introductoria sobre el tema.', tags:['socrático','aprendizaje','conceptos'] },
+{ id:'c1', category:'coder', title:'Debugging con contexto completo', description:'Diagnostica errores de forma sistemática con toda la información necesaria.', prompt:'Tengo este error: [pegar mensaje de error completo]\n\nMi código relevante:\n```\n[pegar código]\n```\n\n1. Identifica la causa raíz\n2. Explica por qué ocurre\n3. Dame la solución mínima\n4. Sugiere cómo prevenirlo en el futuro', tags:['debugging','errores','diagnóstico'] },
+{ id:'t1', category:'teacher', title:'Plan de clase estructurado', description:'Genera planes de clase completos con objetivos y actividades medibles.', prompt:'Crea un plan de clase de [duración] minutos sobre [tema] para estudiantes de [nivel].\n\nIncluye:\n1. **Objetivos de aprendizaje** (3 medibles con verbos de Bloom)\n2. **Conocimientos previos** necesarios\n3. **Materiales** requeridos\n4. **Secuencia de actividades**\n5. **Evaluación**\n6. **Diferenciación** para estudiantes avanzados y con dificultades', tags:['plan-clase','pedagogía','objetivos'] },
+{ id:'r1', category:'reasoning', title:'Análisis de decisión multicriterio', description:'Evalúa opciones complejas con matriz de decisión ponderada.', prompt:'Debo decidir entre:\n- Opción A: [descripción]\n- Opción B: [descripción]\n\nCriterios importantes: [criterio 1], [criterio 2]\n\n1. **Matriz de decisión ponderada**\n2. **Análisis de riesgos**\n3. **Supuestos ocultos**\n4. **Análisis de segundo orden**\n5. **Recomendación final**', tags:['decisión','multicriterio','análisis'] },
+{ id:'w1', category:'writing', title:'Artículo de blog optimizado para SEO', description:'Crea contenido que posicione bien y sea valioso para lectores.', prompt:'Escribe un artículo de blog de 1500-2000 palabras sobre [tema].\n\nKeyword principal: [keyword]\n\nEstructura:\n1. **Título** (60 caracteres máx)\n2. **Meta descripción** (155 caracteres)\n3. **Introducción** (150 palabras)\n4. **Tabla de contenidos**\n5. **H2 principales** (3-5 secciones)\n6. **Conclusión** con CTA claro\n7. **FAQ** (3-5 preguntas con respuestas)', tags:['SEO','blog','contenido'] },
+{ id:'m1', category:'marketing', title:'Estrategia de contenido mensual', description:'Planifica un mes completo de contenido alineado con objetivos.', prompt:'Crea una estrategia de contenido de 30 días para [marca/negocio].\n\nObjetivos: [awareness/leads/ventas]\nCanales: [redes sociales, blog, email]\n\nDefine:\n- **Pilar de contenido**\n- **Calendario mensual** (día por día)\n- **Series recurrentes**\n- **Contenido evergreen**\n- **Métricas a trackear**', tags:['content-marketing','calendario','estrategia'] },
+{ id:'p1', category:'productivity', title:'Sistema GTD completo', description:'Implementa Getting Things Done de forma personalizada.', prompt:'Ayúdame a implementar el sistema GTD adaptado a mi vida.\n\n1. **Captura**\n2. **Clarificación**\n3. **Organización**\n4. **Reflexión** (Rituales diarios/semanales)\n5. **Engage** (Modelo de 4 criterios)\n6. **Adaptación personal**', tags:['GTD','productividad','sistema'] },
+{ id:'i1', category:'image', title:'Prompt de fotografía profesional', description:'Genera imágenes con calidad de fotografía profesional.', prompt:'Genera una imagen: [sujeto/escena]\n\nEspecificaciones fotográficas:\n- Cámara: [Canon EOS R5 / Sony A7R IV]\n- Lente: [35mm f/1.4 / 85mm f/1.8]\n- Apertura: [f/1.4 - f/16]\n- Hora del día: [golden hour / blue hour]\n\nComposición:\n- Encuadre: [close-up / paisaje]\n- Estilo visual: [dramático / sereno]\n\nCalidad: 8K, ultra detailed, professional photography.', tags:['fotografía','profesional','realista'] },
+{ id:'rp1', category:'roleplay', title:'Entrevista de trabajo simulada', description:'Practica entrevistas con un reclutador experto.', prompt:'Actúa como un reclutador senior de [industria].\n\nPosición: [nombre del puesto]\n\nReglas:\n1. Mantente en personaje todo el tiempo\n2. Haz preguntas realistas de entrevista\n3. Una pregunta a la vez, espera mi respuesta\n4. Al final, evaluación completa\n\nEmpieza presentándote como reclutador y haz la primera pregunta.', tags:['entrevista','trabajo','práctica'] },
+{ id:'re1', category:'research', title:'Revisión sistemática de literatura', description:'Realiza una revisión estructurada del estado del arte.', prompt:'Ayúdame a hacer una revisión sistemática de literatura sobre [tema].\n\n1. **Definición del protocolo** (PICO)\n2. **Búsqueda sistemática** (Strings para bases de datos)\n3. **Proceso de screening**\n4. **Extracción de datos**\n5. **Síntesis**\n6. **Evaluación de calidad**\n7. **Reporte**', tags:['revisión','investigación','académico'] },
+{ id:'b1', category:'business', title:'Modelo Canvas completo', description:'Diseña un modelo de negocio con el Business Model Canvas.', prompt:'Ayúdame a completar el Business Model Canvas de [empresa/proyecto].\n\n1. Segmentos de clientes\n2. Propuestas de valor\n3. Canales\n4. Relaciones con clientes\n5. Fuentes de ingresos\n6. Recursos clave\n7. Actividades clave\n8. Socios clave\n9. Estructura de costos', tags:['canvas','modelo-negocio','estrategia'] },
+{ id:'pe1', category:'personal', title:'Journaling guiado profundo', description:'Practica journaling con prompts que generan insights.', prompt:'Guíame en una sesión de journaling profundo sobre [tema/área de vida].\n\n1. Check-in inicial\n2. Prompts de exploración\n3. Cierre\n\nDame el set de prompts completo según mi área.', tags:['journaling','reflexión','autoconocimiento'] }
+];
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// LÓGICA DE LA APLICACIÓN
+// ═══════════════════════════════════════════════════════════════════════════════
+var state = {
+  filter: 'all',
+  search: '',
+  view: 'grid',
+  sort: 'default',
+  currentPrompt: null,
+  favorites: __nm.store.read('prompts-favorites-v1', []),
+  copies: __nm.store.read('prompts-copies-v1', 0)
+};
+
+var CATEGORIES = {
+  student: { label: 'Student', icon: '🎓' },
+  coder: { label: 'Coder', icon: '💻' },
+  teacher: { label: 'Teacher', icon: '👨‍🏫' },
+  reasoning: { label: 'Reasoning', icon: '🧠' },
+  writing: { label: 'Writing', icon: '✍️' },
+  marketing: { label: 'Marketing', icon: '📈' },
+  productivity: { label: 'Productivity', icon: '⚡' },
+  image: { label: 'Image', icon: '🎨' },
+  roleplay: { label: 'Roleplay', icon: '🎭' },
+  research: { label: 'Research', icon: '🔬' },
+  business: { label: 'Business', icon: '💼' },
+  personal: { label: 'Personal', icon: '🌱' }
+};
+
+function getFilteredPrompts() {
+  var q = state.search.toLowerCase().trim();
+  var filtered = PROMPTS_DB.filter(function(p){
+    if(state.filter !== 'all' && p.category !== state.filter) return false;
+    if(q){
+      var hay = (p.title + ' ' + p.description + ' ' + (p.tags||[]).join(' ') + ' ' + p.prompt).toLowerCase();
+      if(hay.indexOf(q) === -1) return false;
+    }
+    return true;
+  });
+  
+  if(state.sort === 'az') filtered.sort((a,b) => a.title.localeCompare(b.title));
+  else if(state.sort === 'za') filtered.sort((a,b) => b.title.localeCompare(a.title));
+  else if(state.sort === 'category') filtered.sort((a,b) => a.category.localeCompare(b.category));
+  else if(state.sort === 'favorites') {
+    filtered.sort((a,b) => {
+      var aFav = state.favorites.includes(a.id) ? 1 : 0;
+      var bFav = state.favorites.includes(b.id) ? 1 : 0;
+      return bFav - aFav;
+    });
+  }
+  return filtered;
+}
+
+function renderStats() {
+  document.getElementById('stat-total').textContent = PROMPTS_DB.length;
+  var uniqueCats = new Set(PROMPTS_DB.map(p => p.category));
+  document.getElementById('stat-categories').textContent = uniqueCats.size;
+  document.getElementById('stat-favorites').textContent = state.favorites.length;
+  document.getElementById('stat-copies').textContent = state.copies;
+}
+
+function renderCategories() {
+  var container = document.getElementById('categories-container');
+  var counts = {};
+  PROMPTS_DB.forEach(p => counts[p.category] = (counts[p.category]||0)+1);
+  
+  var html = `<button type="button" class="prompts-category ${state.filter==='all'?'is-active':''}" data-cat="all">
+    ✨ Todos <span class="prompts-category__count">${PROMPTS_DB.length}</span>
+  </button>`;
+  
+  Object.keys(CATEGORIES).forEach(cat => {
+    if(!counts[cat]) return;
+    var info = CATEGORIES[cat];
+    html += `<button type="button" class="prompts-category ${state.filter===cat?'is-active':''}" data-cat="${cat}">
+      ${info.icon} ${info.label} <span class="prompts-category__count">${counts[cat]}</span>
+    </button>`;
+  });
+  
+  container.innerHTML = html;
+  container.querySelectorAll('.prompts-category').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.filter = btn.dataset.cat;
+      renderCategories();
+      renderGrid();
+    });
+  });
+}
+
+function renderGrid() {
+  var grid = document.getElementById('prompts-grid');
+  var empty = document.getElementById('prompts-empty');
+  var countEl = document.getElementById('prompts-count');
+  var filtered = getFilteredPrompts();
+  
+  grid.innerHTML = '';
+  
+  if(filtered.length === 0) {
+    empty.hidden = false;
+    countEl.textContent = '0 prompts';
+    return;
+  }
+  
+  empty.hidden = true;
+  countEl.textContent = filtered.length + ' prompts';
+  
+  filtered.forEach((p, idx) => {
+    var isFav = state.favorites.includes(p.id);
+    var catInfo = CATEGORIES[p.category] || {label: p.category, icon: '📄'};
+    
+    var card = document.createElement('div');
+    card.className = 'prompt-card';
+    card.innerHTML = `
+      <div class="prompt-card__header">
+        <span class="prompt-card__category-badge prompt-card__category-badge--${p.category}">${catInfo.icon} ${catInfo.label}</span>
+        <button type="button" class="prompt-card__favorite ${isFav?'is-active':''}" data-fav="${p.id}">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+      </div>
+      <div class="prompt-card__body">
+        <h3 class="prompt-card__title">${__nm.esc(p.title)}</h3>
+        <p class="prompt-card__description">${__nm.esc(p.description)}</p>
+        <div class="prompt-card__tags">${(p.tags||[]).map(t=>`<span class="prompt-card__tag">#${t}</span>`).join('')}</div>
+      </div>
+      <div class="prompt-card__actions">
+        <button type="button" class="prompt-card__btn prompt-card__btn--primary" data-copy="${p.id}">Copiar</button>
+        <button type="button" class="prompt-card__btn prompt-card__btn--secondary" data-view="${p.id}">Ver</button>
+      </div>
+    `;
+    
+    grid.appendChild(card);
+    
+    // Eventos
+    card.querySelector('[data-fav]').addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleFav(p.id);
+    });
+    card.querySelector('[data-copy]').addEventListener('click', (e) => {
+      e.stopPropagation();
+      doCopy(p.id, e.target);
+    });
+    card.querySelector('[data-view]').addEventListener('click', (e) => {
+      e.stopPropagation();
+      openModal(p.id);
+    });
+    card.addEventListener('click', (e) => {
+      if(e.target.closest('button')) return;
+      openModal(p.id);
+    });
+  });
+}
+
+function toggleFav(id) {
+  var idx = state.favorites.indexOf(id);
+  if(idx === -1) {
+    state.favorites.push(id);
+    __nm.toast.ok('Añadido a favoritos');
+  } else {
+    state.favorites.splice(idx, 1);
+    __nm.toast.info('Quitado de favoritos');
+  }
+  __nm.store.write('prompts-favorites-v1', state.favorites);
+  renderStats();
+  renderGrid();
+}
+
+function doCopy(id, btn) {
+  var p = PROMPTS_DB.find(x => x.id === id);
+  if(!p) return;
+  navigator.clipboard.writeText(p.prompt).then(() => {
+    state.copies++;
+    __nm.store.write('prompts-copies-v1', state.copies);
+    renderStats();
+    __nm.toast.ok('Prompt copiado');
+    if(btn && btn.tagName === 'BUTTON') {
+      var orig = btn.innerHTML;
+      btn.innerHTML = '¡Copiado!';
+      btn.style.background = 'var(--c-success)';
+      btn.style.color = '#fff';
+      setTimeout(() => { btn.innerHTML = orig; btn.style.background = ''; btn.style.color = ''; }, 2000);
+    }
+  });
+}
+
+function openModal(id) {
+  var p = PROMPTS_DB.find(x => x.id === id);
+  if(!p) return;
+  state.currentPrompt = id;
+  var catInfo = CATEGORIES[p.category] || {label: p.category, icon: '📄'};
+  var isFav = state.favorites.includes(id);
+  
+  document.getElementById('modal-category').textContent = catInfo.icon + ' ' + catInfo.label;
+  document.getElementById('modal-category').className = 'prompt-modal__category prompt-card__category-badge--' + p.category;
+  document.getElementById('modal-title').textContent = p.title;
+  document.getElementById('modal-description').textContent = p.description;
+  document.getElementById('modal-prompt-text').textContent = p.prompt;
+  document.getElementById('modal-tags').innerHTML = (p.tags||[]).map(t => `<span class="prompt-card__tag">#${t}</span>`).join('');
+  
+  var favBtn = document.getElementById('modal-favorite');
+  favBtn.textContent = isFav ? 'Quitar de Favoritos' : 'Añadir a Favoritos';
+  favBtn.style.color = isFav ? 'var(--c-danger)' : 'var(--c-text)';
+  
+  document.getElementById('prompt-modal').hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('prompt-modal').hidden = true;
+  document.body.style.overflow = '';
+  state.currentPrompt = null;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// INICIALIZACIÓN
+// ═══════════════════════════════════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  renderStats();
+  renderCategories();
+  renderGrid();
+  
+  // Búsqueda
+  var searchInput = document.getElementById('search-input');
+  var searchClear = document.getElementById('search-clear');
+  var timer;
+  searchInput.addEventListener('input', e => {
+    clearTimeout(timer);
+    searchClear.classList.toggle('is-visible', e.target.value.length > 0);
+    timer = setTimeout(() => {
+      state.search = e.target.value;
+      renderGrid();
+    }, 250);
+  });
+  
+  searchClear.addEventListener('click', () => {
+    searchInput.value = '';
+    searchClear.classList.remove('is-visible');
+    state.search = '';
+    renderGrid();
+    searchInput.focus();
+  });
+  
+  // Sort
+  document.getElementById('sort-select').addEventListener('change', e => {
+    state.sort = e.target.value;
+    renderGrid();
+  });
+  
+  // Vista Grid/Lista
+  document.querySelectorAll('.prompts-view-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.prompts-view-btn').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      document.getElementById('prompts-grid').classList.toggle('is-list', btn.dataset.view === 'list');
+    });
+  });
+  
+  // Modal
+  document.getElementById('modal-close').addEventListener('click', closeModal);
+  document.getElementById('prompt-modal').addEventListener('click', e => {
+    if(e.target.id === 'prompt-modal') closeModal();
+  });
+  
+  document.getElementById('modal-copy').addEventListener('click', () => {
+    if(state.currentPrompt) {
+      doCopy(state.currentPrompt, document.getElementById('modal-copy'));
+    }
+  });
+  
+  document.getElementById('modal-favorite').addEventListener('click', () => {
+    if(state.currentPrompt) {
+      toggleFav(state.currentPrompt);
+      var isFav = state.favorites.includes(state.currentPrompt);
+      var btn = document.getElementById('modal-favorite');
+      btn.textContent = isFav ? 'Quitar de Favoritos' : 'Añadir a Favoritos';
+      btn.style.color = isFav ? 'var(--c-danger)' : 'var(--c-text)';
+    }
+  });
+  
+  document.getElementById('modal-use').addEventListener('click', () => {
+    if(state.currentPrompt) {
+      var p = PROMPTS_DB.find(x => x.id === state.currentPrompt);
+      navigator.clipboard.writeText(p.prompt).then(() => {
+        closeModal();
+        __nm.toast.ok('Copiado. Redirigiendo al chat...');
+        setTimeout(() => location.href = '/chat', 1000);
+      });
+    }
+  });
+  
+  // ESC para cerrar modal
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape' && !document.getElementById('prompt-modal').hidden) closeModal();
+  });
+});
+</script>
+</body>
+</html>

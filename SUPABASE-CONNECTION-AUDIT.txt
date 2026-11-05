@@ -1,0 +1,59 @@
+NUMINATION — AUDITORÍA DE CONEXIÓN SUPABASE
+Fecha: 2026-11-01T08:41:20
+
+
+===== next.config.ts =====
+Tamaño: 892 bytes
+Configuración de rewrites:
+  { source: "/chat", destination: "/chat.html" },
+  { source: "/auth/login", destination: "/login.html" },
+  const apiOrigin = process.env.NEXT_DEV_API_ORIGIN || "http://127.0.0.1:8080";
+  source: "/api/:path*",
+  destination: `${apiOrigin}/api/:path*`,
+
+===== public/chat.html =====
+Tamaño: 90179 bytes
+Rutas API encontradas:
+  /api/auth/logout
+  /api/auth/me
+  /api/chat/stream
+  /api/chats
+  /api/chats/${chatId}
+  /api/credits/reward-ad
+  /api/memory
+
+===== public/assets/js/config.js =====
+Tamaño: 2048 bytes
+  const SUPABASE_URL = 'https://whxqciwphwgzcshejpty.supabase.co';
+  const API_BASE_URL = SUPABASE_URL + '/functions/v1/api';
+  const UPDATER_BASE_URL = SUPABASE_URL + '/functions/v1/numination-updater';
+  supabaseUrl: SUPABASE_URL,
+  apiBaseUrl: API_BASE_URL,
+
+===== public/assets/js/api.js =====
+Tamaño: 8681 bytes
+  function uri(path) {
+  return CFG.apiBaseUrl.replace(/\/+$/, '') + (path.startsWith('/') ? path : '/' + path);
+  async function request(method, path, body, opts) {
+
+===== public/assets/js/auth.js =====
+Tamaño: 6212 bytes
+  if (!lib || typeof lib.createClient !== 'function') {
+  supabase = lib.createClient(CFG.supabaseUrl, CFG.supabasePublishableKey, {
+  location.replace(CFG.postLoginPath || '/chat');
+  async function signInWithOAuth(provider) {
+  const result = await client.auth.signInWithOAuth({
+  signInWithOAuth: signInWithOAuth,
+
+===== public/assets/js/auth-callback.js =====
+Tamaño: 20114 bytes
+  return readMeta('supabase-url');
+  return readMeta('supabase-publishable-key');
+  return !!(global.supabase && typeof global.supabase.createClient === 'function');
+  return global.supabase.createClient(url, key, {
+
+===== public/login.html =====
+Tamaño: 12823 bytes
+  <meta name="supabase-publishable-key" content="sb_publishable_mrKTw0QGiuikjTb6SY0Hgg_Nak0QLk7" />
+  <meta name="supabase-url" content="https://whxqciwphwgzcshejpty.supabase.co" />
+  await Auth.signInWithOAuth(provider);

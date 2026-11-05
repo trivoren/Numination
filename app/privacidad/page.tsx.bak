@@ -1,0 +1,89 @@
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+
+export const metadata = {
+  title: "Privacidad — Numination AI",
+  description: "Política de privacidad de Numination AI.",
+};
+
+export default function PrivacidadPage() {
+  return (
+    <main className="relative">
+      <Navbar />
+      <article className="mx-auto max-w-3xl px-4 pb-24 pt-32 sm:px-6 sm:pt-40">
+        <p className="mb-3 text-[11px] uppercase tracking-[0.2em] text-white/40">
+          Legal
+        </p>
+        <h1 className="text-[36px] font-semibold leading-tight tracking-tight text-white sm:text-[48px]">
+          Política de Privacidad
+        </h1>
+        <p className="mt-3 text-[13px] text-white/40">
+          Última actualización: {new Date().toLocaleDateString("es-CO")}
+        </p>
+
+        <div className="prose prose-invert mt-10 max-w-none space-y-6 text-[14.5px] leading-relaxed text-white/60">
+          <p>
+            En Numination tomamos en serio la privacidad de tu información.
+            Esta política describe qué datos recolectamos, cómo los usamos y
+            qué control tienes sobre ellos.
+          </p>
+
+          <h2 className="pt-4 text-[18px] font-medium text-white">
+            1. Información que recolectamos
+          </h2>
+          <p>
+            Recolectamos la información mínima necesaria para operar el
+            servicio: datos de cuenta (correo, nombre de usuario), contenido
+            que creas dentro del workspace (chats, proyectos, archivos) y datos
+            técnicos básicos para el funcionamiento (logs, sesiones).
+          </p>
+
+          <h2 className="pt-4 text-[18px] font-medium text-white">
+            2. Cómo usamos tu información
+          </h2>
+          <p>
+            Tu información se usa exclusivamente para operar, mantener y
+            mejorar Numination. No vendemos tus datos a terceros. No usamos tu
+            contenido para fines publicitarios.
+          </p>
+
+          <h2 className="pt-4 text-[18px] font-medium text-white">
+            3. Almacenamiento
+          </h2>
+          <p>
+            Los datos se almacenan en infraestructura de Supabase con cifrado
+            en tránsito y en reposo. El acceso interno está restringido a
+            quienes necesitan operar el servicio.
+          </p>
+
+          <h2 className="pt-4 text-[18px] font-medium text-white">
+            4. Tus derechos
+          </h2>
+          <p>
+            Puedes solicitar acceso, corrección o eliminación de tu
+            información en cualquier momento escribiendo al equipo de
+            Numination.
+          </p>
+
+          <h2 className="pt-4 text-[18px] font-medium text-white">
+            5. Cambios
+          </h2>
+          <p>
+            Esta política puede actualizarse a medida que el producto
+            evoluciona. Los cambios importantes se comunicarán dentro del
+            servicio.
+          </p>
+
+          <h2 className="pt-4 text-[18px] font-medium text-white">
+            6. Contacto
+          </h2>
+          <p>
+            Para consultas sobre privacidad, escríbenos a través del
+            repositorio oficial en GitHub.
+          </p>
+        </div>
+      </article>
+      <Footer />
+    </main>
+  );
+}

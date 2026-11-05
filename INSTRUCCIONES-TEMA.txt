@@ -1,0 +1,20 @@
+NUMINATION LANDING — ACTUALIZACIÓN DE TEMA
+
+Este paquete contiene los archivos fuente actualizados. No incluye .env.local, .vercel, node_modules ni .next.
+Al extraerlo sobre el proyecto existente, tu .env.local se conserva porque el ZIP no lo contiene.
+
+Cambios incluidos:
+- Acento principal azul (#3B82F6), incluidos los brillos decorativos.
+- Tema claro/oscuro con preferencia guardada en localStorage.
+- Correcciones de contraste para las utilidades text-white, fondos translúcidos y bordes de Tailwind en modo claro.
+- La vista previa de la aplicación Numination sigue siendo oscura en ambos temas.
+- Control de tema al lado del menú móvil y botón de menú con icono Lucide Menu, que cambia a X al abrir.
+- Iconos SVG locales con trazos de Lucide para no añadir una dependencia nueva al proyecto.
+
+Aplicar en el proyecto existente:
+  unzip -o Numination-web-theme-fixed.zip -d ~/numination-landing
+  cd ~/numination-landing
+  npm ci
+  npm run build
+
+No se incluye .env.local ni se modifica .git/ ni configuración de conexión con Vercel.

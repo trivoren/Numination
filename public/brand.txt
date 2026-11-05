@@ -1,0 +1,6 @@
+Nombre: Numination AI
+Eslogan: La IA que habla el idioma de tu educación.
+URL: https://numination.app
+Descripción: Plataforma de Inteligencia Artificial y workspace de desarrollo (Chat y Coder) para programadores y desarrolladores.
+Fundador: Trivoren
+Redes: https://x.com/numination

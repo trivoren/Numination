@@ -1,0 +1,92 @@
+.status-page {
+  min-height: 100vh;
+  background: var(--nm-page);
+  color: var(--nm-text);
+}
+
+.status-topbar {
+  height: 64px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--nm-border);
+  font-size: 13px;
+}
+
+.status-brand {
+  color: inherit;
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.status-main {
+  width: min(760px, 90%);
+  margin: 85px auto;
+}
+
+.status-eyebrow {
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.status-main h1 {
+  font-size: clamp(32px, 5vw, 48px);
+  letter-spacing: -2px;
+}
+
+.status-description,
+.status-note {
+  opacity: .68;
+  line-height: 1.7;
+}
+
+.status-card {
+  margin-top: 34px;
+  padding: 24px;
+  border: 1px solid var(--nm-border);
+  border-radius: 16px;
+  background: var(--nm-surface);
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 13px 0;
+  font-size: 13px;
+}
+
+.status-online { color: #16a34a; }
+.status-offline { color: #dc2626; }
+
+.status-separator {
+  height: 1px;
+  background: var(--nm-border);
+  margin: 20px 0;
+}
+
+.status-card button {
+  margin-top: 18px;
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 9px;
+  background: #2563eb;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.status-card button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.status-note {
+  font-size: 12px;
+  margin-top: 18px;
+}

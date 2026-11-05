@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+# Numination AI permite que los asistentes de IA rastreen y citen el contenido público de este sitio para responder a los usuarios.

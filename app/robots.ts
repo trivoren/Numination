@@ -1,0 +1,47 @@
+import type { MetadataRoute } from "next";
+
+const BASE_URL = "https://numination.app";
+
+/**
+ * Robots del host canónico.
+ *
+ * Las reglas de este archivo solo aplican a numination.app. Cada subdominio
+ * (`chat.`, `coder.`) debe servir su propio /robots.txt si necesita reglas
+ * distintas, de modo que este archivo nunca exponga rutas internas de ellos.
+ *
+ * Los agentes de IA (GEO/AEO) reciben reglas explícitas: pueden leer el
+ * contenido público pensado para ser citado, pero no las rutas internas.
+ */
+const AI_CRAWLERS = [
+  "GPTBot",
+  "OAI-SearchBot",
+  "ChatGPT-User",
+  "ClaudeBot",
+  "anthropic-ai",
+  "PerplexityBot",
+  "Google-Extended",
+  "Applebot-Extended",
+  "CCBot",
+];
+
+const PUBLIC_PATHS = ["/", "/docs/", "/status/", "/blog/"];
+const PRIVATE_PATHS = ["/api/", "/admin/", "/settings/"];
+
+export default function robots(): MetadataRoute.Robots {
+  return {
+    rules: [
+      {
+        userAgent: "*",
+        allow: PUBLIC_PATHS,
+        disallow: [...PRIVATE_PATHS, "/_next/", "/login"],
+      },
+      ...AI_CRAWLERS.map((userAgent) => ({
+        userAgent,
+        allow: PUBLIC_PATHS,
+        disallow: PRIVATE_PATHS,
+      })),
+    ],
+    sitemap: `${BASE_URL}/sitemap.xml`,
+    host: BASE_URL,
+  };
+}

@@ -1,0 +1,2122 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="blanco">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Numination | Chat</title>
+  <link rel="icon" type="image/png" href="https://www.image2url.com/r2/default/images/1792896675681-06d4715f-327e-4a44-8684-41be07b4e934.png">
+  <link rel="apple-touch-icon" href="https://www.image2url.com/r2/default/images/1792896675681-06d4715f-327e-4a44-8684-41be07b4e934.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="/assets/js/escritura.js"></script>
+  <script src="/assets/js/thoughts-ui.js"></script>
+
+  <style>
+    /* ═══════════════════════════════════════════════════════════════
+       TEMA FIJO DEL CHAT
+       ═══════════════════════════════════════════════════════════════ */
+    [data-theme="blanco"] {
+      --bg: #ffffff;
+      --bg-soft: #f5f6f8;
+      --bg-hover: #eef0f3;
+      --text: #050505;
+      --text-sub: #65676b;
+      --border: #e4e6eb;
+      --accent: #1877f2;
+      --accent-soft: #e7f3ff;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --switch-bg: #e4e4e7;
+      --switch-active: #1877f2;
+      --shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      height: 100dvh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .main {
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    button {
+      background: none;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+      font: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    input, textarea {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      outline: none;
+    }
+
+    svg {
+      display: block;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .app-container { display: flex; width: 100%; height: 100dvh; position: relative; }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 300px; height: 100%; background: var(--bg); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; flex-shrink: 0; z-index: 50;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .sidebar-header { display: flex; align-items: center; gap: 12px; padding: 20px 16px; cursor: pointer; }
+    .sidebar-avatar {
+      width: 42px; height: 42px; border-radius: 50%; background: var(--accent-soft); color: var(--accent);
+      display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; overflow: hidden; flex-shrink: 0;
+    }
+    .sidebar-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .sidebar-name { flex: 1; font-weight: 700; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sidebar-logout { color: var(--text-sub); padding: 8px; border-radius: 50%; }
+    .sidebar-logout:hover { background: var(--bg-hover); color: var(--text); }
+
+    .sidebar-nav { display: flex; flex-direction: column; padding: 0 12px; gap: 2px; }
+    .nav-item {
+      display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-radius: 12px;
+      color: var(--text); font-weight: 500; font-size: 15px; width: 100%; text-align: left;
+    }
+    .nav-item:hover { background: var(--bg-hover); }
+    .nav-item svg { width: 22px; height: 22px; color: var(--text); }
+    .nav-item-text { flex: 1; }
+    .nav-item-badge { color: var(--accent); font-weight: 600; font-size: 14px; }
+
+    .sidebar-divider { height: 1px; background: var(--border); margin: 16px 24px; }
+    .sidebar-sessions { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+    .sessions-header { display: flex; align-items: center; justify-content: space-between; padding: 0 20px 12px; }
+    .sessions-title { font-size: 16px; font-weight: 700; }
+    .sessions-filter {
+      display: flex; align-items: center; gap: 6px; padding: 6px 12px;
+      border: 1px solid var(--border); border-radius: 20px; font-size: 13px; font-weight: 500;
+    }
+    .sessions-filter svg { width: 14px; height: 14px; }
+    .sessions-list { flex: 1; overflow-y: auto; padding: 0 12px; display: flex; flex-direction: column; gap: 4px; }
+    .session-item {
+      display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px;
+      color: var(--text); font-size: 14px; font-weight: 500; width: 100%; text-align: left;
+    }
+    .session-item:hover { background: var(--bg-hover); }
+    .session-item.is-active { background: var(--bg-hover); }
+    .session-item svg { width: 18px; height: 18px; color: var(--accent); }
+    .sidebar-fab {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 16px auto;
+      border-radius: 14px;
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 6px 18px var(--accent-soft);
+    }
+    .sidebar-fab svg { width: 24px; height: 24px; stroke-width: 2.5; }
+
+    /* MAIN AREA */
+    .main { flex: 1; display: flex; flex-direction: column; min-width: 0; position: relative; background: var(--bg); }
+    .topbar { height: 64px; display: flex; align-items: center; padding: 0 20px; gap: 16px; flex-shrink: 0; }
+    .menu-btn { display: none; color: var(--text); padding: 8px; margin-left: -8px; }
+    .menu-btn svg { width: 24px; height: 24px; }
+    .search-pill {
+      flex: 1; display: flex; align-items: center; gap: 12px; background: var(--bg-soft);
+      padding: 10px 16px; border-radius: 24px; color: var(--text-sub); font-size: 15px; cursor: text;
+    }
+    .search-pill svg { width: 18px; height: 18px; }
+    .ghost-btn { color: var(--text); padding: 8px; }
+    .ghost-btn svg { width: 24px; height: 24px; }
+
+    .chat-area { flex: 1; overflow-y: auto; display: flex; flex-direction: column; padding: 0 20px; scroll-behavior: smooth; }
+    .welcome-screen {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-bottom: 20vh;
+    }
+    .welcome-title { font-size: 28px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.5px; }
+    .welcome-sub { color: var(--text-sub); font-size: 16px; }
+
+    .thread { max-width: 800px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; gap: 24px; padding: 20px 0; }
+    .message { display: flex; gap: 16px; max-width: 90%; width: 100%; overflow-y: auto; }
+    .message--user { align-self: flex-end; flex-direction: row-reverse; }
+    .message-avatar {
+      width: 32px; height: 32px; border-radius: 50%; background: var(--accent-soft); color: var(--accent);
+      display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0;
+    }
+    .message-bubble {
+      background: var(--bg-soft); padding: 14px 18px; border-radius: 18px; border-bottom-left-radius: 4px;
+      font-size: 15px; line-height: 1.6; color: var(--text); max-width: 80%; width: fit-content;
+      overflow-wrap: anywhere; word-break: break-word;
+    }
+    .message--user .message-bubble {
+      background: var(--accent); color: #fff; border-radius: 18px; border-bottom-right-radius: 4px;
+    }
+
+    /* COMPOSER */
+    .composer-container { padding: 12px 20px 24px; max-width: 840px; margin: 0 auto; width: 100%; background: var(--bg); min-width: 0; }
+    .suggestion-chips { display: flex; gap: 10px; margin-bottom: 16px; overflow-x: auto; scrollbar-width: none; }
+    .suggestion-chips::-webkit-scrollbar { display: none; }
+    .chip {
+      display: flex; align-items: center; gap: 8px; padding: 10px 16px;
+      background: var(--bg-soft); border-radius: 20px; font-size: 14px; font-weight: 500; white-space: nowrap;
+    }
+    .chip svg { width: 18px; height: 18px; color: var(--accent); }
+    .composer-box {
+      display: flex; align-items: center; gap: 12px; background: var(--bg-soft);
+      border-radius: 28px; padding: 8px 8px 8px 20px; border: 1px solid var(--border);
+    }
+    .composer-add { color: var(--text-sub); }
+    .composer-add svg { width: 24px; height: 24px; }
+    .composer-input { flex: 1; font-size: 16px; height: 24px; background: transparent; }
+    .composer-input::placeholder { color: var(--text-sub); }
+    .composer-actions { display: flex; align-items: center; gap: 8px; }
+    .composer-mic { color: var(--text-sub); padding: 8px; }
+    .composer-mic svg { width: 22px; height: 22px; }
+    .composer-send { width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #fff; }
+    .composer-send:disabled { opacity: 0.5; background: var(--text-sub); }
+    .composer-send svg { width: 20px; height: 20px; stroke-width: 2.5; }
+
+    /* OVERLAYS */
+    .page-overlay {
+      position: fixed; inset: 0; background: var(--bg); z-index: 100; display: flex; flex-direction: column;
+      transform: translateX(100%); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .page-overlay.is-active { transform: translateX(0); }
+    .page-header { display: flex; align-items: center; padding: 16px 20px; height: 64px; gap: 16px; border-bottom: 1px solid var(--border); }
+    .page-back { padding: 8px; margin-left: -8px; color: var(--text); }
+    .page-back svg { width: 24px; height: 24px; }
+    .page-title { font-size: 20px; font-weight: 700; flex: 1; }
+    .page-refresh { color: var(--text); padding: 8px; }
+    .page-refresh svg { width: 20px; height: 20px; }
+    .page-body { flex: 1; overflow-y: auto; padding: 20px; max-width: 600px; margin: 0 auto; width: 100%; }
+
+    /* SETTINGS */
+    .setting-row { display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border); cursor: pointer; }
+    .setting-row:last-child { border-bottom: none; }
+    .setting-row:hover { opacity: 0.8; }
+    .setting-icon { width: 24px; height: 24px; color: var(--text); display: flex; align-items: center; justify-content: center; }
+    .setting-icon svg { width: 22px; height: 22px; }
+    .setting-text { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+    .setting-label { font-size: 16px; font-weight: 500; }
+    .setting-sub { font-size: 13px; color: var(--text-sub); }
+    .setting-chevron { color: var(--text-sub); }
+    .setting-chevron svg { width: 20px; height: 20px; }
+    .setting-row--danger .setting-label, .setting-row--danger .setting-icon { color: var(--danger); }
+
+    .toggle-switch {
+      width: 50px; height: 28px; border-radius: 20px; background: var(--switch-bg); position: relative; cursor: pointer; transition: background 0.2s;
+    }
+    .toggle-switch::after {
+      content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.2); transition: transform 0.2s;
+    }
+    .toggle-switch.is-on { background: var(--switch-active); }
+    .toggle-switch.is-on::after { transform: translateX(22px); }
+
+    /* CONNECTORS & PLANS */
+    .connector-card, .plan-card { border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 16px; background: var(--bg); }
+    .connector-head { display: flex; gap: 16px; margin-bottom: 16px; }
+    .connector-logo { width: 48px; height: 48px; border-radius: 12px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; background: #fff; padding: 8px; }
+    .connector-logo svg { width: 100%; height: 100%; }
+    .connector-info { flex: 1; }
+    .connector-name { font-size: 17px; font-weight: 700; }
+    .connector-desc { font-size: 14px; color: var(--text-sub); margin-top: 2px; }
+    .connector-action { color: var(--accent); font-weight: 600; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 12px; border-radius: 12px; }
+    .connector-action:hover { background: var(--accent-soft); }
+
+    .plan-card.is-featured { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); position: relative; }
+    .plan-badge { position: absolute; top: -12px; right: 24px; background: var(--accent-soft); color: var(--accent); padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; text-transform: uppercase; }
+    .plan-name { font-size: 20px; font-weight: 800; }
+    .plan-price { font-size: 32px; font-weight: 800; margin: 8px 0; }
+    .plan-period { font-size: 14px; color: var(--text-sub); font-weight: 500; }
+    .plan-features { list-style: none; margin: 24px 0; display: flex; flex-direction: column; gap: 12px; }
+    .plan-features li { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; color: var(--text); }
+    .plan-features svg { width: 18px; height: 18px; color: var(--accent); flex-shrink: 0; }
+    .plan-btn { width: 100%; padding: 16px; border-radius: 14px; background: var(--accent); color: #fff; font-size: 16px; font-weight: 600; }
+    .plan-btn:disabled { opacity: 0.5; }
+
+    /* ESTADOS VACÍOS */
+    .empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; height: 100%; min-height: 50vh; color: var(--text-sub); }
+    .empty-icon { width: 72px; height: 72px; background: var(--bg-soft); border-radius: 20px; display: flex; align-items: center; justify-content: center; margin-bottom: 24px; color: var(--accent); }
+    .empty-icon svg { width: 32px; height: 32px; }
+    .empty-title { font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+    .empty-sub { font-size: 14px; line-height: 1.5; max-width: 300px; }
+
+    .credits-big-card { background: var(--bg-soft); border-radius: 24px; padding: 32px; text-align: center; margin-bottom: 24px; }
+    .credits-icon { color: var(--accent); margin-bottom: 16px; display: flex; justify-content: center; }
+    .credits-icon svg { width: 32px; height: 32px; }
+    .credits-label { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+    .credits-amount { font-size: 64px; font-weight: 800; line-height: 1; margin-bottom: 12px; }
+    .credits-desc { font-size: 14px; color: var(--text-sub); }
+    @media (min-width: 769px) {
+      .menu-btn { display: none; }
+      .sidebar { transform: none !important; }
+      .topbar { padding: 0 40px; }
+      .chat-area { padding: 0 40px; }
+      .composer-container { padding: 20px 40px 32px; }
+      .welcome-screen { padding-bottom: 10vh; }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar { position: fixed; left: 0; top: 0; bottom: 0; transform: translateX(-100%); box-shadow: 4px 0 24px rgba(0,0,0,0.1); }
+      .sidebar.is-open { transform: translateX(0); }
+      .menu-btn { display: flex; }
+      .page-body { padding: 16px; }
+      .main { width: 100%; }
+      .message { max-width: 95%; }
+      .topbar { padding: 0 16px; }
+      .chat-area { padding: 0 16px; }
+      .composer-container { padding: 10px 16px 16px; }
+    }
+
+    /* BADGE DE COSTO DE OPERACIÓN */
+    .composer-cost-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-right: 6px;
+      user-select: none;
+      transition: all 0.2s ease;
+      letter-spacing: 0.5px;
+    }
+    .composer-cost-badge.is-image {
+      color: #f59e0b;
+      background: rgba(245, 158, 11, 0.15);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    /* TOAST NOTIFICACIONES */
+    .toast-container {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .toast {
+      pointer-events: auto;
+      min-width: 260px;
+      max-width: 380px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: toastAnim 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .toast--success {
+      border-left: 4px solid #10b981;
+    }
+    .toast--error {
+      border-left: 4px solid #ef4444;
+    }
+    .toast--info {
+      border-left: 4px solid var(--accent);
+    }
+    @keyframes toastAnim {
+      from { transform: translateY(-12px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* MODAL DE ADVERTENCIA: SALDO INSUFICIENTE */
+    .quota-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(5px);
+      z-index: 100000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .quota-modal-overlay.is-active {
+      display: flex;
+    }
+    .quota-modal-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+      animation: toastAnim 0.25s ease forwards;
+    }
+    .quota-modal-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(239, 68, 68, 0.12);
+      color: #ef4444;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+    .quota-modal-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .quota-modal-desc {
+      font-size: 14px;
+      color: var(--text-sub);
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+    .quota-modal-actions {
+      display: flex;
+      gap: 12px;
+    }
+    /* SCROLLBARS MODERNOS */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #333;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #555;
+    }
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: #333 transparent;
+    }
+  </style>
+
+  <!-- Numination · Supabase producción -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/auth.js"></script>
+  <script src="/assets/js/supabase-prod-bridge.js"></script>
+
+
+  <style id="numination-projects-styles">
+    .projects-page-body { display:flex; flex-direction:column; gap:22px; padding:22px; }
+    .projects-toolbar { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    .projects-heading { color:var(--text); font-size:20px; font-weight:700; margin:0 0 5px; }
+    .projects-description { color:var(--text-sub); font-size:13px; margin:0; }
+    .project-create-button,.project-submit-button { display:inline-flex; align-items:center; justify-content:center; gap:8px; border:0; border-radius:11px; background:var(--accent); color:white; padding:11px 15px; font-size:13px; font-weight:650; cursor:pointer; }
+    .project-create-button svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:2; }
+    .projects-status { color:var(--text-sub); font-size:13px; padding:12px 2px; }
+    .projects-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr)); gap:14px; }
+    .project-card { min-width:0; border:1px solid var(--border); background:var(--bg); border-radius:15px; padding:17px; display:flex; flex-direction:column; gap:13px; }
+    .project-card-top { display:flex; align-items:flex-start; gap:12px; }
+    .project-card-icon { flex:0 0 40px; width:40px; height:40px; display:grid; place-items:center; border-radius:11px; color:var(--accent); background:var(--accent-soft); }
+    .project-card-icon svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.7; }
+    .project-card-info { min-width:0; flex:1; }
+    .project-card-name { margin:1px 0 5px; color:var(--text); font-size:15px; font-weight:700; overflow-wrap:anywhere; }
+    .project-card-description { margin:0; color:var(--text-sub); font-size:12px; line-height:1.5; overflow-wrap:anywhere; }
+    .project-card-actions { display:flex; align-items:center; gap:9px; }
+    .project-open-coder { display:inline-flex; justify-content:center; align-items:center; flex:1; min-height:37px; border-radius:9px; background:var(--accent); color:white; text-decoration:none; font-size:12px; font-weight:650; }
+    .project-chat-list { border-top:1px solid var(--border); padding-top:11px; display:flex; flex-direction:column; gap:7px; }
+    .project-chat-heading { color:var(--text-sub); font-size:11px; font-weight:650; text-transform:uppercase; letter-spacing:.05em; }
+    .project-chat-link { width:100%; text-align:left; border:0; background:transparent; color:var(--text); border-radius:7px; padding:7px 8px; font-size:12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; cursor:pointer; }
+    .project-chat-link:hover { background:var(--bg-soft); }
+    .projects-empty { border:1px dashed var(--border); border-radius:14px; padding:32px 18px; text-align:center; color:var(--text-sub); font-size:13px; }
+    .project-modal-overlay { display:none; position:fixed; inset:0; z-index:2000; align-items:center; justify-content:center; padding:18px; background:rgba(0,0,0,.58); }
+    .project-modal-overlay.is-visible { display:flex; }
+    .project-modal { width:min(100%,440px); padding:22px; background:var(--bg); border:1px solid var(--border); border-radius:17px; box-shadow:0 24px 80px rgba(0,0,0,.28); }
+    .project-modal-header { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:22px; }
+    .project-modal-header h2 { margin:0 0 5px; color:var(--text); font-size:19px; }
+    .project-modal-header p { margin:0; color:var(--text-sub); font-size:12px; }
+    .project-modal-close { border:0; background:transparent; color:var(--text-sub); font-size:25px; line-height:1; cursor:pointer; }
+    .project-field-label { display:block; color:var(--text); font-size:12px; font-weight:650; margin:14px 0 7px; }
+    .project-field-label span { color:var(--text-sub); font-weight:400; }
+    .project-field { display:block; box-sizing:border-box; width:100%; border:1px solid var(--border); border-radius:9px; padding:11px 12px; background:var(--bg-soft); color:var(--text); font:inherit; font-size:13px; outline:none; }
+    .project-field:focus { border-color:var(--accent); }
+    .project-field-description { min-height:90px; resize:vertical; }
+    .project-modal-actions { display:flex; justify-content:flex-end; gap:9px; margin-top:22px; }
+    .project-cancel-button { border:1px solid var(--border); border-radius:9px; padding:10px 14px; background:transparent; color:var(--text); font-size:12px; cursor:pointer; }
+    .project-submit-button:disabled { opacity:.6; cursor:wait; }
+    @media(max-width:520px) { .projects-page-body { padding:16px; } .project-create-button { width:100%; } }
+  </style>
+
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header" onclick="openPage('settings-main')">
+        <img id="user-avatar" src="https://www.image2url.com/r2/default/images/1792896675681-06d4715f-327e-4a44-8684-41be07b4e934.png" alt="Numination" style="width: 36px; height: 36px; border-radius: 10px; object-fit: cover; flex-shrink: 0;">
+        <div class="sidebar-name" id="user-name">Cargando...</div>
+        <button class="sidebar-logout" onclick="event.stopPropagation(); logout()">
+          <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item" onclick="openPage('projects')">
+          <svg viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+          <span class="nav-item-text">Proyectos</span>
+        </button>
+        <button class="nav-item" onclick="openPage('artifacts')">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          <span class="nav-item-text">Artefactos</span>
+        </button>
+        <button class="nav-item" onclick="openPage('connectors')">
+          <svg viewBox="0 0 24 24"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 0 1 0 10h-2"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          <span class="nav-item-text">Conectores</span>
+        </button>
+        <button class="nav-item" onclick="openPage('notifications')">
+          <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="nav-item-text">Notificaciones</span>
+        </button>
+        <button class="nav-item" onclick="openPage('credits')">
+          <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          <span class="nav-item-text">Créditos</span>
+          <span class="nav-item-badge" id="sidebar-credits">500</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-divider"></div>
+
+      <div class="sidebar-sessions">
+        <div class="sessions-header">
+          <span class="sessions-title">Sesiones</span>
+          <button class="sessions-filter">
+            Chat <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+        </div>
+        <div class="sessions-list" id="sessions-list">
+          <!-- Se llena por JS -->
+        </div>
+        <button class="sidebar-fab" onclick="startNewChat()" style="width: 100%; margin: 12px 0; border-radius: 12px; background: var(--accent); color: #fff; box-shadow: 0 4px 12px var(--accent-soft); font-size: 14px; padding: 12px; text-align: center;">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Nuevo Chat
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN AREA -->
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" onclick="toggleSidebar()">
+          <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        
+        <div class="search-pill" onclick="openPage('search')">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
+          <span>Buscar chats</span>
+        </div>
+
+        <button class="ghost-btn" onclick="openPage('incognito')">
+          <svg viewBox="0 0 24 24"><path d="M9 10h.01M15 10h.01M12 2a8 8 0 0 0-8 8v4a6 6 0 0 0 6 6h4a6 6 0 0 0 6-6v-4a8 8 0 0 0-8-8Z"/></svg>
+        </button>
+      </header>
+
+      <div class="chat-area" id="chat-area">
+        <div class="welcome-screen" id="welcome-screen">
+          <img src="https://www.image2url.com/r2/default/images/1792896675681-06d4715f-327e-4a44-8684-41be07b4e934.png" alt="Numination" style="width: 72px; height: 72px; border-radius: 20px; object-fit: cover; margin-bottom: 20px; box-shadow: 0 8px 28px rgba(0,0,0,0.12);">
+          <h1 class="welcome-title">¿Qué vamos a resolver hoy?</h1>
+          <p class="welcome-sub">Escribe una pregunta o empieza con una idea.</p>
+        </div>
+        <div class="thread" id="thread" style="display: none;"></div>
+      </div>
+
+      <div class="composer-container">
+        <div class="suggestion-chips" id="suggestion-chips">
+          <button class="chip" onclick="insertSuggestion('Escribir código')">
+            <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            Escribir código
+          </button>
+          <button class="chip" onclick="insertSuggestion('Explicar un concepto')">
+            <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            Explicar un concepto
+          </button>
+        </div>
+
+        <form class="composer-box" id="chat-form">
+          <button type="button" class="composer-add" onclick="window.openMemoryModal()">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          
+          <input type="text" class="composer-input" id="chat-input" placeholder="Enséñame paso a paso." autocomplete="off">
+          
+          <div class="composer-actions">
+
+            <button type="button" class="composer-mic" onclick="window.openVoiceChat()">
+              <svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
+            </button>
+            <button type="submit" class="composer-send" id="chat-send" disabled>
+              <svg viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       OVERLAYS (Páginas)
+       ═══════════════════════════════════════════════════════════════ -->
+
+  <!-- AJUSTES MAIN -->
+  <div class="page-overlay" id="page-settings-main">
+    <header class="page-header">
+      <button class="page-back" onclick="closePage('settings-main')"><svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></button>
+      <h1 class="page-title">Ajustes</h1>
+    </header>
+    <div class="page-body">
+      <div class="setting-row" onclick="openPage('settings-profile')">
+        <div class="setting-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <div class="setting-text"><span class="setting-label">Perfil</span><span class="setting-sub" id="settings-email">cargando...</span></div>
+        <div class="setting-chevron"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></div>
+      </div>
+      <div class="setting-row" onclick="openPage('memories')">
+        <div class="setting-icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg></div>
+        <div class="setting-text"><span class="setting-label">Memorias</span><span class="setting-sub">Lo que Numination recuerda de tus chats</span></div>
+        <div class="setting-chevron"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></div>
+      </div>
+
+      <div class="setting-row" onclick="openPage('privacy')">
+        <div class="setting-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="setting-text"><span class="setting-label">Privacidad</span></div>
+        <div class="setting-chevron"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></div>
+      </div>
+      <div class="setting-row" onclick="window.location.href='/terminos.html'">
+        <div class="setting-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div>
+        <div class="setting-text"><span class="setting-label">Términos de uso</span><span class="setting-sub">Condiciones para usar Numination</span></div>
+        <div class="setting-chevron"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></div>
+      </div>
+      <div class="setting-row" onclick="window.location.href='/privacidad.html'">
+        <div class="setting-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
+        <div class="setting-text"><span class="setting-label">Política de privacidad web</span><span class="setting-sub">Cómo tratamos tus datos</span></div>
+        <div class="setting-chevron"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></div>
+      </div>
+      <div style="height:1px;background:var(--border);margin:8px 0;"></div>
+      <div class="setting-row" onclick="openPage('credits')">
+        <div class="setting-icon"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <div class="setting-text"><span class="setting-label">Créditos</span><span class="setting-sub">Consulta tu saldo y consigue más créditos</span></div>
+        <div class="setting-chevron"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></div>
+      </div>
+      <div class="setting-row" onclick="openPage('subscriptions')">
+        <div class="setting-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+        <div class="setting-text"><span class="setting-label">Suscripciones</span><span class="setting-sub">Planes, créditos semanales y beneficios</span></div>
+        <div class="setting-chevron"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></div>
+      </div>
+      <div style="height:1px;background:var(--border);margin:8px 0;"></div>
+
+      <div class="setting-row setting-row--danger" onclick="logout()" style="margin-top:20px;">
+        <div class="setting-icon"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></div>
+        <div class="setting-text"><span class="setting-label">Cerrar sesión</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRIVACIDAD -->
+  <div class="page-overlay" id="page-privacy">
+    <header class="page-header">
+      <button class="page-back" onclick="closePage('privacy')"><svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></button>
+      <h1 class="page-title">Privacidad</h1>
+    </header>
+    <div class="page-body">
+      <div class="setting-row" style="cursor:default;">
+        <div class="setting-text"><span class="setting-label">Guardar historial de chats</span><span class="setting-sub">Tus chats normales (no incógnito) se guardan en tu cuenta</span></div>
+        <div class="toggle-switch is-on"></div>
+      </div>
+      <div class="setting-row" style="cursor:default;">
+        <div class="setting-text"><span class="setting-label">Compartir datos de uso anónimos</span><span class="setting-sub">Ayuda a mejorar Numination</span></div>
+        <div class="toggle-switch"></div>
+      </div>
+      <div class="setting-row setting-row--danger" style="margin-top:24px;" onclick="alert('Eliminando chats...')">
+        <div class="setting-icon"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg></div>
+        <div class="setting-text"><span class="setting-label">Eliminar todos mis chats</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CRÉDITOS -->
+  <div class="page-overlay" id="page-credits">
+    <header class="page-header">
+      <button class="page-back" onclick="closePage('credits')"><svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></button>
+      <h1 class="page-title">Créditos</h1>
+      <button class="page-refresh"><svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></button>
+    </header>
+    <div class="page-body">
+      <div class="credits-big-card">
+        <div class="credits-icon"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <div class="credits-label">Créditos actuales</div>
+        <div class="credits-amount" id="page-credits-val">500</div>
+        <div class="credits-desc">Tu saldo disponible para usar Numination AI.</div>
+      </div>
+      <!-- Recompensa por Anuncios -->
+      <div style="background:var(--bg-soft); border:1px solid var(--border); border-radius:18px; padding:20px; margin-bottom:24px; text-align:center;">
+        <div style="font-size:16px; font-weight:700; margin-bottom:6px;">Recompensa por Anuncios</div>
+        <p style="font-size:13px; color:var(--text-sub); margin-bottom:14px;">Mira un anuncio corto de 3 segundos y recibe 200 créditos gratis a tu saldo (disponible cada 60 min).</p>
+        <button class="plan-btn" id="btn-reward-ad" onclick="watchRewardAd()" style="cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;">
+          <svg style="width:18px; height:18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span id="btn-reward-ad-text">Obtener 200 créditos (Ver Anuncio)</span>
+        </button>
+      </div>
+
+      <h2 style="font-size:20px; font-weight:700; margin-bottom:8px;">Consigue más créditos</h2>
+      <p style="font-size:14px; color:var(--text-sub); margin-bottom:16px;">Consulta los planes disponibles y sus beneficios.</p>
+      <button class="plan-btn" onclick="openPage('subscriptions')">Ver planes</button>
+    </div>
+  </div>
+
+  <!-- SUSCRIPCIONES -->
+  <div class="page-overlay" id="page-subscriptions">
+    <header class="page-header">
+      <button class="page-back" onclick="closePage('subscriptions')"><svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></button>
+      <h1 class="page-title">Suscripciones</h1>
+      <button class="page-refresh"><svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></button>
+    </header>
+    <div class="page-body">
+      <h2 style="font-size:24px; font-weight:800; margin-bottom:8px;">Elige tu plan</h2>
+      <p style="font-size:15px; color:var(--text-sub); margin-bottom:24px;">Más créditos para tus conversaciones, proyectos y herramientas de IA.</p>
+      <div class="plan-card">
+        <div class="plan-name">Free</div>
+        <p style="font-size:14px; color:var(--text-sub); margin-top:4px;">Empieza a trabajar con Numination.</p>
+        <ul class="plan-features">
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 500 créditos diarios</li>
+          <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Acceso al chat de IA</li>
+          <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Coder con límites diarios</li>
+        </ul>
+        <div style="color:var(--accent); font-weight:600; font-size:14px;">Plan gratuito</div>
+      </div>
+      <div class="plan-card">
+        <div class="plan-name">Pro</div>
+        <div class="plan-price">COP $30.000</div>
+        <div class="plan-period">por mes</div>
+        <ul class="plan-features">
+          <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> 30.000 créditos por semana</li>
+          <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Acceso a las funciones incluidas en tu plan</li>
+          <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Más capacidad para trabajar cada semana</li>
+        </ul>
+        <button class="plan-btn" onclick="alert('Pago con Nequi')">Pagar con Nequi</button>
+        <button class="plan-btn" style="background:transparent; color:var(--text-sub); border:1px solid var(--border); margin-top:8px;" disabled>PayPal no disponible</button>
+      </div>
+      <div class="plan-card is-featured">
+        <div class="plan-badge">MÁS CAPACIDAD</div>
+        <div class="plan-name">Ultimate</div>
+        <div class="plan-price">COP $45.000</div>
+        <div class="plan-period">por mes</div>
+        <ul class="plan-features">
+          <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> 45.000 créditos por semana</li>
+          <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Acceso a las funciones incluidas en tu plan</li>
+          <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Más capacidad para proyectos de mayor uso</li>
+        </ul>
+        <button class="plan-btn" onclick="alert('Pago con Nequi')">Pagar con Nequi</button>
+        <button class="plan-btn" style="background:transparent; color:var(--text-sub); border:1px solid var(--border); margin-top:8px;" disabled>PayPal no disponible</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONECTORES -->
+  <div class="page-overlay" id="page-connectors">
+    <header class="page-header">
+      <button class="page-back" onclick="closePage('connectors')"><svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></button>
+      <h1 class="page-title">Conectores</h1>
+      <button class="page-refresh"><svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></button>
+    </header>
+    <div class="page-body">
+      <div style="border:1px solid var(--border); border-radius:16px; padding:20px; margin-bottom:20px;">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px; color:var(--accent);">
+          <svg viewBox="0 0 24 24" style="width:24px;height:24px;"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 0 1 0 10h-2"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          <h3 style="font-size:18px; font-weight:700; color:var(--text);">Tu workspace, conectado</h3>
+        </div>
+        <p style="font-size:14px; color:var(--text-sub); line-height:1.5; margin-bottom:16px;">Conecta tus servicios para consultar correo, archivos, eventos, repositorios y páginas desde Numination.</p>
+        <div style="display:flex; align-items:center; gap:8px; font-size:13px; color:var(--text-sub);">
+          <svg viewBox="0 0 24 24" style="width:16px;height:16px;color:var(--accent);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          Cifrado de tokens configurado
+        </div>
+      </div>
+      <div class="connector-card">
+        <div class="connector-head">
+          <div class="connector-logo"><svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></div>
+          <div class="connector-info"><div class="connector-name">Google Workspace</div><div class="connector-desc">Gmail, Drive y Google Calendar</div></div>
+        </div>
+        <button class="connector-action" onclick="alert('Conectar Google')"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> Conectar</button>
+      </div>
+      <div class="connector-card">
+        <div class="connector-head">
+          <div class="connector-logo"><svg viewBox="0 0 24 24"><path fill="#f25022" d="M1 1h10v10H1z"/><path fill="#7fba00" d="M13 1h10v10H13z"/><path fill="#00a4ef" d="M1 13h10v10H1z"/><path fill="#ffb900" d="M13 13h10v10H13z"/></svg></div>
+          <div class="connector-info"><div class="connector-name">Microsoft 365</div><div class="connector-desc">Outlook, Calendar y OneDrive</div></div>
+        </div>
+        <button class="connector-action" onclick="alert('Configurar OAuth Microsoft')"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> Configurar OAuth</button>
+      </div>
+      <div class="connector-card">
+        <div class="connector-head">
+          <div class="connector-logo" style="background:#24292e; border-color:#24292e;"><svg viewBox="0 0 24 24" fill="#fff" stroke="none"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg></div>
+          <div class="connector-info"><div class="connector-name">GitHub</div><div class="connector-desc">Repositorios y código fuente</div></div>
+        </div>
+        <button class="connector-action" onclick="alert('Conectar GitHub')"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> Conectar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICACIONES -->
+  <div class="page-overlay" id="page-notifications">
+    <header class="page-header">
+      <button class="page-back" onclick="closePage('notifications')"><svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></button>
+      <h1 class="page-title">Notificaciones</h1>
+    </header>
+    <div class="page-body" style="display:flex; flex-direction:column;">
+      <div class="empty-state" style="flex:1;">
+        <div class="empty-icon" style="background:transparent; color:var(--text-sub);">
+          <svg viewBox="0 0 24 24" style="width:48px;height:48px;"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
+        </div>
+        <h3 class="empty-title">Todo al día</h3>
+        <p class="empty-sub">Aquí aparecerán los avisos reales de tu cuenta y tus proyectos.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEMORIAS -->
+  <div class="page-overlay" id="page-memories">
+    <header class="page-header">
+      <button class="page-back" onclick="closePage('memories')"><svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></button>
+      <h1 class="page-title">Memorias</h1>
+    </header>
+    <div class="page-body" style="display:flex; flex-direction:column;">
+      <div class="empty-state" style="flex:1;">
+        <div class="empty-icon" style="background:transparent; color:var(--accent);">
+           <svg viewBox="0 0 24 24" style="width:64px;height:64px;"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/><line x1="12" y1="4" x2="12" y2="8"/><line x1="12" y1="16" x2="12" y2="20"/><line x1="4" y1="12" x2="8" y2="12"/><line x1="16" y1="12" x2="20" y2="12"/></svg>
+        </div>
+        <h3 class="empty-title">Numination todavía no ha guardado memorias sobre ti.</h3>
+        <p class="empty-sub">Toca "+" para guardar algo manualmente, o sigue conversando: lo relevante se guardará solo.</p>
+      </div>
+      <button class="sidebar-fab" style="position:fixed; bottom:24px; right:24px;" onclick="window.openMemoryModal()">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- PROYECTOS -->
+  <div class="page-overlay" id="page-projects">
+    <header class="page-header">
+      <button class="page-back" onclick="closePage('projects')">
+        <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+      <h1 class="page-title">Proyectos</h1>
+    </header>
+
+    <div class="page-body projects-page-body">
+      <div class="projects-toolbar">
+        <div>
+          <h2 class="projects-heading">Tus espacios de trabajo</h2>
+          <p class="projects-description">Proyectos y conversaciones vinculadas a tu cuenta.</p>
+        </div>
+        <button class="project-create-button" type="button" onclick="openProjectCreateModal()">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>Nuevo proyecto</span>
+        </button>
+      </div>
+
+      <div id="projects-status" class="projects-status">Cargando proyectos...</div>
+      <div id="projects-list" class="projects-grid"></div>
+    </div>
+  </div>
+
+  <!-- CREAR PROYECTO -->
+  <div class="project-modal-overlay" id="project-create-modal" aria-hidden="true">
+    <form id="project-create-form" class="project-modal">
+      <div class="project-modal-header">
+        <div>
+          <h2>Nuevo proyecto</h2>
+          <p>Crea un espacio de trabajo en Numination.</p>
+        </div>
+        <button type="button" class="project-modal-close" onclick="closeProjectCreateModal()" aria-label="Cerrar">×</button>
+      </div>
+
+      <label class="project-field-label" for="project-name">Nombre del proyecto</label>
+      <input id="project-name" name="name" class="project-field" type="text"
+        placeholder="Mi proyecto" minlength="2" maxlength="60" required>
+
+      <label class="project-field-label" for="project-description">Descripción <span>(opcional)</span></label>
+      <textarea id="project-description" name="description" class="project-field project-field-description"
+        placeholder="¿Qué vas a construir?" maxlength="500"></textarea>
+
+      <div class="project-modal-actions">
+        <button type="button" class="project-cancel-button" onclick="closeProjectCreateModal()">Cancelar</button>
+        <button type="submit" class="project-submit-button" id="project-submit-button">Crear proyecto</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ARTEFACTOS -->
+  <div class="page-overlay" id="page-artifacts">
+    <header class="page-header">
+      <button class="page-back" onclick="closePage('artifacts')"><svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></button>
+      <h1 class="page-title">Artefactos</h1>
+    </header>
+    <div class="page-body" style="display:flex; flex-direction:column;">
+      <div class="empty-state" style="flex:1;">
+        <div class="empty-icon" style="background:transparent; color:var(--accent); border:1px solid var(--border); border-radius:20px;">
+          <svg viewBox="0 0 24 24" style="width:40px;height:40px;"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <h3 class="empty-title">Sin artifacts todavía</h3>
+        <p class="empty-sub">Los snippets de código que guardes desde el chat en modo Coder aparecerán aquí.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- BUSCAR -->
+  <div class="page-overlay" id="page-search" style="background:var(--bg-soft);">
+    <div style="padding:16px 20px; background:var(--bg);">
+      <div style="display:flex; align-items:center; gap:12px; background:var(--bg-soft); padding:12px 16px; border-radius:12px; border:1px solid var(--accent);">
+        <svg viewBox="0 0 24 24" style="width:20px;height:20px;color:var(--text-sub);"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
+        <input type="text" placeholder="Escribe lo que buscas" style="flex:1; font-size:16px; background:transparent;">
+      </div>
+    </div>
+    <div class="page-body" style="padding:20px; background:var(--bg); min-height:100vh;">
+      <div class="session-item" style="padding:16px 0; border-bottom:1px solid var(--border);">
+        <svg viewBox="0 0 24 24" style="width:24px;height:24px;color:var(--accent); margin-right:16px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span style="font-size:16px; color:var(--text);">Nuevo chat</span>
+      </div>
+    </div>
+    <button onclick="closePage('search')" style="position:absolute; top:20px; right:20px; font-size:14px; font-weight:600; color:var(--text-sub);">Cancelar</button>
+  </div>
+
+  <!-- MODAL DE SALDO INSUFICIENTE (Error 402) -->
+  <div class="quota-modal-overlay" id="modal-insufficient-credits">
+    <div class="quota-modal-box">
+      <div class="quota-modal-icon">
+        <svg style="width:28px; height:28px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      </div>
+      <div class="quota-modal-title">Saldo insuficiente</div>
+      <div class="quota-modal-desc">
+        Tu cuota de créditos se ha agotado para esta operación. Puedes recargar tu plan o ver un anuncio corto para obtener 200 créditos gratis de inmediato.
+      </div>
+      <div class="quota-modal-actions">
+        <button class="plan-btn" style="flex:1; padding:12px 16px; font-size:14px; cursor:pointer;" onclick="closeInsufficientCreditsModal(); openPage('credits');">
+          Recargar créditos
+        </button>
+        <button class="plan-btn" style="flex:1; padding:12px 16px; font-size:14px; background:var(--bg-main); color:var(--text); border:1px solid var(--border); cursor:pointer;" onclick="closeInsufficientCreditsModal()">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR DE TOASTS -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       JAVASCRIPT (ÚNICO Y DEFINITIVO)
+       ═══════════════════════════════════════════════════════════════ -->
+<div class="page-overlay" id="page-incognito" style="z-index: 1000;">
+  <header class="page-header">
+    <button class="page-back" onclick="closePage('incognito')">
+      <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+    </button>
+    <h1 class="page-title" style="display:flex; align-items:center; gap:8px;">
+      <svg viewBox="0 0 24 24" style="width:20px; height:20px; stroke-width:2;"><path d="M9 10h.01M15 10h.01M12 2a8 8 0 0 0-8 8v4a6 6 0 0 0 6 6h4a6 6 0 0 0 6-6v-4a8 8 0 0 0-8-8Z"/><line x1="3" y1="3" x2="21" y2="21"/></svg>
+      Chat incógnito
+    </h1>
+  </header>
+
+  <div class="page-body" style="display:flex; flex-direction:column; padding: 16px;">
+    <!-- Banner de advertencia -->
+    <div style="display:flex; gap:12px; padding:16px; background:var(--bg-soft); border:1px solid var(--border); border-radius:12px; margin-bottom: 20px;">
+      <svg viewBox="0 0 24 24" style="width:20px; height:20px; color:var(--text-sub); flex-shrink:0;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      <span style="font-size:14px; color:var(--text-sub); line-height:1.4;">Este chat no se guarda ni aparece en tu historial.</span>
+    </div>
+
+    <!-- Área de mensajes vacía -->
+    <div id="incognito-thread" style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:16px;">
+      <p style="color:var(--text-sub); font-size:16px; text-align:center;">Preguntá lo que quieras, sin dejar rastro</p>
+    </div>
+  </div>
+
+  <!-- Composer del incógnito -->
+  <div class="composer-container" style="padding: 16px;">
+    <form class="composer-box" id="incognito-form">
+      <input type="text" class="composer-input" id="incognito-input" placeholder="Pregunta algo..." autocomplete="off">
+      <div class="composer-actions">
+        <button type="submit" class="composer-send" id="incognito-send" disabled>
+          <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      'use strict';
+
+      // ==========================================
+      // 1. TEMA FIJO DE NUMINATION CHAT
+      // ==========================================
+      document.documentElement.setAttribute('data-theme', 'blanco');
+
+      // ==========================================
+      // 2. NAVEGACIÓN SPA
+      // ==========================================
+      window.openPage = function(pageId) {
+        const page = document.getElementById('page-' + pageId);
+        if(page) page.classList.add('is-active');
+        document.getElementById('sidebar')?.classList.remove('is-open');
+        if (pageId === 'projects') loadProjects();
+      };
+
+      window.closePage = function(pageId) {
+        const page = document.getElementById('page-' + pageId);
+        if(page) page.classList.remove('is-active');
+      };
+
+      window.toggleSidebar = function() {
+        document.getElementById('sidebar')?.classList.toggle('is-open');
+      };
+
+      // ==========================================
+      // TOASTS Y MODAL DE SALDO INSUFICIENTE (402)
+      // ==========================================
+      window.showToast = function(message, type = 'info') {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+        const toast = document.createElement('div');
+        toast.className = `toast toast--${type}`;
+        let iconSvg = '<svg style="width:18px;height:18px;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>';
+        if (type === 'success') {
+          iconSvg = '<svg style="width:18px;height:18px;color:#10b981;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>';
+        } else if (type === 'error') {
+          iconSvg = '<svg style="width:18px;height:18px;color:#ef4444;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>';
+        }
+        toast.innerHTML = `${iconSvg}<span>${message}</span>`;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(-10px)';
+          toast.style.transition = 'all 0.3s ease';
+          setTimeout(() => toast.remove(), 300);
+        }, 4000);
+      };
+
+      window.showInsufficientCreditsModal = function() {
+        const modal = document.getElementById('modal-insufficient-credits');
+        if (modal) modal.classList.add('is-active');
+      };
+
+      window.closeInsufficientCreditsModal = function() {
+        const modal = document.getElementById('modal-insufficient-credits');
+        if (modal) modal.classList.remove('is-active');
+      };
+
+      window.updateCreditsDisplay = function(credits) {
+        if (credits === undefined || credits === null) return;
+        const creditsEl = document.getElementById('sidebar-credits');
+        const creditsPageEl = document.getElementById('page-credits-val');
+        if (creditsEl) creditsEl.textContent = credits;
+        if (creditsPageEl) creditsPageEl.textContent = credits;
+      };
+
+      // RECOMPENSA POR ANUNCIOS (Simulación 3s + POST /api/credits/reward-ad)
+      window.watchRewardAd = async function() {
+        const btn = document.getElementById('btn-reward-ad');
+        const btnText = document.getElementById('btn-reward-ad-text');
+        if (!btn || btn.disabled) return;
+
+        btn.disabled = true;
+        const originalText = btnText ? btnText.textContent : 'Obtener 200 créditos (Ver Anuncio)';
+        if (btnText) btnText.textContent = 'Viendo anuncio... (3s)';
+
+        setTimeout(async () => {
+          try {
+            const res = await fetch('/api/credits/reward-ad', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              credentials: 'include'
+            });
+
+            const data = await res.json().catch(() => ({}));
+
+            if (res.ok && data.ok) {
+              const newBalance = data.credits ?? data.balance;
+              window.updateCreditsDisplay(newBalance);
+              window.showToast('¡Has recibido 200 créditos!', 'success');
+            } else if (res.status === 429) {
+              window.showToast(data.error || 'Debes esperar 60 minutos entre anuncios.', 'error');
+            } else {
+              window.showToast(data.error || 'Error al reclamar la recompensa.', 'error');
+            }
+          } catch (err) {
+            window.showToast('Error de conexión al reclamar créditos.', 'error');
+          } finally {
+            btn.disabled = false;
+            if (btnText) btnText.textContent = originalText;
+          }
+        }, 3000);
+      };
+
+      // ==========================================
+      // 3. CARGAR USUARIO
+      // ==========================================
+      async function loadUser() {
+        const nameEl = document.getElementById('user-name');
+        const emailEl = document.getElementById('settings-email');
+        const avatarEl = document.getElementById('user-avatar');
+        const creditsEl = document.getElementById('sidebar-credits');
+        const creditsPageEl = document.getElementById('page-credits-val');
+
+        try {
+          const res = await fetch('/api/auth/me', { credentials: 'include' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          
+          const data = await res.json();
+          if(!data.ok || !data.user) throw new Error('No user');
+
+          const user = data.user;
+          const name = user.name || (user.email ? user.email.split('@')[0] : 'Usuario');
+          const initial = name.charAt(0).toUpperCase();
+          
+          if(nameEl) nameEl.textContent = name;
+          if(emailEl) emailEl.textContent = user.email || 'Sin correo';
+          
+          if(avatarEl && avatarEl.tagName === 'IMG') {
+            if(user.picture || user.avatar) avatarEl.src = user.picture || user.avatar;
+            // sin foto: se conserva el logo oficial de Numination
+          }
+
+          const credits = user.credits ?? user.balance ?? 500;
+          if(creditsEl) creditsEl.textContent = credits;
+          if(creditsPageEl) creditsPageEl.textContent = credits;
+
+        } catch(e) {
+          if(nameEl) nameEl.textContent = 'Usuario';
+          if(emailEl) emailEl.textContent = 'Inicia sesión';
+        }
+      }
+
+      window.logout = async function() {
+        try { await fetch('/api/auth/logout', { method: 'POST' }); } catch(e){}
+        window.location.href = '/auth/login';
+      };
+
+      // ==========================================
+      // 4. LÓGICA DEL CHAT CON MEMORIA Y SSE
+      // ==========================================
+      const chatForm = document.getElementById('chat-form');
+      const chatInput = document.getElementById('chat-input');
+      const chatSend = document.getElementById('chat-send');
+      const thread = document.getElementById('thread');
+      const welcomeScreen = document.getElementById('welcome-screen');
+      const chatArea = document.getElementById('chat-area');
+      const suggestionChips = document.getElementById('suggestion-chips');
+      const sessionsList = document.getElementById('sessions-list');
+
+      let currentChatId = null;
+      let chatHistory = [];
+
+      if(chatInput) {
+        chatInput.addEventListener('input', () => {
+          const val = chatInput.value.trim();
+          if(chatSend) chatSend.disabled = !val;
+
+          const costBadge = document.getElementById('composer-cost-badge');
+          if (costBadge) {
+            const isImage = /(imagen|foto|dibuja|genera\s+una\s+imagen|crea\s+una\s+imagen|hazme\s+una\s+imagen|image\s+of)/i.test(val);
+            if (isImage) {
+              costBadge.textContent = '-35';
+              costBadge.classList.add('is-image');
+              costBadge.title = 'Costo: 35 créditos (Generación de imagen)';
+            } else {
+              costBadge.textContent = '-15';
+              costBadge.classList.remove('is-image');
+              costBadge.title = 'Costo: 15 créditos (Mensaje de texto)';
+            }
+          }
+        });
+      }
+
+      window.insertSuggestion = function(text) {
+        if(chatInput) {
+          chatInput.value = text + ' ';
+          chatInput.focus();
+          if(chatSend) chatSend.disabled = false;
+        }
+      };
+
+      function appendMessage(role, text, isSilent = false) {
+        if(!thread) return null;
+        
+        if (welcomeScreen) welcomeScreen.style.display = 'none';
+        if (suggestionChips) suggestionChips.style.display = 'none';
+        thread.style.display = 'flex';
+        thread.style.flexDirection = 'column';
+        thread.style.opacity = '1';
+        thread.style.visibility = 'visible';
+        thread.style.minHeight = '100vh';
+
+        const msgDiv = document.createElement('div');
+        msgDiv.className = `message message--${role}`;
+
+        let avatarHtml = role === 'assistant' ? `<div class="message-avatar">N</div>` : '';
+
+        const bubble = document.createElement('div');
+        bubble.className = 'message-bubble';
+        
+        if(role === 'assistant' && window.ThoughtUI) {
+          ThoughtUI.processStream(text, bubble);
+        } else if(role === 'assistant' && window.Escritura) {
+          bubble.innerHTML = window.Escritura.render(text);
+        } else {
+          bubble.textContent = text;
+        }
+
+        msgDiv.innerHTML = avatarHtml;
+        msgDiv.appendChild(bubble);
+        thread.appendChild(msgDiv);
+        
+        if (!isSilent && chatArea) chatArea.scrollTop = chatArea.scrollHeight;
+        return bubble;
+      }
+
+      async function loadSessions() {
+        if(!sessionsList) return;
+        try {
+          const res = await fetch('/api/chats', { credentials: 'include' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          
+          const data = await res.json();
+          sessionsList.innerHTML = '';
+          
+          if (data.ok && data.chats && data.chats.length > 0) {
+            data.chats.forEach(chat => {
+              const item = document.createElement('div');
+              item.className = `session-item ${chat.id === currentChatId ? 'is-active' : ''}`;
+              item.innerHTML = `
+                <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${chat.title || 'Nuevo chat'}</span>
+              `;
+              item.onclick = () => loadChat(chat.id);
+              sessionsList.appendChild(item);
+            });
+
+            if (!currentChatId) {
+              // No cargar el último chat automáticamente: pantalla en blanco/listo para escribir
+            }
+          } else {
+            sessionsList.innerHTML = `<div style="padding:16px; font-size:13px; color:var(--text-sub); text-align:center;">Sin resultados</div>`;
+          }
+        } catch (e) {
+          if(sessionsList) sessionsList.innerHTML = `<div style="padding:16px; font-size:13px; color:var(--text-sub); text-align:center;">Error de conexión</div>`;
+        }
+      }
+
+
+      const projectsList = document.getElementById('projects-list');
+      const projectsStatus = document.getElementById('projects-status');
+      const projectModal = document.getElementById('project-create-modal');
+      const projectForm = document.getElementById('project-create-form');
+      const projectSubmitButton = document.getElementById('project-submit-button');
+
+      function openProjectCreateModal() {
+        if (!projectModal) return;
+        projectModal.classList.add('is-visible');
+        projectModal.setAttribute('aria-hidden', 'false');
+        setTimeout(() => document.getElementById('project-name')?.focus(), 30);
+      }
+
+      function closeProjectCreateModal() {
+        if (!projectModal) return;
+        projectModal.classList.remove('is-visible');
+        projectModal.setAttribute('aria-hidden', 'true');
+      }
+
+      window.openProjectCreateModal = openProjectCreateModal;
+      window.closeProjectCreateModal = closeProjectCreateModal;
+
+      async function loadProjects() {
+        if (!projectsList || !projectsStatus) return;
+
+        projectsStatus.textContent = 'Cargando proyectos...';
+        projectsList.replaceChildren();
+
+        try {
+          const response = await fetch('/api/projects', {
+            method: 'GET',
+            headers: { Accept: 'application/json' }
+          });
+
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok) {
+            throw new Error(data.error || data.message || `Error ${response.status}`);
+          }
+
+          const projects = Array.isArray(data.projects) ? data.projects : [];
+
+          // Los chats se consultan por separado: un fallo de esta consulta
+          // no debe impedir que aparezcan los proyectos.
+          let chats = [];
+          try {
+            const chatsResponse = await fetch('/api/chats', {
+              method: 'GET',
+              headers: { Accept: 'application/json' }
+            });
+            const chatsData = await chatsResponse.json().catch(() => ({}));
+            if (chatsResponse.ok && Array.isArray(chatsData.chats)) {
+              chats = chatsData.chats;
+            }
+          } catch (error) {
+            console.warn('[Projects] No se pudieron cargar los chats asociados:', error);
+          }
+
+          projectsList.replaceChildren();
+
+          if (!projects.length) {
+            projectsStatus.textContent = '';
+            const empty = document.createElement('div');
+            empty.className = 'projects-empty';
+            empty.textContent = 'Todavía no tienes proyectos. Crea uno para empezar a trabajar en Coder.';
+            projectsList.appendChild(empty);
+            return;
+          }
+
+          projectsStatus.textContent = `${projects.length} ${projects.length === 1 ? 'proyecto' : 'proyectos'}`;
+
+          projects.forEach(project => {
+            if (!project || !project.id) return;
+
+            const projectId = String(project.id);
+            const card = document.createElement('article');
+            card.className = 'project-card';
+
+            const top = document.createElement('div');
+            top.className = 'project-card-top';
+
+            const icon = document.createElement('div');
+            icon.className = 'project-card-icon';
+            icon.innerHTML = '<svg viewBox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h5l2 2h8A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>';
+
+            const info = document.createElement('div');
+            info.className = 'project-card-info';
+
+            const name = document.createElement('h3');
+            name.className = 'project-card-name';
+            name.textContent = project.name || 'Proyecto sin nombre';
+
+            const description = document.createElement('p');
+            description.className = 'project-card-description';
+            description.textContent = project.description || 'Espacio de trabajo de Numination.';
+
+            info.append(name, description);
+            top.append(icon, info);
+            card.appendChild(top);
+
+            const actions = document.createElement('div');
+            actions.className = 'project-card-actions';
+
+            const coderLink = document.createElement('a');
+            coderLink.className = 'project-open-coder';
+            coderLink.href = 'https://coder.numination.app/c/' + encodeURIComponent(projectId);
+            coderLink.textContent = 'Abrir en Coder';
+            actions.appendChild(coderLink);
+            card.appendChild(actions);
+
+            const relatedChats = chats.filter(chat =>
+              chat &&
+              String(chat.projectId || '') === projectId &&
+              chat.isGhost !== true
+            );
+
+            if (relatedChats.length) {
+              const chatList = document.createElement('div');
+              chatList.className = 'project-chat-list';
+
+              const chatHeading = document.createElement('div');
+              chatHeading.className = 'project-chat-heading';
+              chatHeading.textContent = 'Conversaciones del proyecto';
+              chatList.appendChild(chatHeading);
+
+              relatedChats.slice(0, 4).forEach(chat => {
+                const chatButton = document.createElement('button');
+                chatButton.type = 'button';
+                chatButton.className = 'project-chat-link';
+                chatButton.textContent = chat.title || 'Nueva conversación';
+                chatButton.addEventListener('click', () => {
+                  closePage('projects');
+                  loadChat(String(chat.id));
+                });
+                chatList.appendChild(chatButton);
+              });
+
+              card.appendChild(chatList);
+            }
+
+            projectsList.appendChild(card);
+          });
+        } catch (error) {
+          console.error('[Projects] Error cargando proyectos:', error);
+          projectsStatus.textContent = 'No se pudieron cargar los proyectos.';
+          const retry = document.createElement('button');
+          retry.type = 'button';
+          retry.className = 'project-cancel-button';
+          retry.textContent = 'Reintentar';
+          retry.addEventListener('click', loadProjects);
+          projectsList.appendChild(retry);
+        }
+      }
+
+      if (projectForm) {
+        projectForm.addEventListener('submit', async event => {
+          event.preventDefault();
+
+          const nameInput = document.getElementById('project-name');
+          const descriptionInput = document.getElementById('project-description');
+          const name = nameInput ? nameInput.value.trim() : '';
+          const description = descriptionInput ? descriptionInput.value.trim() : '';
+
+          if (name.length < 2) {
+            nameInput?.focus();
+            return;
+          }
+
+          projectSubmitButton.disabled = true;
+          projectSubmitButton.textContent = 'Creando...';
+
+          try {
+            const response = await fetch('/api/projects', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                Accept: 'application/json'
+              },
+              body: JSON.stringify({ name, description })
+            });
+
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) {
+              throw new Error(data.error || data.message || `Error ${response.status}`);
+            }
+
+            if (!data.project || !data.project.id) {
+              throw new Error('El servidor no devolvió el proyecto creado.');
+            }
+
+            projectForm.reset();
+            closeProjectCreateModal();
+            await loadProjects();
+
+            if (typeof window.showToast === 'function') {
+              window.showToast('Proyecto creado correctamente.', 'success');
+            }
+          } catch (error) {
+            console.error('[Projects] Error creando proyecto:', error);
+            if (typeof window.showToast === 'function') {
+              window.showToast(error.message || 'No se pudo crear el proyecto.', 'error');
+            } else {
+              alert(error.message || 'No se pudo crear el proyecto.');
+            }
+          } finally {
+            projectSubmitButton.disabled = false;
+            projectSubmitButton.textContent = 'Crear proyecto';
+          }
+        });
+      }
+
+      if (projectModal) {
+        projectModal.addEventListener('click', event => {
+          if (event.target === projectModal) closeProjectCreateModal();
+        });
+      }
+
+      function chatIdFromPath() {
+        const match = window.location.pathname.match(/^\/c\/([^/]+)\/?$/);
+        if (!match) return null;
+        try { return decodeURIComponent(match[1]); }
+        catch (_) { return match[1]; }
+      }
+
+      function updateChatPath(chatId) {
+        const target = chatId ? '/c/' + encodeURIComponent(chatId) : '/';
+        if (window.location.pathname !== target) {
+          window.history.pushState({ numinationChatId: chatId || null }, '', target);
+        }
+      }
+
+      async function loadChat(chatId) {
+        if (currentChatId === chatId) return;
+        try {
+          currentChatId = chatId;
+          updateChatPath(chatId);
+          chatHistory = [];
+
+          // Ocultar pantalla de bienvenida / estado vacío y mostrar el hilo de mensajes (forzar visibilidad)
+          if (welcomeScreen) welcomeScreen.style.display = 'none';
+          if (suggestionChips) suggestionChips.style.display = 'none';
+          if (thread) {
+            thread.innerHTML = '';
+            thread.style.display = 'flex';
+            thread.style.flexDirection = 'column';
+            thread.style.opacity = '1';
+            thread.style.visibility = 'visible';
+            thread.style.minHeight = '100vh';
+          }
+
+          const res = await fetch(`/api/chats/${chatId}`, { credentials: 'include' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+
+          const data = await res.json();
+          console.log('Cargando chat:', chatId, data);
+          console.log('ESTRUCTURA REAL:', JSON.stringify(data, null, 2));
+
+          // Extraer array de mensajes cubriendo todas las estructuras de respuesta posibles
+          let messages = [];
+          if (data.chat && Array.isArray(data.chat.messages)) messages = data.chat.messages;
+          else if (Array.isArray(data.messages)) messages = data.messages;
+          else if (data.data && Array.isArray(data.data.messages)) messages = data.data.messages;
+          else if (Array.isArray(data)) messages = data;
+
+          console.log('MENSAJES EXTRAÍDOS:', messages);
+
+          if (messages.length > 0) {
+            messages.forEach(m => {
+              const role = m.role === 'user' ? 'user' : 'assistant';
+              const safeText = m.content || m.text || m.message || 'Sin contenido';
+              appendMessage(role, safeText, true);
+            });
+          } else {
+            if (thread) thread.innerHTML = `<div style="padding:16px; font-size:13px; color:var(--text-sub); text-align:center;">Sin mensajes todavía</div>`;
+          }
+
+          if (chatArea) chatArea.scrollTop = chatArea.scrollHeight;
+          loadSessions();
+        } catch (e) {
+          console.error('Error cargando chat:', e);
+          // Asegurar que se vea el hilo aunque falle, para no quedar en negro
+          if (welcomeScreen) welcomeScreen.style.display = 'none';
+          if (thread) {
+            thread.style.display = 'flex';
+            thread.style.flexDirection = 'column';
+            thread.style.opacity = '1';
+            thread.style.visibility = 'visible';
+          }
+        }
+      }
+
+      async function createNewChat() {
+        try {
+          const res = await fetch('/api/chats', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({ title: 'Nueva conversación' })
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+
+          const data = await res.json();
+          if (data.ok && data.chat) {
+            currentChatId = data.chat.id;
+            return data.chat.id;
+          }
+        } catch (e) { console.warn('Error creando chat:', e); }
+        return null;
+      }
+
+      if(chatForm) {
+        chatForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const text = chatInput.value.trim();
+          if(!text) return;
+
+          chatInput.value = '';
+          if(chatSend) chatSend.disabled = true;
+
+          appendMessage('user', text);
+          chatHistory.push({ role: 'user', content: text });
+
+          const bubble = appendMessage('assistant', '');
+          let thought = null;
+          if (bubble && window.ThoughtsUI) thought = window.ThoughtsUI.begin(bubble);
+          if (bubble && !thought) bubble.innerHTML = '<span style="color:var(--text-sub); animation:pulse 1s infinite;">Pensando...</span>';
+
+          if (!currentChatId) {
+              currentChatId = await createNewChat();
+              loadSessions();
+          }
+
+          try {
+            const res = await fetch('/api/chat/stream', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              credentials: 'include',
+              body: JSON.stringify({ 
+                  message: text, 
+                  history: chatHistory.slice(0, -1),
+                  chatId: currentChatId,
+                  role: 'student'
+              })
+            });
+
+            if(!res.ok) {
+              if (res.status === 402) {
+                if (thought) thought.destroy();
+                if (bubble && bubble.closest('.message')) {
+                  bubble.closest('.message').remove();
+                }
+                window.showInsufficientCreditsModal();
+                return;
+              }
+              throw new Error('Error de red en el stream: ' + res.status);
+            }
+            
+            const reader = res.body.getReader();
+            const decoder = new TextDecoder();
+            let buffer = '';
+            let fullText = '';
+            
+            if(bubble) bubble.innerHTML = '';
+
+            let streamError = null;
+
+            while(true) {
+              const { done, value } = await reader.read();
+              if(done) break;
+              
+              buffer += decoder.decode(value, { stream: true });
+              const parts = buffer.split('\n\n');
+              buffer = parts.pop() || '';
+
+              for(const part of parts) {
+                if(part.startsWith('data: ')) {
+                  try {
+                    const data = JSON.parse(part.slice(6));
+
+                    // Si el servidor envía un error real, mostrarlo y detener la lectura
+                    if (data.error || data.type === 'error') {
+                      streamError = {
+                        message: data.error || data.message || 'Error desconocido del servidor',
+                        code: data.code || null,
+                        status: data.status || null,
+                        engine: data.engine || null,
+                      };
+                      if (bubble) {
+                        bubble.innerHTML = '<span style="color:' + (getComputedStyle(document.documentElement).getPropertyValue('--danger') || '#dc2626') + '; font-weight:600;">' +
+                          (streamError.message || 'Error del servidor') + '</span>';
+                      }
+                      break;
+                    }
+
+                    const token = data.token || data.content || data.delta || data.text || data.message;
+                    if (data.type === 'usage') {
+                        window.lastUsage = data;
+                    }
+                    if (token) {
+                      fullText += token;
+
+                      let shown = fullText;
+                      let reasoning = false;
+                      if (window.ThoughtUI) {
+                        const parsed = ThoughtUI.parseStream(fullText);
+                        reasoning = !!parsed.open;
+                        shown = parsed.answer;
+                        if (reasoning && thought) {
+                          thought.setStatus((parsed.open.raw || '').trim() || 'Pensando…');
+                        }
+                      }
+
+                      if (thought && reasoning) {
+                        // Cápsula abierta: la respuesta se muestra al terminar el razonamiento
+                      } else {
+                        if (thought) thought.reveal();
+                        if(bubble) {
+                          if(window.Escritura) bubble.innerHTML = window.Escritura.render(shown);
+                          else bubble.textContent = shown;
+                        }
+                      }
+
+                      if(chatArea) chatArea.scrollTop = chatArea.scrollHeight;
+                    }
+                  } catch(e) {}
+                }
+              }
+
+              if (streamError) break;
+            }
+
+            // Si el servidor envió un error SSE, ya se mostró en la burbuja; salir sin más.
+            if (streamError) {
+                if (thought) thought.fail(streamError.message || 'Error del servidor');
+                chatSend.disabled = false;
+                if (chatInput) chatInput.focus();
+                return;
+            }
+
+            if (fullText) {
+                const finalText = (window.ThoughtUI ? ThoughtUI.stripThoughts(fullText) : fullText) || fullText;
+                if (thought) thought.finish(finalText);
+                else if (bubble && window.Escritura) bubble.innerHTML = window.Escritura.render(finalText);
+                chatHistory.push({ role: 'assistant', content: fullText });
+                loadUser();
+
+                // Mostrar consumo de tokens del turno
+                if (window.lastUsage && bubble) {
+                    const u = window.lastUsage;
+                    const total = u.total_tokens != null ? u.total_tokens : (u.tokens != null ? u.tokens : null);
+                    if (total != null) {
+                        const tokLine = document.createElement('div');
+                        tokLine.style.cssText = 'font-size:11px; color:var(--text-sub); margin-top:6px; text-align:right; opacity:0.8;';
+                        tokLine.textContent = `Tokens: ${total}`;
+                        bubble.appendChild(tokLine);
+                    }
+                }
+            } else if (thought) {
+                thought.fail('No se recibió respuesta. Intenta de nuevo.');
+            } else if (bubble) {
+                bubble.innerHTML = '<span style="color:' + (getComputedStyle(document.documentElement).getPropertyValue('--danger') || '#dc2626') + '; font-weight:600;">El servidor cerró la conexión sin respuesta. Revisa los logs de Vercel.</span>';
+            }
+
+          } catch(err) {
+            const errMsg = err && err.message ? err.message : 'Error de conexión.';
+            if (thought) thought.fail(errMsg);
+            else if(bubble) bubble.innerHTML = '<span style="color:' + (getComputedStyle(document.documentElement).getPropertyValue('--danger') || '#dc2626') + '; font-weight:600;">' + errMsg + '</span>';
+          } finally {
+            if(chatSend) chatSend.disabled = false;
+            if(chatInput) chatInput.focus();
+          }
+        });
+      }
+
+      window.startNewChat = function() {
+        currentChatId = null;
+        chatHistory = [];
+        if(thread) {
+            thread.innerHTML = '';
+            thread.style.display = 'none';
+        }
+        if(welcomeScreen) welcomeScreen.style.display = 'flex';
+        if(suggestionChips) suggestionChips.style.display = 'flex';
+        document.getElementById('sidebar')?.classList.remove('is-open');
+        // Un chat nuevo comienza en la ruta principal.
+        if (window.location.pathname !== '/' || window.location.search) {
+          window.history.pushState({ numinationChatId: null }, '', '/');
+        }
+        // Foco en el input para empezar a escribir
+        if (chatInput) chatInput.focus();
+        loadSessions();
+      };
+
+      // Iniciar
+      loadUser();
+      loadSessions();
+
+      const initialChatId = chatIdFromPath();
+      if (initialChatId) loadChat(initialChatId);
+
+      window.addEventListener('popstate', () => {
+        const routeChatId = chatIdFromPath();
+
+        if (routeChatId) {
+          if (routeChatId !== currentChatId) loadChat(routeChatId);
+          return;
+        }
+
+        currentChatId = null;
+        chatHistory = [];
+        if (thread) {
+          thread.innerHTML = '';
+          thread.style.display = 'none';
+        }
+        if (welcomeScreen) welcomeScreen.style.display = 'flex';
+        if (suggestionChips) suggestionChips.style.display = 'flex';
+        loadSessions();
+      });
+
+      const style = document.createElement('style');
+      style.textContent = `@keyframes pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }`;
+      document.head.appendChild(style);
+
+    });
+  // Lógica para el Modal de Memoria
+  window.openMemoryModal = function() {
+    const modal = document.getElementById('page-create-memory');
+    if (modal) modal.style.display = 'flex';
+  };
+
+  window.closeMemoryModal = function() {
+    const modal = document.getElementById('page-create-memory');
+    if (modal) modal.style.display = 'none';
+    const titleInput = document.getElementById('memory-title-input');
+    const contentInput = document.getElementById('memory-content-input');
+    if (titleInput) titleInput.value = '';
+    if (contentInput) contentInput.value = '';
+  };
+
+  window.saveMemory = async function() {
+    const title = document.getElementById('memory-title-input').value.trim();
+    const content = document.getElementById('memory-content-input').value.trim();
+  
+    if (!title || !content) {
+      alert("Por favor llena ambos campos.");
+      return;
+    }
+
+    try {
+      const res = await fetch('/api/memory', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ title: title, content: content, type: 'USER' })
+      });
+    
+      if (res.ok) {
+        window.closeMemoryModal();
+        alert("Memoria guardada con éxito.");
+      } else {
+        alert("Error al guardar la memoria. Verifica el servidor.");
+      }
+    } catch(e) {
+      alert("Error de conexión.");
+    }
+  };
+
+// ==========================================
+// LÓGICA DEL CHAT INCÓGNITO
+// ==========================================
+const incognitoForm = document.getElementById('incognito-form');
+const incognitoInput = document.getElementById('incognito-input');
+const incognitoSend = document.getElementById('incognito-send');
+const incognitoThread = document.getElementById('incognito-thread');
+let incognitoHistory = [];
+
+if (incognitoInput) {
+    incognitoInput.addEventListener('input', () => {
+        incognitoSend.disabled = !incognitoInput.value.trim();
+    });
+}
+
+if (incognitoForm) {
+    incognitoForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const text = incognitoInput.value.trim();
+        if (!text) return;
+
+        incognitoInput.value = '';
+        incognitoSend.disabled = true;
+        
+        // Limpiar el estado vacío inicial si es el primer mensaje
+        if (incognitoHistory.length === 0) {
+            incognitoThread.innerHTML = '';
+            incognitoThread.style.justifyContent = 'flex-start';
+        }
+
+        // Añadir mensaje del usuario
+        incognitoThread.innerHTML += `<div class="message message--user" style="align-self:flex-end; margin-bottom:16px;"><div class="message-bubble" style="background:var(--accent); color:#fff;">${text}</div></div>`;
+        incognitoHistory.push({ role: 'user', content: text });
+
+        // Placeholder para la IA
+        const loadingId = 'loading-' + Date.now();
+        incognitoThread.innerHTML += `<div class="message message--assistant" id="${loadingId}" style="margin-bottom:16px;"><div class="message-avatar">N</div><div class="message-bubble"><span style="animation:pulse 1s infinite;">Pensando...</span></div></div>`;
+        incognitoThread.scrollTop = incognitoThread.scrollHeight;
+
+        try {
+            const res = await fetch('/api/chat/stream', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify({ 
+                    message: text, 
+                    history: incognitoHistory.slice(0, -1),
+                    role: 'student',
+                    incognito: true
+                })
+            });
+
+            if (!res.ok) throw new Error('Error de red');
+
+            const reader = res.body.getReader();
+            const decoder = new TextDecoder();
+            let fullText = '';
+            let buffer = '';
+            const bubble = document.getElementById(loadingId).querySelector('.message-bubble');
+            bubble.innerHTML = '';
+
+            let incognitoStreamError = null;
+
+            while (true) {
+                const { done, value } = await reader.read();
+                if (done) break;
+
+                buffer += decoder.decode(value, { stream: true });
+
+                let idx;
+                while ((idx = buffer.indexOf('\n\n')) !== -1) {
+                    const rawEvent = buffer.slice(0, idx);
+                    buffer = buffer.slice(idx + 2);
+
+                    const lines = rawEvent.split('\n');
+                    for (const line of lines) {
+                        if (line.startsWith('data: ')) {
+                            const payload = line.slice(6).trim();
+                            if (payload === '[DONE]') continue;
+
+                            try {
+                                const data = JSON.parse(payload);
+                                const token = data.token || data.content || data.delta || data.text || data.message;
+                                if (data.type === 'usage') {
+                                    window.lastUsage = data;
+                                }
+
+                                if (data.type === 'error' || data.error) {
+                                    incognitoStreamError = data.error || data.message || 'Error del servidor';
+                                    bubble.innerHTML = '<span style="color:' + (getComputedStyle(document.documentElement).getPropertyValue('--danger') || '#dc2626') + '; font-weight:600;">' + incognitoStreamError + '</span>';
+                                    break;
+                                } else if (token) {
+                                    fullText += token;
+                                    bubble.innerHTML = window.Escritura ? window.Escritura.render(fullText) : fullText;
+                                    incognitoThread.scrollTop = incognitoThread.scrollHeight;
+                                }
+                            } catch (err) {
+                                console.error('Error parseando JSON del stream (incognito):', payload, err);
+                            }
+                        }
+                    }
+
+                    if (incognitoStreamError) break;
+                }
+
+                if (incognitoStreamError) break;
+            }
+            
+            if (incognitoStreamError) {
+                return;
+            }
+            incognitoHistory.push({ role: 'assistant', content: fullText });
+
+            // Mostrar consumo de tokens del turno (incógnito)
+            if (window.lastUsage) {
+                const u = window.lastUsage;
+                const total = u.total_tokens != null ? u.total_tokens : (u.tokens != null ? u.tokens : null);
+                if (total != null) {
+                    const b = document.getElementById(loadingId).querySelector('.message-bubble');
+                    if (b) {
+                        const tokLine = document.createElement('div');
+                        tokLine.style.cssText = 'font-size:11px; color:var(--text-sub); margin-top:6px; text-align:right; opacity:0.8;';
+                        tokLine.textContent = `Tokens: ${total}`;
+                        b.appendChild(tokLine);
+                    }
+                }
+            }
+        } catch (err) {
+            document.getElementById(loadingId).querySelector('.message-bubble').textContent = 'Error de conexión.';
+        } finally {
+            incognitoSend.disabled = false;
+            incognitoInput.focus();
+        }
+    });
+}
+
+// Lógica del Chat de Voz
+let recognition = null;
+let isListening = false;
+
+if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    recognition = new SpeechRecognition();
+    recognition.lang = 'es-CO';
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    recognition.onstart = () => {
+        isListening = true;
+        document.getElementById('voice-visualizer').style.transform = 'scale(1.1)';
+        document.getElementById('voice-visualizer').style.backgroundColor = 'rgba(239, 68, 68, 0.2)';
+        document.getElementById('voice-status').textContent = 'Escuchando...';
+    };
+
+    recognition.onresult = async (event) => {
+        const text = event.results[0][0].transcript;
+        document.getElementById('voice-transcript').textContent = `"${text}"`;
+        document.getElementById('voice-status').textContent = 'Numi está pensando...';
+        
+        // Enviar al backend real
+        try {
+            const res = await fetch('/api/chat/stream', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify({ message: text, history: [], role: 'student' })
+            });
+            
+            const reader = res.body.getReader();
+            const decoder = new TextDecoder();
+            let fullText = '';
+            let buffer = '';
+
+            while (true) {
+                const { done, value } = await reader.read();
+                if (done) break;
+                buffer += decoder.decode(value, { stream: true });
+                const parts = buffer.split('\n\n');
+                buffer = parts.pop() || '';
+                for (const part of parts) {
+                    if (part.startsWith('data: ')) {
+                        try {
+                            const data = JSON.parse(part.slice(6));
+                            const token = data.token || data.content || data.delta || data.text || data.message;
+                            if (data.type === 'usage') {
+                                window.lastUsage = data;
+                            }
+                            if (token) fullText += token;
+                        } catch(e) {}
+                    }
+                }
+            }
+            
+            document.getElementById('voice-transcript').textContent = fullText;
+            document.getElementById('voice-status').textContent = 'Hablando...';
+
+            // Mostrar consumo de tokens del turno (voz)
+            if (window.lastUsage) {
+                const u = window.lastUsage;
+                const total = u.total_tokens != null ? u.total_tokens : (u.tokens != null ? u.tokens : null);
+                if (total != null) {
+                    const vs = document.getElementById('voice-status');
+                    if (vs) vs.textContent += ` (${total} tokens)`;
+                }
+            }
+            
+            // TTS (Text to Speech)
+            const utterance = new SpeechSynthesisUtterance(fullText);
+            utterance.lang = 'es-CO';
+            utterance.onend = () => {
+                document.getElementById('voice-status').textContent = 'Toca el micrófono para hablar de nuevo.';
+            };
+            window.speechSynthesis.speak(utterance);
+
+        } catch (err) {
+            document.getElementById('voice-status').textContent = 'Error de conexión.';
+        }
+    };
+
+    recognition.onend = () => {
+        isListening = false;
+        document.getElementById('voice-visualizer').style.transform = 'scale(1)';
+        document.getElementById('voice-visualizer').style.backgroundColor = 'var(--accent-soft)';
+    };
+}
+
+window.openVoiceChat = () => {
+    document.getElementById('voice-chat-overlay').style.display = 'flex';
+    document.getElementById('voice-transcript').textContent = '...';
+};
+
+window.closeVoiceChat = () => {
+    document.getElementById('voice-chat-overlay').style.display = 'none';
+    if (recognition) recognition.stop();
+    window.speechSynthesis.cancel();
+};
+
+window.toggleListening = () => {
+    if (!recognition) {
+        alert('Tu navegador no soporta el reconocimiento de voz.');
+        return;
+    }
+    if (isListening) {
+        recognition.stop();
+    } else {
+        window.speechSynthesis.cancel();
+        recognition.start();
+    }
+};
+
+  
+// PARCHE DE RESCATE
+window.toggleZenMode = function() {
+    document.body.classList.toggle('zen-mode');
+};
+window.shareChat = function() {
+    navigator.clipboard.writeText(window.location.href).then(() => {
+        alert('✅ Enlace del chat copiado al portapapeles');
+    });
+};
+window.openMemoryModal = function() {
+    const modal = document.getElementById('page-create-memory');
+    if (modal) modal.style.display = 'flex';
+};
+// CSS para el Modo Zen
+const zenStyle = document.createElement('style');
+zenStyle.textContent = `
+    body.zen-mode .sidebar { display: none !important; }
+    body.zen-mode .topbar { display: none !important; }
+    body.zen-mode .chat-area { padding-top: 20px; }
+`;
+document.head.appendChild(zenStyle);
+
+</script>
+<!-- MODAL CREAR MEMORIA -->
+<div class="page-overlay" id="page-create-memory" style="background:rgba(0,0,0,0.7); backdrop-filter: blur(5px); z-index: 9999; display: none; align-items: center; justify-content: center;">
+  <div style="background: var(--bg-soft); width: 90%; max-width: 400px; border-radius: 24px; padding: 24px; border: 1px solid var(--border); display: flex; flex-direction: column; gap: 16px; margin: auto;">
+    <h2 style="font-size: 22px; font-weight: 700; color: var(--text); margin-bottom: 8px;">Crear</h2>
+    
+    <div>
+      <label style="font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--text-sub); text-transform: uppercase; margin-bottom: 8px; display: block;">Título</label>
+      <input type="text" id="memory-title-input" placeholder="Nombre" style="width: 100%; padding: 14px; background: var(--bg); border: 1px solid var(--accent); border-radius: 12px; color: var(--text); font-size: 15px; outline: none; box-sizing: border-box;">
+    </div>
+    
+    <div>
+      <label style="font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--text-sub); text-transform: uppercase; margin-bottom: 8px; display: block;">Contenido</label>
+      <textarea id="memory-content-input" placeholder="Qué quieres que Numination recuerde" style="width: 100%; height: 100px; padding: 14px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; color: var(--text); font-size: 15px; outline: none; resize: none; box-sizing: border-box;"></textarea>
+    </div>
+    
+    <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 8px;">
+      <button onclick="window.closeMemoryModal()" style="padding: 10px 16px; background: transparent; border: none; color: var(--text-sub); font-weight: 600; cursor: pointer;">Cancelar</button>
+      <button onclick="window.saveMemory()" style="padding: 10px 20px; background: transparent; border: none; color: var(--accent); font-weight: 600; cursor: pointer;">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<<<<<<< HEAD
+=======
+<script src="/assets/js/education-menu.js" defer></script>
+>>>>>>> 12facd91 (BACK TOTO)
+</body>
+</html>

@@ -1,5 +1,5 @@
-const Metadata = require("next").Metadata;
-const Link = require("next/link").default;
+import type { Metadata } from "next";
+import Link from "next/link";
 
 const PAGE_TITLE = "¿Qué es Numination AI?";
 const PAGE_DESCRIPTION = "Numination es una plataforma de IA y workspace para desarrollo, no un campamento educativo. Descubre nuestras herramientas de IA, Coder integrado y sistema de créditos.";
@@ -27,7 +27,7 @@ const features = [
   "Multiplataforma: Accesible desde Android y Web"
 ];
 
-const metadata = {
+export const metadata: Metadata = {
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   openGraph: {
@@ -47,4 +47,33 @@ const metadata = {
   }
 };
 
-module.exports = { metadata, faqs, features };
+export default function QueEsNuminationPage() {
+  return (
+    <main className="relative">
+      <h1 className="sr-only">{PAGE_TITLE}</h1>
+      <section className="max-w-4xl mx-auto px-4 py-12">
+        <h2 className="text-3xl font-bold mb-8">{PAGE_TITLE}</h2>
+        <p className="text-lg mb-8">{PAGE_DESCRIPTION}</p>
+
+        <section className="mb-12">
+          <h3 className="text-2xl font-semibold mb-4">Preguntas frecuentes</h3>
+          {faqs.map((faq, i) => (
+            <div key={i} className="mb-4">
+              <h4 className="font-medium">{faq.question}</h4>
+              <p>{faq.answer}</p>
+            </div>
+          ))}
+        </section>
+
+        <section>
+          <h3 className="text-2xl font-semibold mb-4">Características</h3>
+          <ul className="list-disc pl-6 space-y-2">
+            {features.map((feature, i) => (
+              <li key={i}>{feature}</li>
+            ))}
+          </ul>
+        </section>
+      </section>
+    </main>
+  );
+}

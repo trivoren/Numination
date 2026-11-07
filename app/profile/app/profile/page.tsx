@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import ProfileClient from "./ProfileClient";
+import ProfileClient from "../../ProfileClient";
 import "./profile.css";
 
 export const metadata: Metadata = {

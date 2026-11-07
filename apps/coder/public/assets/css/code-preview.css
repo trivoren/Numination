@@ -4581,3 +4581,77 @@
    FIN · v6.0 · ULTRA PREMIUM EDITION
    Total: ~3,500 líneas · 4 temas · 60+ keyframes · 120+ variables
    ═══════════════════════════════════════════════════════════════════════ */
+
+/* ======================================================================
+   NUMINATION APP PALETTE BRIDGE
+   The preview modal inherits the same selected theme as Coder and Chat.
+   ====================================================================== */
+.nm-preview-modal,
+.nm-preview-templates,
+.nm-preview-confirm,
+.nm-preview-toast,
+.nm-preview-cmd {
+  --nm-bg: var(--c-bg, #ececec);
+  --nm-bg-soft: var(--c-bg-soft, #ffffff);
+  --nm-bg-hover: var(--c-bg-hover, #f0f0f0);
+  --nm-bg-active: var(--c-bg-active, #e7e7e7);
+  --nm-border: var(--c-border, #d8d8d8);
+  --nm-border-soft: var(--c-border-soft, #e2e2e2);
+  --nm-border-strong: var(--c-border-strong, #8a8a8a);
+  --nm-text: var(--c-text, #000000);
+  --nm-text-2: var(--c-text-2, #555555);
+  --nm-text-muted: var(--c-text-muted, #8a8a8a);
+  --nm-text-subtle: var(--c-text-subtle, #a0a0a0);
+  --nm-primary: var(--c-primary, #1e88c7);
+  --nm-primary-hover: var(--c-primary-hover, #42a5df);
+  --nm-primary-soft: var(--c-primary-soft, rgba(30, 136, 199, .12));
+  --nm-primary-glow: color-mix(in srgb, var(--nm-primary) 24%, transparent);
+}
+[data-theme="oscuro"] .nm-preview-modal,
+[data-theme="oscuro"] .nm-preview-templates,
+[data-theme="oscuro"] .nm-preview-confirm,
+[data-theme="oscuro"] .nm-preview-toast,
+[data-theme="oscuro"] .nm-preview-cmd {
+  --nm-bg: #121212; --nm-bg-soft: #1e1e1e; --nm-bg-hover: #262626;
+  --nm-bg-active: #303030; --nm-border: #333333; --nm-border-soft: #2b2b2b;
+  --nm-border-strong: #555555; --nm-text: #ffffff; --nm-text-2: #cccccc;
+  --nm-text-muted: #a0a0a0; --nm-text-subtle: #858585;
+  --nm-primary: #6ed7ff; --nm-primary-hover: #9be5ff;
+  --nm-primary-soft: rgba(110, 215, 255, .15);
+}
+[data-theme="medianoche"] .nm-preview-modal,
+[data-theme="medianoche"] .nm-preview-templates,
+[data-theme="medianoche"] .nm-preview-confirm,
+[data-theme="medianoche"] .nm-preview-toast,
+[data-theme="medianoche"] .nm-preview-cmd {
+  --nm-bg: #05070d; --nm-bg-soft: #0b0f1a; --nm-bg-hover: #12182a;
+  --nm-bg-active: #192238; --nm-border: #20263a; --nm-border-soft: #192238;
+  --nm-border-strong: #35405a; --nm-text: #f1f5ff; --nm-text-2: #cbd5e1;
+  --nm-text-muted: #aab4ca; --nm-text-subtle: #77839e;
+  --nm-primary: #3b82f6; --nm-primary-hover: #60a5fa;
+  --nm-primary-soft: rgba(59, 130, 246, .18);
+}
+[data-theme="gris"] .nm-preview-modal,
+[data-theme="gris"] .nm-preview-templates,
+[data-theme="gris"] .nm-preview-confirm,
+[data-theme="gris"] .nm-preview-toast,
+[data-theme="gris"] .nm-preview-cmd {
+  --nm-bg: #17181c; --nm-bg-soft: #202228; --nm-bg-hover: #292c33;
+  --nm-bg-active: #30343d; --nm-border: #383c45; --nm-border-soft: #30343d;
+  --nm-border-strong: #50545e; --nm-text: #f3f4f6; --nm-text-2: #d1d5db;
+  --nm-text-muted: #b0b4bd; --nm-text-subtle: #858b96;
+  --nm-primary: #60a5fa; --nm-primary-hover: #93c5fd;
+  --nm-primary-soft: rgba(96, 165, 250, .16);
+}
+[data-theme="morado"] .nm-preview-modal,
+[data-theme="morado"] .nm-preview-templates,
+[data-theme="morado"] .nm-preview-confirm,
+[data-theme="morado"] .nm-preview-toast,
+[data-theme="morado"] .nm-preview-cmd {
+  --nm-bg: #100d18; --nm-bg-soft: #181326; --nm-bg-hover: #211a32;
+  --nm-bg-active: #2b2140; --nm-border: #382b4f; --nm-border-soft: #2b2140;
+  --nm-border-strong: #514269; --nm-text: #f5f0ff; --nm-text-2: #ddd2ef;
+  --nm-text-muted: #c1b5d6; --nm-text-subtle: #9081aa;
+  --nm-primary: #a78bfa; --nm-primary-hover: #c4b5fd;
+  --nm-primary-soft: rgba(167, 139, 250, .18);
+}

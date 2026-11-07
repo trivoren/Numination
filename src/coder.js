@@ -9,7 +9,6 @@
 
 import loadHandler from '../api/coder/load.js';
 import saveHandler from '../api/coder/save.js';
-import executeHandler from '../api/coder/execute.js';
 import chatHandler from '../api/coder/chat.js';
 
 /**
@@ -25,7 +24,6 @@ export function mountCoderRoutes(app, requireAuth) {
 
   app.get('/api/coder/load', auth, loadHandler);
   app.post('/api/coder/save', auth, saveHandler);
-  app.post('/api/coder/execute', auth, executeHandler);
   app.post('/api/coder/chat', auth, chatHandler);
 }
 

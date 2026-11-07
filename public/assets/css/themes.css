@@ -3,7 +3,6 @@
  * Default post-login: blanco
  */
 :root,
-[data-theme="gray"],
 [data-theme="blanco"],
 [data-theme="light"] {
   --bg: #ececec;
@@ -77,7 +76,8 @@
   --is-dark: 1;
 }
 
-[data-theme="gris"] {
+[data-theme="gris"],
+[data-theme="gray"] {
   color-scheme: dark;
   --bg: #17181c;
   --surface: #202228;
@@ -101,4 +101,25 @@
   --accent: #a78bfa;
   --danger: #fb7185;
   --is-dark: 1;
+}
+
+
+/* Shared Numination component aliases */
+:root, [data-theme="blanco"], [data-theme="light"] {
+  color-scheme: light;
+  --c-bg: var(--bg); --c-bg-soft: var(--surface); --c-bg-hover: var(--surface-alt);
+  --c-border: var(--border); --c-text: var(--text-primary);
+  --c-text-muted: var(--text-secondary); --c-primary: var(--accent);
+}
+[data-theme="oscuro"] {
+  color-scheme: dark;
+  --c-bg: var(--bg); --c-bg-soft: var(--surface); --c-bg-hover: var(--surface-alt);
+  --c-border: var(--border); --c-text: var(--text-primary);
+  --c-text-muted: var(--text-secondary); --c-primary: var(--accent);
+}
+[data-theme="medianoche"], [data-theme="gris"], [data-theme="morado"] {
+  color-scheme: dark;
+  --c-bg: var(--bg); --c-bg-soft: var(--surface); --c-bg-hover: var(--surface-alt);
+  --c-border: var(--border); --c-text: var(--text-primary);
+  --c-text-muted: var(--text-secondary); --c-primary: var(--accent);
 }

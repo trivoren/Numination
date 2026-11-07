@@ -48,7 +48,7 @@
 .nm-explainer-btn__icon { display: inline-flex; }
 
 /* Modal FLOTANTE centrado (no panel lateral): nunca invaden el chat ni la
-   terminal. Se cierra con ✕, Esc o clic en el fondo atenuado. */
+   el editor. Se cierra con ✕, Esc o clic en el fondo atenuado. */
 .nm-explainer-backdrop {
   position: fixed;
   inset: 0;
@@ -413,7 +413,7 @@
     button.addEventListener('click', explain);
 
     host.appendChild(button);
-    buildPanel(); // modal flotante en document.body: jamás tapa chat/terminal
+    buildPanel(); // modal flotante en document.body: jamás tapa el chat
 
     state.button = button;
     state.mounted = true;

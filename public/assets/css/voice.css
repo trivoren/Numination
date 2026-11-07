@@ -19,18 +19,18 @@
 .nm-voice-speaker,
 .composer__mic,
 .nm-voice-topbar-btn {
-  --nv-bg: var(--c-bg, #ffffff);
-  --nv-bg-soft: var(--c-bg-soft, #f7f7f8);
-  --nv-bg-hover: var(--c-bg-hover, #f0f0f2);
-  --nv-border: var(--c-border, #e8e8ea);
-  --nv-border-soft: var(--c-border-soft, #f0f0f3);
-  --nv-text: var(--c-text, #0a0a14);
-  --nv-text-2: var(--c-text-2, #3a3a40);
-  --nv-text-muted: var(--c-text-muted, #6b6b70);
-  --nv-text-subtle: var(--c-text-subtle, #a0a0a5);
-  --nv-primary: var(--c-primary, #2563eb);
-  --nv-primary-hover: var(--c-primary-hover, #1d4ed8);
-  --nv-primary-soft: var(--c-primary-soft, rgba(37, 99, 235, 0.08));
+  --nv-bg: var(--c-bg, #ececec);
+  --nv-bg-soft: var(--c-bg-soft, #ffffff);
+  --nv-bg-hover: var(--c-bg-hover, #f0f0f0);
+  --nv-border: var(--c-border, #d8d8d8);
+  --nv-border-soft: var(--c-border-soft, #e2e2e2);
+  --nv-text: var(--c-text, #000000);
+  --nv-text-2: var(--c-text-2, #555555);
+  --nv-text-muted: var(--c-text-muted, #8a8a8a);
+  --nv-text-subtle: var(--c-text-subtle, #a0a0a0);
+  --nv-primary: var(--c-primary, #1e88c7);
+  --nv-primary-hover: var(--c-primary-hover, #42a5df);
+  --nv-primary-soft: var(--c-primary-soft, rgba(30, 136, 199, .12));
   --nv-primary-glow: rgba(37, 99, 235, 0.4);
   --nv-danger: #ef4444;
   --nv-danger-soft: rgba(239, 68, 68, 0.1);
@@ -45,25 +45,19 @@
   --nv-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
   --nv-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
   --nv-shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.3);
-  --nv-font: var(--font, 'Inter', system-ui, -apple-system, sans-serif);
+  --nv-font: var(--font, 'Manrope', system-ui, -apple-system, sans-serif);
   --nv-mono: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
   --nv-t: 220ms cubic-bezier(0.4, 0, 0.2, 1);
   --nv-t-slow: 340ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-[data-theme="medianoche"],
-[data-theme="oscuro"] {
-  --nv-bg: #13131f;
-  --nv-bg-soft: #0f0f15;
-  --nv-bg-hover: #1c1c2e;
-  --nv-border: #24243e;
-  --nv-border-soft: #1a1a2a;
-  --nv-text: #f0f0f5;
-  --nv-text-2: #d0d0e0;
-  --nv-text-muted: #8888aa;
-  --nv-text-subtle: #5a5a72;
-  --nv-primary-soft: rgba(37, 99, 235, 0.16);
-  --nv-shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.7);
+html[data-theme="oscuro"] .nm-voice-overlay,
+html[data-theme="oscuro"] .nm-voice-settings,
+html[data-theme="oscuro"] .nm-voice-speaker,
+html[data-theme="medianoche"] .nm-voice-overlay,
+html[data-theme="medianoche"] .nm-voice-settings,
+html[data-theme="medianoche"] .nm-voice-speaker {
+  --nv-shadow-lg: 0 20px 60px rgba(0, 0, 0, .55);
 }
 
 /* ═══════════════════════════════════════════════════════════════════════

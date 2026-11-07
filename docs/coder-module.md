@@ -13,7 +13,7 @@
 | Chat contextual sobre el proyecto | Un reemplazo de VS Code |
 | Diff viewer para propuestas de la IA | Un sistema de control de versiones real |
 | Persistencia de archivos en Postgres | Un filesystem |
-| Terminal simulada (comandos whitelist) | Una shell del sistema |
+| Chat IA con historial persistente por proyecto | Una shell de comandos |
 
 La decisión de **no ejecutar código** es deliberada: un sandbox real requiere aislamiento a nivel de kernel (gVisor, Firecracker) y ese costo no se justifica para el caso de uso actual. La "ejecución" se resuelve con un intérprete de comandos seguro y respuestas simuladas.
 
@@ -28,7 +28,7 @@ flowchart LR
         B[coder.js<br/>estado + render]
         C[editor: textarea + highlight]
         D[file tree]
-        E[terminal UI]
+        E[chat IA + historial]
         F[diff viewer]
     end
 
@@ -36,7 +36,6 @@ flowchart LR
         G[/api/coder/load]
         H[/api/coder/save]
         I[/api/coder/chat]
-        J[/api/coder/execute]
         K[_store.js]
     end
 
@@ -72,7 +71,6 @@ flowchart LR
 | `PUT` | `/api/coder/save` | `{ projectId, path, content }` | `{ ok, updatedAt }` |
 | `DELETE` | `/api/coder/files?projectId=&path=` | — | `{ ok }` |
 | `POST` | `/api/coder/chat` | `{ projectId, message, activeFile }` | SSE |
-| `POST` | `/api/coder/execute` | `{ projectId, command }` | `{ stdout, stderr, exitCode }` |
 | `GET` | `/api/coder/export?projectId=` | — | ZIP / JSON |
 
 ### Autenticación
@@ -311,39 +309,17 @@ El cliente parsea el `filename` y muestra un botón "Aplicar". Nunca se aplica a
 
 ---
 
-## 9. Terminal simulada
+## 9. Historial persistente del chat Coder
 
-`POST /api/coder/execute` **no** lanza procesos. Interpreta un conjunto cerrado de comandos.
+Cada conversación de Coder se guarda como un registro `Chat` con `mode = "coder"` y el `projectId` correspondiente. Los mensajes se guardan en `Message` y se recuperan al abrir el IDE.
 
-### Comandos soportados
+- `GET /api/chats` lista las conversaciones autenticadas.
+- `GET /api/chats/:chatId` recupera los mensajes ordenados por fecha.
+- Cada solicitud nueva envía el `chatId` activo a `POST /api/coder/chat`.
+- La respuesta incluye `chatId` y `projectId`, que el cliente conserva para continuar la misma conversación.
+- El botón **Nuevo chat** inicia otra conversación sin borrar las existentes.
 
-| Comando | Comportamiento |
-|---|---|
-| `ls [path]` | Lista hijos del path |
-| `cat <file>` | Devuelve contenido |
-| `pwd` | `/workspace/<project>` |
-| `cd <path>` | Cambia directorio virtual |
-| `echo <text>` | Imprime texto |
-| `clear` | Vacía la terminal (cliente) |
-| `help` | Lista comandos |
-| `node <file>` | Simula ejecución: devuelve eco del código + nota |
-| `npm install` | Simulado, sin red |
-| `git status` | Simulado |
-
-### Comandos **bloqueados**
-
-`rm -rf`, `curl`, `wget`, `ssh`, `sudo`, cualquier `;`, `|`, `&&`, `>`, `$(...)` y backticks.
-
-```js
-const FORBIDDEN = /[;|&><`$()]|\b(rm|sudo|curl|wget|ssh|nc|bash|sh)\b/;
-if (FORBIDDEN.test(cmd)) {
-  return { stdout: '', stderr: 'Comando no permitido en el sandbox.', exitCode: 126 };
-}
-```
-
-### Por qué
-
-Cualquier ejecución real en el host es RCE. Incluso con `child_process.exec` y listas negras, el escape es trivial (`$(...)`, variables de entorno, binarios alternativos). La única forma segura es un contenedor con seccomp y sin red, que está fuera del alcance actual.
+El historial se filtra por usuario, modo Coder y proyecto; una conversación de otro proyecto no se mezcla con la actual.
 
 ---
 
@@ -418,7 +394,7 @@ sequenceDiagram
 |---|---|---|
 | 1 | Resaltado por regex, no parser | Errores en strings anidados |
 | 2 | Sin autocompletado | UX inferior a VS Code |
-| 3 | Terminal simulada | Expectativa incumplida si el usuario espera ejecución real |
+| 3 | Historial de versiones | No hay rollback por archivo |
 | 4 | Sin control de versiones | No hay historial ni rollback |
 | 5 | Autoguardado sin debounce robusto | Requests innecesarios |
 | 6 | Sin tests de UI | Regresiones silenciosas |

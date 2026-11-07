@@ -1,11 +1,6 @@
 import { createRequire } from 'node:module';
-<<<<<<< HEAD
 const require = createRequire(import.meta.url);
 
-=======
-const require = createRequire(import.meta.url);
-
->>>>>>> 12facd91 (BACK TOTO)
 /* ═══════════════════════════════════════════════════════════════════════════
    NUMINATION · routes/rag.js · v2.0 (QStash Background Jobs)
    ───────────────────────────────────────────────────────────────────────
@@ -468,14 +463,3 @@ export function mountRagRoutes(app) {
 }
 
 export default { mountRagRoutes };
-<<<<<<< HEAD
-
-
-
-
-=======
-
-
-
-
->>>>>>> 12facd91 (BACK TOTO)

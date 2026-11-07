@@ -23,25 +23,13 @@
   <link rel="icon" href="/assets/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="512x512" href="/assets/img/logo-n.png">
 
-  <!-- Tipografías compartidas con Numination Chat (Inter UI / JetBrains Mono código) -->
+  <!-- Tipografías compartidas con Numination App (Manrope UI / JetBrains Mono código) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="/assets/css/coder.css" />
-
-  <!-- ════════════════════════════════════════════════════════════════════
-       FIX PRODUCCIÓN · CSP style-src no permite cdn.jsdelivr.net, así que
-       el <link> externo de xterm era bloqueado y la terminal quedaba sin
-       estilos (sin output visible, sin foco usable). Se embebe el CSS de
-       @xterm/xterm@5.5.0 verbatim (style-src 'unsafe-inline' sí lo permite).
-       ════════════════════════════════════════════════════════════════════ -->
-  <style>
-    /* xterm.min.css · @xterm/xterm@5.5.0 (vendored inline) */
-    .xterm{cursor:text;position:relative;user-select:none;-ms-user-select:none;-webkit-user-select:none}.xterm.focus,.xterm:focus{outline:0}.xterm .xterm-helpers{position:absolute;top:0;z-index:5}.xterm .xterm-helper-textarea{padding:0;border:0;margin:0;position:absolute;opacity:0;left:-9999em;top:0;width:0;height:0;z-index:-5;white-space:nowrap;overflow:hidden;resize:none}.xterm .composition-view{background:#000;color:#fff;display:none;position:absolute;white-space:nowrap;z-index:1}.xterm .composition-view.active{display:block}.xterm .xterm-viewport{background-color:#000;overflow-y:scroll;cursor:default;position:absolute;right:0;left:0;top:0;bottom:0}.xterm .xterm-screen{position:relative}.xterm .xterm-screen canvas{position:absolute;left:0;top:0}.xterm .xterm-scroll-area{visibility:hidden}.xterm-char-measure-element{display:inline-block;visibility:hidden;position:absolute;top:0;left:-9999em;line-height:normal}.xterm.enable-mouse-events{cursor:default}.xterm .xterm-cursor-pointer,.xterm.xterm-cursor-pointer{cursor:pointer}.xterm.column-select.focus{cursor:crosshair}.xterm .xterm-accessibility:not(.debug),.xterm .xterm-message{position:absolute;left:0;top:0;bottom:0;right:0;z-index:10;color:transparent;pointer-events:none}.xterm .xterm-accessibility-tree:not(.debug) ::selection{color:transparent}.xterm .xterm-accessibility-tree{user-select:text;white-space:pre}.xterm .live-region{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.xterm-dim{opacity:1!important}.xterm-underline-1{text-decoration:underline}.xterm-underline-2{text-decoration:double underline}.xterm-underline-3{text-decoration:wavy underline}.xterm-underline-4{text-decoration:dotted underline}.xterm-underline-5{text-decoration:dashed underline}.xterm-overline{text-decoration:overline}.xterm-overline.xterm-underline-1{text-decoration:overline underline}.xterm-overline.xterm-underline-2{text-decoration:overline double underline}.xterm-overline.xterm-underline-3{text-decoration:overline wavy underline}.xterm-overline.xterm-underline-4{text-decoration:overline dotted underline}.xterm-overline.xterm-underline-5{text-decoration:overline dashed underline}.xterm-strikethrough{text-decoration:line-through}.xterm-screen .xterm-decoration-container .xterm-decoration{z-index:6;position:absolute}.xterm-screen .xterm-decoration-container .xterm-decoration.xterm-decoration-top-layer{z-index:7}.xterm-decoration-overview-ruler{z-index:8;position:absolute;top:0;right:0;pointer-events:none}.xterm-decoration-top{z-index:2;position:relative}
-  </style>
-
-  <!-- ════════════════════════════════════════════════════════════════════
+<!-- ════════════════════════════════════════════════════════════════════
        CAPA PREMIUM · refina coder.css sin tocar el sistema base.
        Restrictiva a propósito: sólo detalle visual y estados nuevos.
        ════════════════════════════════════════════════════════════════════ -->
@@ -133,21 +121,23 @@
       </footer>
     </section>
 
-    <!-- ══════════ COLUMNA 3: CHAT IA + TERMINAL (pestañas) ══════════ -->
-    <section class="assistant-column" id="assistant-column" aria-label="Asistente y terminal">
-      <header class="assistant-tabs" role="tablist" aria-label="Paneles">
-        <button type="button" class="assistant-tabs__tab is-active" id="tab-chat" role="tab" aria-selected="true" aria-controls="panel-chat" tabindex="0">
+    <!-- ══════════ COLUMNA 3: ASISTENTE CODER ══════════ -->
+    <section class="assistant-column" id="assistant-column" aria-label="Asistente de código">
+      <header class="assistant-tabs" aria-label="Conversaciones de Coder">
+        <div class="assistant-tabs__heading" id="tab-chat">
           <span class="assistant-tabs__icon" aria-hidden="true">💬</span>
-          Chat IA
-        </button>
-        <button type="button" class="assistant-tabs__tab" id="tab-terminal" role="tab" aria-selected="false" aria-controls="panel-terminal" tabindex="-1">
-          <span class="assistant-tabs__icon" aria-hidden="true">⌨</span>
-          Terminal
-          <span class="assistant-tabs__dot" id="tab-terminal-dot" aria-hidden="true"></span>
-        </button>
+          <span>Chat IA</span>
+        </div>
+        <div class="coder-chat-controls">
+          <label class="sr-only" for="coder-chat-history">Conversaciones anteriores</label>
+          <select id="coder-chat-history" class="coder-chat-history" aria-label="Conversaciones anteriores">
+            <option value="">Nueva conversación</option>
+          </select>
+          <button type="button" id="coder-chat-new" class="coder-chat-new" aria-label="Nuevo chat" title="Nuevo chat">＋</button>
+        </div>
       </header>
 
-      <div class="assistant-panel" id="panel-chat" role="tabpanel" aria-labelledby="tab-chat">
+      <div class="assistant-panel" id="panel-chat" role="region" aria-label="Chat IA">
         <div class="chat-stream" id="chat-stream" aria-live="polite" aria-label="Conversación con la IA">
           <!-- agent-chat.js renderiza aquí -->
         </div>
@@ -202,17 +192,19 @@
             accept=".txt,.md,.json,.csv,.js,.jsx,.ts,.tsx,.py,.html,.css,.scss,.svg,.xml,.yaml,.yml,.sql,.sh,.dart,.java,.kt,.go,.rs,.swift,.toml">
         </form>
       </div>
+</section>
 
-      <div class="assistant-panel" id="panel-terminal" role="tabpanel" aria-labelledby="tab-terminal" hidden>
-        <div class="terminal-toolbar">
-          <span class="nm-dot" id="terminal-dot" aria-hidden="true"></span>
-          <span class="terminal-toolbar__title" id="terminal-title">Terminal · sandbox simulado</span>
-          <span class="terminal-toolbar__hint">↑/↓ historial · Ctrl+L limpiar</span>
-          <button type="button" class="btn btn--ghost" id="btn-terminal-clear" aria-label="Limpiar terminal">Limpiar</button>
-        </div>
-        <div id="terminal-mount" class="terminal-mount" aria-label="Terminal"></div>
-      </div>
-    </section>
+    <nav class="coder-mobile-bar" aria-label="Navegación de Coder">
+      <button type="button" class="coder-mobile-bar__button" data-coder-mobile="explorer" aria-controls="explorer" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h6l2 2h9v10a1.5 1.5 0 0 1-1.5 1.5h-14A1.5 1.5 0 0 1 3.5 18.5z"/><path d="M3.5 9h17"/></svg>
+        <span>Archivos</span>
+      </button>
+      <button type="button" class="coder-mobile-bar__button" data-coder-mobile="chat" aria-controls="assistant-column" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6a7.5 7.5 0 1 1 17-3.5z"/><path d="M8 10h8M8 14h5"/></svg>
+        <span>Chat IA</span>
+      </button>
+    </nav>
+    <button type="button" class="coder-mobile-scrim" data-coder-mobile-close hidden aria-label="Cerrar panel"></button>
   </main>
 
   <!-- ══════════ MODAL: DIFF VIEWER ══════════ -->
@@ -255,25 +247,21 @@
   <script src="/assets/js/ide-events.js"></script>
   <script src="/assets/js/numination-boot.js"></script>
   <script src="/assets/js/api-client.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/lib/xterm.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@xterm/addon-fit@0.10.0/lib/addon-fit.min.js"></script>
 
-  <!-- ══════════ EDITOR, ÁRBOL, DIFF, CHAT Y TERMINAL ══════════ -->
+  <!-- ══════════ EDITOR, ÁRBOL, DIFF Y CHAT ══════════ -->
   <script src="/assets/js/editor-core.js"></script>
   <script src="/assets/js/file-tree.js"></script>
   <script src="/assets/js/diff-viewer.js"></script>
   <script src="/assets/js/agent-chat.js"></script>
-  <script src="/assets/js/terminal.js"></script>
 
   <!-- ══════════ SUPER-EDITOR · Fase 2 ══════════
        autocomplete IA · búsqueda de archivos (Ctrl+P) · búsqueda global
        (Ctrl+Shift+F) · formateo (Shift+Alt+F) · buscar/reemplazar (Ctrl+H)
-       · drag & drop · vista previa en vivo · terminal con historial
+       · drag & drop · vista previa en vivo
        · sound effects · skeletons · offline · instalador PWA -->
   <script src="/assets/js/loading-skeletons.js"></script>
   <script src="/assets/js/toast-manager.js"></script>
   <script src="/assets/js/sound-effects.js"></script>
-  <script src="/assets/js/terminal-history.js"></script>
   <script src="/assets/js/code-explainer.js"></script>
   <script src="/assets/js/code-autocomplete.js"></script>
   <script src="/assets/js/file-search.js"></script>
@@ -285,69 +273,10 @@
   <script src="/assets/js/offline-mode.js"></script>
   <script src="/assets/js/pwa-installer.js"></script>
 
-  <!-- ══════════ CONTROLADOR DE SHELL: pestañas, guardado, enfoques ══════════ -->
+  <!-- ══════════ CONTROLADOR DE SHELL: guardado y protección de cambios ══════════ -->
   <script>
     (function () {
       'use strict';
-
-      /* ══ 1 · PESTAÑAS Chat IA / Terminal con semántica ARIA completa ══
-         Al pasar a "Terminal" se activa (inicia Enfoca) la terminal real;
-         al pasar de vuelta a "Chat IA" el foco vuelve al compositor.
-         Se emite `assistant:tab` por el bus para desacoplar módulos.     */
-      var TABS = [
-        { btn: document.getElementById('tab-chat'),       panel: document.getElementById('panel-chat'),       id: 'chat' },
-        { btn: document.getElementById('tab-terminal'),   panel: document.getElementById('panel-terminal'),   id: 'terminal' }
-      ];
-
-      function select(active, opts) {
-        var focusTerminal = false;
-        TABS.forEach(function (t) {
-          var isActive = t === active;
-          t.btn.classList.toggle('is-active', isActive);
-          t.btn.setAttribute('aria-selected', String(isActive));
-          t.btn.tabIndex = isActive ? 0 : -1;
-          t.panel.hidden = !isActive;
-          if (isActive && t.id === 'terminal') focusTerminal = true;
-        });
-        if (window.eventBus) window.eventBus.emit('assistant:tab', { id: active.id });
-        if (focusTerminal && window.NuminTerminal) {
-          window.NuminTerminal.activate(); // init si hace falta + fit + focus
-        } else if (active.id === 'chat') {
-          var input = document.getElementById('chat-input');
-          if (input && !input.disabled && matchMedia('(min-width: 1024px)').matches) input.focus();
-        }
-        if (opts && opts.focusBtn && active.btn) active.btn.focus();
-      }
-
-      TABS.forEach(function (t) {
-        t.btn.addEventListener('click', function () { select(t); });
-      });
-
-      /* Navegación con teclado: ←/→ mueven el foco entre pestañas. */
-      var tablist = document.querySelector('.assistant-tabs');
-      tablist && tablist.addEventListener('keydown', function (e) {
-        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' && e.key !== 'Home' && e.key !== 'End') return;
-        e.preventDefault();
-        var order = TABS;
-        var i = order.findIndex(function (t) { return t.btn.getAttribute('aria-selected') === 'true'; });
-        var next = i;
-        if (e.key === 'ArrowLeft') next = (i - 1 + order.length) % order.length;
-        else if (e.key === 'ArrowRight') next = (i + 1) % order.length;
-        else if (e.key === 'Home') next = 0;
-        else next = order.length - 1;
-        select(order[next], { focusBtn: true });
-      });
-
-      /* Modo hash: /coder.html#terminal aterriza como pestaña terminal. */
-      if (window.location.hash === '#terminal') {
-        requestAnimationFrame(function () { select(TABS[1]); });
-      }
-      window.addEventListener('hashchange', function () {
-        if (window.location.hash === '#terminal') select(TABS[1]);
-        else if (window.location.hash === '#chat') select(TABS[0]);
-      });
-
-      /* ══ 2 · BOTÓN GUARDAR: icono de disco → spin → check verde ══ */
       var saveBtn = document.getElementById('btn-save');
       var saveLabel = document.getElementById('btn-save-label');
       var saveTimer = null;
@@ -379,29 +308,20 @@
           if (data && data.isDirty) saveBtn && saveBtn.classList.add('is-dirty');
           else saveBtn && saveBtn.classList.remove('is-dirty');
         });
-        window.eventBus.on('chat:error', function () {
-          setSaveState('');                 // desbloquea si el guardado era post-chat
-        });
+        window.eventBus.on('chat:error', function () { setSaveState(''); });
       }
 
-      /* Ctrl+S con el foco FUERA de Monaco (p.ej. escribiendo en el chat).
-         Si Monaco ya maneja la tecla, su preventDefault corta el doble envío. */
       document.addEventListener('keydown', function (e) {
         if ((e.ctrlKey || e.metaKey) && String(e.key).toLowerCase() === 's') {
           if (e.defaultPrevented) return;
           e.preventDefault();
           setSaveState('saving');
-          if (window.eventBus) window.eventBus.emit('file:save', { path: window.EditorState?.getActiveFile?.()?.path });
+          if (window.eventBus) window.eventBus.emit('file:save', {
+            path: window.EditorState?.getActiveFile?.()?.path
+          });
         }
       });
 
-      /* ══ 3 · LIMPIAR TERMINAL desde su barra ══ */
-      var clearBtn = document.getElementById('btn-terminal-clear');
-      clearBtn && clearBtn.addEventListener('click', function () {
-        if (window.NuminTerminal) window.NuminTerminal.clear();
-      });
-
-      /* ══ 4 · Warn antes de perder cambios sin guardar ══ */
       window.addEventListener('beforeunload', function (e) {
         if (window.EditorState && typeof window.EditorState.isDirty === 'function' && window.EditorState.isDirty()) {
           e.preventDefault();
@@ -411,5 +331,6 @@
     })();
   </script>
   <script type="module" crossorigin src="/assets/index-gZXXf3m-.js"></script>
+  <script src="/assets/js/coder-responsive.js"></script>
 </body>
 </html>

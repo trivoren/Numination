@@ -425,10 +425,8 @@ JSON con todas las memorias del usuario.
 | `PUT` | `/api/coder/save` | `{ projectId, path, content }` |
 | `DELETE` | `/api/coder/files` | `{ projectId, path }` |
 | `POST` | `/api/coder/chat` | `{ projectId, message, activeFile, mode }` (SSE) |
-| `POST` | `/api/coder/execute` | `{ projectId, command }` |
 | `GET` | `/api/coder/export?projectId=` | — |
 
-### `POST /api/coder/execute`
 
 ```json
 { "projectId": "uuid", "command": "ls src" }
@@ -1225,10 +1223,8 @@ JSON con todas las memorias del usuario.
 | `PUT` | `/api/coder/save` | `{ projectId, path, content }` |
 | `DELETE` | `/api/coder/files` | `{ projectId, path }` |
 | `POST` | `/api/coder/chat` | `{ projectId, message, activeFile, mode }` (SSE) |
-| `POST` | `/api/coder/execute` | `{ projectId, command }` |
 | `GET` | `/api/coder/export?projectId=` | — |
 
-### `POST /api/coder/execute`
 
 ```json
 { "projectId": "uuid", "command": "ls src" }

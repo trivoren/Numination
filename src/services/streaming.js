@@ -108,7 +108,7 @@ const HISTORY_MAX_CHARS    = 6000;
 
 const REASONING_PREFIX = `INSTRUCCIÓN ESPECIAL — MODO RAZONAMIENTO:
 
-Piensa paso a paso ANTES de responder. Todo tu proceso mental DEBE ir envuelto exactamente entre las etiquetas <thinking> y </thinking>. Después del cierre </thinking>, escribe la respuesta final limpia y directa para el estudiante.
+Piensa paso a paso ANTES de responder. Todo tu proceso mental DEBE ir envuelto exactamente entre las etiquetas <thinking> y </thinking>. Después del cierre </thinking>, escribe la respuesta final limpia y directa para el usuario.
 
 Formato EXACTO:
 <thinking>
@@ -123,9 +123,8 @@ REGLAS:
 - NO repitas el contenido del razonamiento en la respuesta final.
 - Sé breve en la respuesta final, detallado en el razonamiento.
 - Usa ejemplos de Colombia cuando aplique.
-- Nunca hagas la tarea por el estudiante — guíalo.
 
-PREGUNTA DEL ESTUDIANTE:
+MENSAJE DEL USUARIO:
 `;
 
 /* ═══════════════════════════════════════════════════════════════════════

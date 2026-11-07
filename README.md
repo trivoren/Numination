@@ -23,7 +23,7 @@ Numination es una plataforma de IA para programadores, estudiantes y equipos que
 | Producto | Qué resuelve |
 |---|---|
 | **Chat IA** | Conversación con streaming en tiempo real, búsqueda web, adjuntos e imágenes |
-| **Modo Coder** | IDE en el navegador con editor, file tree, terminal simulada y diff viewer |
+| **Modo Coder** | IDE en el navegador con editor, explorador de archivos, chat IA persistente y diff viewer |
 | **Sistema RAG** | Ingesta de PDFs, chunking, embeddings y búsqueda semántica sobre documentos propios |
 | **Personas** | Perfiles de IA con system prompt, temperatura, avatar y color configurables |
 
@@ -220,7 +220,6 @@ Todos los endpoints viven bajo `/api/`. La referencia completa, con parámetros 
 | Chat | `GET /api/chats`, `POST /api/chat/stream`, `POST /api/chat` |
 | Memorias | `GET /api/memories`, `POST /api/memories`, `GET /api/memories/stats` |
 | RAG | `POST /api/rag/upload`, `POST /api/rag/query` |
-| Coder | `POST /api/coder/chat`, `POST /api/coder/execute` |
 | Pagos | `POST /api/payments/orders`, `POST /api/payments/webhooks/paypal` |
 | Salud | `GET /api/health`, `GET /api/version` |
 
@@ -262,7 +261,7 @@ Si encuentras una vulnerabilidad, **no abras un issue público**. Sigue el proce
 | [docs/api-reference.md](docs/api-reference.md) | Contratos de la API |
 | [docs/database-schema.md](docs/database-schema.md) | Esquema SQL, índices y RLS |
 | [docs/ai-orchestration.md](docs/ai-orchestration.md) | Cascada de modelos y prompts |
-| [docs/coder-module.md](docs/coder-module.md) | IDE, file tree, terminal y diff viewer |
+| [docs/coder-module.md](docs/coder-module.md) | IDE, explorador de archivos, chat IA y diff viewer |
 | [docs/memory-system.md](docs/memory-system.md) | Chunking, embeddings y pgvector |
 | [docs/payment-flow.md](docs/payment-flow.md) | PayPal, idempotencia y ledger |
 | [docs/security.md](docs/security.md) | Modelo de amenazas y controles |

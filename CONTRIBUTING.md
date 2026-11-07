@@ -147,7 +147,6 @@ El historial se lee. Usamos el estándar **Conventional Commits**:
 ```text
 feat(payments): otorgar créditos desde el catálogo en webhook
 fix(rag): crear índice HNSW en rag_chunks
-docs(api): documentar /api/coder/execute
 refactor(auth): extraer verificación de jti a middleware
 test(payments): cubrir replay de webhook
 chore(deps): actualizar express a 5.2.1

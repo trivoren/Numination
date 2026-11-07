@@ -1397,7 +1397,10 @@
 
             const coderLink = document.createElement('a');
             coderLink.className = 'project-open-coder';
-            coderLink.href = 'https://coder.numination.app/c/' + encodeURIComponent(projectId);
+            const coderOrigin = (location.hostname === "localhost" || location.hostname.endsWith(".localhost"))
+              ? `${location.protocol}//coder.localhost${location.port ? ":" + location.port : ""}`
+              : "https://coder.numination.app";
+            coderLink.href = `${coderOrigin}/c/${encodeURIComponent(projectId)}`;
             coderLink.textContent = 'Abrir en Coder';
             actions.appendChild(coderLink);
             card.appendChild(actions);
@@ -1633,7 +1636,7 @@
                   message: text, 
                   history: chatHistory.slice(0, -1),
                   chatId: currentChatId,
-                  role: 'student'
+                  role: 'general'
               })
             });
 
@@ -2000,7 +2003,7 @@ if (incognitoForm) {
                 body: JSON.stringify({ 
                     message: text, 
                     history: incognitoHistory.slice(0, -1),
-                    role: 'student',
+                    role: 'general',
                     incognito: true
                 })
             });
@@ -2118,7 +2121,7 @@ if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 credentials: 'include',
-                body: JSON.stringify({ message: text, history: [], role: 'student' })
+                body: JSON.stringify({ message: text, history: [], role: 'general' })
             });
             
             const reader = res.body.getReader();

@@ -1,6 +1,6 @@
 /**
  * Numination · Modo Coder — ide-events.js
- * Bus de eventos del IDE. Desacopla File Tree, Monaco, Chat, Terminal y Diff
+ * Bus de eventos del IDE. Desacopla File Tree, Monaco, Chat y Diff
  * sin que ninguno tenga una referencia directa a otro.
  *
  * Dos canales de escucha:

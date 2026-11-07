@@ -41,13 +41,6 @@ try {
   });
   ok('POST /api/coder/save responde 401 sin sesión', save.status === 401, `status=${save.status}`);
 
-  const exec = await call('/api/coder/execute', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ command: 'ls' })
-  });
-  ok('POST /api/coder/execute responde 401 sin sesión', exec.status === 401, `status=${exec.status}`);
-
   const chat = await call('/api/coder/chat', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

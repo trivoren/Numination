@@ -18,27 +18,27 @@
 
 .nm-pay {
   /* ── Superficies ───────────────────────────────────────────────────── */
-  --pay-bg: #0a0a0c;
-  --pay-bg-elev: #101014;
-  --pay-bg-elev-2: #16161b;
-  --pay-surface: #121216;
-  --pay-surface-hover: #17171d;
+  --pay-bg: var(--base, #ececec);
+  --pay-bg-elev: var(--surface, #ffffff);
+  --pay-bg-elev-2: var(--surface-2, #f0f0f0);
+  --pay-surface: var(--surface, #ffffff);
+  --pay-surface-hover: var(--surface-2, #f0f0f0);
 
   /* ── Bordes ────────────────────────────────────────────────────────── */
-  --pay-border: #26262c;
-  --pay-border-strong: #33333c;
+  --pay-border: var(--line, #d8d8d8);
+  --pay-border-strong: var(--ink-3, #8a8a8a);
   --pay-border-accent: #2563eb;
 
   /* ── Texto ─────────────────────────────────────────────────────────── */
-  --pay-text: #f4f4f5;
-  --pay-text-muted: #a1a1aa;
-  --pay-text-dim: #71717a;
+  --pay-text: var(--ink, #000000);
+  --pay-text-muted: var(--ink-2, #666666);
+  --pay-text-dim: var(--ink-3, #8a8a8a);
 
   /* ── Marca ─────────────────────────────────────────────────────────── */
-  --pay-accent: #2563eb;
-  --pay-accent-hover: #60a5fa;
-  --pay-accent-soft: rgba(59, 130, 246, 0.14);
-  --pay-accent-glow: rgba(59, 130, 246, 0.28);
+  --pay-accent: var(--accent, #1e88c7);
+  --pay-accent-hover: var(--accent-2, #42a5df);
+  --pay-accent-soft: var(--accent-dim, rgba(30, 136, 199, .12));
+  --pay-accent-glow: color-mix(in srgb, var(--accent, #1e88c7) 28%, transparent);
 
   /* ── Estado ────────────────────────────────────────────────────────── */
   --pay-ok: #22c55e;
@@ -65,7 +65,7 @@
   --pay-dur: 220ms;
 
   /* ── Tipografía (hereda Inter del documento) ───────────────────────── */
-  --pay-font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --pay-font: var(--font-ui, "Manrope"), system-ui, sans-serif;
   --pay-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   position: relative;

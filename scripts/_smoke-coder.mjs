@@ -4,7 +4,6 @@
  */
 import { parseCodeContext, buildContextSummary } from '../services/context-parser.js';
 import { buildCoderSystemPrompt, buildCoderUserPrompt, extractCodeBlock, clampCode } from '../services/code-prompts.js';
-import { validateCommand } from '../api/coder/execute.js';
 
 let failures = 0;
 const ok = (name, cond, extra = '') => {
@@ -54,18 +53,8 @@ ok('devuelve null sin bloque', extractCodeBlock('solo texto') === null);
 const clamped = clampCode('a'.repeat(50000));
 ok('recorta código largo', clamped.truncated && clamped.code.length < 50000);
 
-console.log('\n[3] execute.js · validación de comandos');
-ok('rechaza "; rm -rf"', validateCommand('ls; rm -rf /').ok === false);
-ok('rechaza "&&"', validateCommand('ls && whoami').ok === false);
-ok('rechaza redirección', validateCommand('cat a > b').ok === false);
-ok('rechaza binario desconocido', validateCommand('rm -rf /').ok === false);
-ok('rechaza multilínea', validateCommand('ls\nwhoami').ok === false);
-ok('acepta ls', validateCommand('ls -la').ok === true);
-ok('acepta npm install', validateCommand('npm install express').ok === true);
-ok('acepta node archivo', validateCommand('node index.js').ok === true);
-ok('rechaza longitud excesiva', validateCommand('x'.repeat(300)).ok === false);
 
-console.log('\n[4] diff-viewer · algoritmo (entorno simulado)');
+console.log('\n[3] diff-viewer · algoritmo (entorno simulado)');
 const { JSDOMless } = { JSDOMless: null };
 globalThis.window = {
   addEventListener() {}, dispatchEvent() {}, CustomEvent: class { constructor(t, o) { this.type = t; this.detail = o?.detail; } },

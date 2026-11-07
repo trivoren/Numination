@@ -19,8 +19,7 @@ const jsFiles = [
   'public/assets/js/editor-core.js',
   'public/assets/js/file-tree.js',
   'public/assets/js/diff-viewer.js',
-  'public/assets/js/agent-chat.js',
-  'public/assets/js/terminal.js'
+  'public/assets/js/agent-chat.js'
 ];
 
 let failures = 0;
@@ -34,8 +33,8 @@ const htmlIds = new Set([...html.matchAll(/id="([^"]+)"/g)].map((m) => m[1]));
 const requiredIds = [
   'coder-app', 'file-tree', 'btn-refresh-tree', 'explorer-user', 'btn-save',
   'editor-tabs', 'monaco-container', 'editor-loading', 'status-file', 'status-dirty',
-  'status-language', 'tab-chat', 'tab-terminal', 'panel-chat', 'panel-terminal',
-  'terminal-mount', 'chat-form', 'chat-input', 'btn-send', 'chat-stream',
+  'status-language', 'tab-chat', 'panel-chat', 'coder-chat-history', 'coder-chat-new',
+  'chat-form', 'chat-input', 'btn-send', 'chat-stream',
   'diff-modal', 'diff-body', 'diff-stats', 'diff-stat-add', 'diff-stat-del',
   'diff-modal-title', 'toast-stack'
 ];
@@ -96,7 +95,7 @@ const order = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map((m) =>
 const idx = (needle) => order.findIndex((s) => s.includes(needle));
 ok('ide-events.js antes de numination-boot.js', idx('ide-events.js') > -1 && idx('ide-events.js') < idx('numination-boot.js'));
 ok('numination-boot.js antes de los módulos', idx('numination-boot.js') < idx('editor-core.js'));
-ok('api-client.js antes de file-tree/agent-chat/terminal',
+ok('api-client.js antes de file-tree/agent-chat',
   idx('api-client.js') > -1 && idx('api-client.js') < idx('file-tree.js') && idx('api-client.js') < idx('agent-chat.js'));
 ok('diff-viewer.js antes de agent-chat.js', idx('diff-viewer.js') < idx('agent-chat.js'));
 ok('editor-core.js antes de file-tree.js', idx('editor-core.js') < idx('file-tree.js'));
@@ -110,18 +109,20 @@ console.log('\n[6] contratos de API (frontend ↔ backend)');
 const apiClient = read('public/assets/js/api-client.js');
 const agentChat = read('public/assets/js/agent-chat.js');
 const fileTree = read('public/assets/js/file-tree.js');
-const terminal = read('public/assets/js/terminal.js');
 ok('el chat llama a /api/coder/chat', agentChat.includes('/api/coder/chat'));
 ok('el árbol llama a /api/coder/load', fileTree.includes('/api/coder/load'));
 ok('el árbol guarda en /api/coder/save', fileTree.includes('/api/coder/save'));
-ok('la terminal llama a /api/coder/execute', terminal.includes('/api/coder/execute'));
 ok('el cliente expone stream()', apiClient.includes('stream:') || apiClient.includes('stream('));
+ok('el chat lista conversaciones Coder', agentChat.includes("requestJson('/api/chats')"));
+ok('el chat restaura mensajes anteriores', agentChat.includes("requestJson('/api/chats/' + encodeURIComponent(chatId))"));
+ok('el chat reutiliza chatId', agentChat.includes('chatId: activeChatId'));
+const bridge = read('public/assets/js/supabase-prod-bridge.js');
+ok('el puente devuelve chatId del backend', bridge.includes('chatId: data.chatId || null'));
 
-console.log('\n[7] backend: las 4 rutas existen');
+console.log('\n[7] backend: las rutas activas existen');
 const backend = [
   ['api/coder/load.js', 'GET'],
   ['api/coder/save.js', 'POST'],
-  ['api/coder/execute.js', 'POST'],
   ['api/coder/chat.js', 'POST']
 ];
 for (const [file, method] of backend) {
@@ -135,7 +136,7 @@ for (const [file, method] of backend) {
   ok(`${file} declara ${method}`, okPattern && src.includes(`'${method}'`));
 }
 const mount = read('src/coder.js');
-for (const route of ['/api/coder/load', '/api/coder/save', '/api/coder/execute', '/api/coder/chat']) {
+for (const route of ['/api/coder/load', '/api/coder/save', '/api/coder/chat']) {
   ok(`montada ${route}`, mount.includes(route));
 }
 const index = read('src/index.js');
@@ -144,13 +145,13 @@ ok('mountCoderRoutes invocado en src/index.js', index.includes('mountCoderRoutes
 console.log('\n[8] entrada standalone y sincronización de temas');
 const standalone = read('apps/coder/index.html');
 const standaloneDist = read('apps/coder/dist/index.html');
-for (const script of ['editor-core.js', 'file-tree.js', 'agent-chat.js', 'terminal.js', 'coder-theme.js']) {
+for (const script of ['editor-core.js', 'file-tree.js', 'agent-chat.js', 'coder-theme.js']) {
   ok(`standalone carga ${script}`, standalone.includes(`/assets/js/${script}`));
   ok(`dist carga ${script}`, standaloneDist.includes(`/assets/js/${script}`));
 }
+ok('terminal eliminada del HTML', !/terminal|xterm/i.test(html));
 ok('standalone carga la entrada Vite', standalone.includes('src=\"/src/main.ts\"'));
 ok('dist carga el bundle Vite', /src=\"\/assets\/index-[^\"]+\.js\"/.test(standaloneDist));
-const bridge = read('public/assets/js/supabase-prod-bridge.js');
 ok('puente mapea el árbol Coder a Projects', bridge.includes("path === '/coder/load'"));
 ok('puente mapea guardado Coder a Projects', bridge.includes("path === '/coder/save'"));
 ok('sesión informa authenticated al explorador', bridge.includes('authenticated: true'));

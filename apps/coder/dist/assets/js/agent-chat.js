@@ -12,6 +12,8 @@
   const attachmentList = document.getElementById('chat-attachment-list');
   const micBtn = document.getElementById('chat-mic-btn');
   const overthinkInput = document.getElementById('chat-overthink');
+  const conversationSelect = document.getElementById('coder-chat-history');
+  const newChatButton = document.getElementById('coder-chat-new');
 
   const history = [];
   const pendingAttachments = [];
@@ -21,6 +23,11 @@
   let streamingNode = null;
   let busy = false;
   let recognition = null;
+  let activeChatId = null;
+  let activeProjectId = null;
+  let activeUserId = null;
+  let conversations = [];
+  let loadingConversation = false;
 
   const ICONS = {
     copy: 'M8 8V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-4 M5 7h9a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z',
@@ -332,6 +339,183 @@
     node.querySelector('.caret')?.remove();
   }
 
+  function chatStorageKey() {
+    return activeUserId && activeProjectId
+      ? `numination-coder-active-chat:${activeUserId}:${activeProjectId}`
+      : null;
+  }
+
+  function persistActiveChat() {
+    const key = chatStorageKey();
+    if (!key) return;
+    try {
+      if (activeChatId) localStorage.setItem(key, activeChatId);
+      else localStorage.removeItem(key);
+    } catch (_) {}
+  }
+
+  async function requestJson(url, options = {}) {
+    const response = await window.fetch(url, Object.assign({
+      method: 'GET',
+      credentials: 'same-origin',
+      cache: 'no-store',
+      headers: { Accept: 'application/json' }
+    }, options));
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || `Error HTTP ${response.status}`);
+    return data;
+  }
+
+  function setConversationOptions(items, selectedId) {
+    if (!conversationSelect) return;
+    const options = [new Option('Nueva conversación', '')];
+    items.forEach((chat) => {
+      const label = String(chat.title || 'Conversación').trim().slice(0, 72) || 'Conversación';
+      const date = chat.updatedAt ? new Date(chat.updatedAt) : null;
+      const suffix = date && !Number.isNaN(date.getTime())
+        ? ` · ${date.toLocaleDateString('es-CO', { day: '2-digit', month: 'short' })}` : '';
+      options.push(new Option(label + suffix, String(chat.id)));
+    });
+    conversationSelect.replaceChildren(...options);
+    conversationSelect.value = selectedId || '';
+  }
+
+  function showEmptyConversation() {
+    streamEl?.replaceChildren();
+    addMessage('note', 'Describe qué quieres construir o qué cambio necesitas en tu proyecto.');
+  }
+
+  function normalizeMessage(message) {
+    if (!message || typeof message !== 'object') return null;
+    const role = String(message.role || '').toLowerCase();
+    const content = typeof message.content === 'string' ? message.content : '';
+    if (!content.trim()) return null;
+    if (role === 'user') return { role: 'user', content };
+    if (role === 'assistant' || role === 'ai' || role === 'coder') return { role: 'assistant', content };
+    return null;
+  }
+
+  async function loadConversation(chatId) {
+    if (!chatId || !streamEl) return false;
+    loadingConversation = true;
+    if (input) input.disabled = true;
+    try {
+      const data = await requestJson('/api/chats/' + encodeURIComponent(chatId));
+      const messages = Array.isArray(data.messages)
+        ? data.messages
+        : (Array.isArray(data.chat?.messages) ? data.chat.messages : []);
+      const normalized = messages.map(normalizeMessage).filter(Boolean);
+      streamEl.replaceChildren();
+      history.length = 0;
+      normalized.forEach((message) => {
+        addMessage(message.role === 'user' ? 'user' : 'ai', message.content);
+        history.push(message);
+      });
+      while (history.length > MAX_HISTORY) history.shift();
+      if (!normalized.length) showEmptyConversation();
+      activeChatId = String(chatId);
+      persistActiveChat();
+      if (conversationSelect) conversationSelect.value = activeChatId;
+      scrollToBottom();
+      return true;
+    } catch (error) {
+      console.error('[agent-chat] no se pudo cargar el historial:', error);
+      window.NuminToast?.error?.('No se pudo cargar esta conversación: ' + error.message);
+      return false;
+    } finally {
+      loadingConversation = false;
+      if (input) input.disabled = busy;
+    }
+  }
+
+  async function initializeConversationHistory() {
+    try {
+      const session = await window.NuminationAuth?.getSession?.();
+      activeUserId = session?.user?.id || null;
+      if (!activeUserId) {
+        showEmptyConversation();
+        return;
+      }
+
+      const route = window.location.pathname.match(/^\/c\/([^/]+)\/?$/);
+      const routeProjectId = route ? decodeURIComponent(route[1]) : null;
+      if (routeProjectId) activeProjectId = routeProjectId;
+      if (!activeProjectId) {
+        try { activeProjectId = localStorage.getItem('numination-prod-coder-project:' + activeUserId); } catch (_) {}
+      }
+
+      const data = await requestJson('/api/chats');
+      const allChats = Array.isArray(data.chats) ? data.chats : [];
+      const coderChats = allChats.filter((chat) =>
+        chat && chat.mode === 'coder' && chat.isGhost !== true && typeof chat.id === 'string'
+      );
+
+      if (!activeProjectId && coderChats.length) {
+        activeProjectId = coderChats.find((chat) => chat.projectId)?.projectId || null;
+      }
+      conversations = activeProjectId
+        ? coderChats.filter((chat) => chat.projectId === activeProjectId)
+        : coderChats;
+
+      const storageKey = chatStorageKey();
+      let savedChatId = null;
+      try { savedChatId = storageKey ? localStorage.getItem(storageKey) : null; } catch (_) {}
+      const selected = conversations.find((chat) => chat.id === savedChatId)
+        || conversations[0]
+        || null;
+      setConversationOptions(conversations, selected?.id || '');
+
+      if (selected) {
+        await loadConversation(selected.id);
+      } else {
+        activeChatId = null;
+        persistActiveChat();
+        showEmptyConversation();
+      }
+    } catch (error) {
+      console.error('[agent-chat] error inicializando historial:', error);
+      showEmptyConversation();
+      if (error?.status !== 401) {
+        window.NuminToast?.error?.('No se pudo cargar el historial de Coder. ' + (error.message || ''));
+      }
+    }
+  }
+
+  async function refreshConversationList(preferredId) {
+    try {
+      const data = await requestJson('/api/chats');
+      const chats = (Array.isArray(data.chats) ? data.chats : []).filter((chat) =>
+        chat && chat.mode === 'coder' && chat.isGhost !== true &&
+        (!activeProjectId || chat.projectId === activeProjectId)
+      );
+      conversations = chats;
+      setConversationOptions(chats, preferredId || activeChatId || '');
+    } catch (error) {
+      console.warn('[agent-chat] no se pudo actualizar lista de chats:', error);
+    }
+  }
+
+  function startNewConversation() {
+    if (busy || loadingConversation) return;
+    activeChatId = null;
+    history.length = 0;
+    persistActiveChat();
+    setConversationOptions(conversations, '');
+    showEmptyConversation();
+    input?.focus();
+  }
+
+  conversationSelect?.addEventListener('change', () => {
+    const id = conversationSelect.value;
+    if (!id) {
+      startNewConversation();
+      return;
+    }
+    if (!busy) loadConversation(id);
+  });
+
+  newChatButton?.addEventListener('click', startNewConversation);
+
   function readEditor() {
     const code = window.EditorState?.getValue?.() ?? '';
     const file = window.EditorState?.getActiveFile?.() ?? null;
@@ -339,7 +523,7 @@
     const route = window.location.pathname.match(/^\/c\/([^/]+)\/?$/);
     const projectId = route
       ? decodeURIComponent(route[1])
-      : window.NuminationCoderRoute?.projectId || null;
+      : (window.NuminationCoderRoute?.projectId || activeProjectId || null);
 
     return {
       code: typeof code === 'string' ? code : '',
@@ -431,6 +615,10 @@
   }
 
   async function sendMessage(prompt) {
+    if (loadingConversation) {
+      window.NuminToast?.info?.('Espera a que cargue la conversación.');
+      return;
+    }
     if (busy) {
       activeStream?.abort();
       return;
@@ -469,10 +657,10 @@
           code: editor.code,
           filePath: editor.filePath,
           language: editor.language,
-          projectId: editor.projectId,
+          projectId: editor.projectId || activeProjectId,
+          chatId: activeChatId,
           overthink: overthinkInput?.checked === true,
-          attachments,
-          history: history.slice(0, -1)
+          attachments
         },
         signal: controller.signal,
         onEvent: (evt) => {
@@ -491,6 +679,12 @@
 
             case 'done':
               provider = evt.provider || null;
+              if (evt.chatId) {
+                activeChatId = String(evt.chatId);
+                if (evt.projectId) activeProjectId = String(evt.projectId);
+                persistActiveChat();
+                refreshConversationList(activeChatId);
+              }
               window.eventBus?.emit('chat:done', {
                 provider,
                 tokens: evt.tokens,
@@ -663,19 +857,16 @@
     if (event.key === 'Escape' && activeStream) activeStream.abort();
   });
 
-  if (streamEl && !streamEl.children.length) {
-    addMessage(
-      'note',
-      'Describe qué quieres construir o qué cambio necesitas en tu proyecto.'
-    );
-  }
+  initializeConversationHistory();
 
   window.AgentChat = {
     send: sendMessage,
     readEditor,
     history,
     isBusy: () => busy,
-    abort: () => activeStream?.abort()
+    abort: () => activeStream?.abort(),
+    loadConversation,
+    newConversation: startNewConversation
   };
 
   window.agentChat = window.AgentChat;

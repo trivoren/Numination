@@ -1958,8 +1958,13 @@
      ═══════════════════════════════════════════════════════════════════════ */
 
   function setTheme(id) {
-    document.documentElement.dataset.theme = id;
-    try { localStorage.setItem(CFG.THEME_KEY, id); } catch (e) {}
+    if (window.NuminationCoderTheme && typeof window.NuminationCoderTheme.apply === 'function') {
+      window.NuminationCoderTheme.apply(id, 'coder-settings');
+    } else {
+      document.documentElement.dataset.theme = id;
+      try { localStorage.setItem(CFG.THEME_KEY, id); } catch (e) {}
+      window.dispatchEvent(new CustomEvent('numination:theme-changed', { detail: { theme: id, source: 'coder-settings' } }));
+    }
     $$('[data-theme-card]').forEach(function (c) {
       c.classList.toggle('is-active', c.dataset.themeCard === id);
     });

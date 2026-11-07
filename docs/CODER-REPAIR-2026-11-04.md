@@ -1,25 +1,24 @@
-# Numination Coder repair — 2026-11-04
+# Numination Coder repair — 2026-11-07
 
-## Reparaciones
+Este documento reemplaza el informe del 4 de noviembre.
 
-- La entrada standalone de `apps/coder` ahora incluye el IDE completo: explorador, Monaco, chat de IA, pestaña de terminal, toolbar, historial y módulos de interacción. La entrada compilada `dist/index.html` carga los mismos módulos y el bundle Vite de rutas.
-- El explorador Coder usa el backend autenticado de proyectos: lista y abre archivos mediante `GET /projects/:id/files`, guarda existentes mediante `PUT /projects/files?projectId=...` y crea nuevos mediante `POST /projects/:id/files`.
-- La sesión expone `authenticated` al explorador.
-- La terminal vuelve a tener sus dos filas de layout (toolbar y viewport), y el montaje de xterm tiene altura calculable. Si el proveedor de xterm no carga, se muestra una terminal de respaldo.
-- La ejecución de terminal en este proyecto es un **sandbox simulado**, no una shell real del servidor. En los despliegues donde `/api/coder/execute` no está disponible, el usuario sigue viendo el sandbox local.
-- Coder conserva los cinco temas de perfil (`blanco`, `oscuro`, `medianoche`, `gris`, `morado`). Monaco, xterm y la interfaz cambian según el tema guardado. La preferencia se comparte entre `numination.app` y `coder.numination.app` mediante una cookie de tema no sensible, además de localStorage y la preferencia autenticada del perfil.
-- Los estilos y scripts activos de Coder están sincronizados en `public`, `apps/coder/public` y `apps/coder/dist`.
+## Estado actual
 
-## Validaciones completadas
+- Coder ya no incluye una consola integrada ni carga xterm.
+- Se retiraron los scripts de la consola, su historial de comandos y el endpoint `/api/coder/execute`.
+- El panel lateral contiene únicamente el chat IA, selector de conversaciones anteriores y botón Nuevo chat.
+- Los chats de Coder se almacenan en Supabase como `Chat` (`mode = coder`, `projectId`) y `Message`.
+- El frontend restaura el chat más reciente o el último chat seleccionado y permite cambiar entre conversaciones.
+- El puente de producción devuelve `chatId` y `projectId` en el evento SSE `done`; las solicitudes siguientes reutilizan ese `chatId`.
+- CSS y JS principales se sincronizan entre `public`, `apps/coder/public` y `apps/coder/dist`.
 
-- Auditoría de cableado del IDE y las cuatro rutas de Coder.
-- Smoke test del repositorio.
-- `node --check` de los archivos JavaScript activos incluidos en el alcance.
-- TypeScript de la entrada Vite de Coder.
-- Parseo de CSS de los estilos globales y de Coder.
-- Comparación byte a byte de CSS/JS críticos entre las tres copias.
-- Inspección de marcadores de conflicto en el alcance de Coder; no quedan marcadores en esos archivos.
+## Validaciones
 
-## Límites de la validación
+- Auditoría de cableado de Coder.
+- `node --check` para los módulos JavaScript modificados.
+- Parseo PostCSS de los estilos en las tres distribuciones.
+- Comprobación de que el HTML no referencia terminal/xterm ni el endpoint de ejecución.
 
-No se ejecutó un build Vite completo ni una prueba E2E en navegador porque las dependencias del proyecto no están completamente instaladas en este entorno. Las llamadas a la API de proyectos se comprobaron contra respuestas simuladas; no se hicieron cambios remotos en Supabase. No se desplegó nada.
+## Límites
+
+No se hizo una llamada autenticada en vivo a Supabase ni un E2E en navegador. La integridad del historial remoto debe comprobarse en el entorno de desarrollo con una sesión válida. No se desplegó nada.

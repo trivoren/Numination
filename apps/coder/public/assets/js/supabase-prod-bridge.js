@@ -169,19 +169,13 @@
       .filter(x => x && x !== '.' && x !== '..')
       .join('/') || 'index.js';
 
-    const history = Array.isArray(body.history) ? body.history.slice(-6) : [];
-
-    const context = history.map(m =>
-      (m.role === 'assistant' ? 'Numi: ' : 'Usuario: ') +
-      String(m.content || '').slice(0, 3000)
-    ).join('\n\n');
-
+    // El historial real se recupera desde Message usando chatId.
+    // No reenviar history del navegador: evita contexto duplicado.
     const prompt = [
-      context,
       'Solicitud: ' + userPrompt,
       'Archivo activo: ' + filePath,
       'Lenguaje: ' + String(body.language || 'text')
-    ].filter(Boolean).join('\n\n');
+    ].join('\n\n');
 
     const attachments = [];
 
@@ -269,7 +263,11 @@
       {
         type: 'done',
         changedFiles: data.changedFiles || [],
-        remainingCredits: data.remainingCredits
+        remainingCredits: data.remainingCredits,
+        chatId: data.chatId || null,
+        projectId: data.projectId || projectId,
+        userMessageId: data.userMessageId || null,
+        assistantMessageId: data.assistantMessageId || null
       }
     ]);
   }

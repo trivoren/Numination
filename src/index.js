@@ -1596,7 +1596,7 @@ app.post('/api/chat/stream', async (req, res) => {
       return res.status(429).json({ ok: false, error: lim.mensaje, razon: lim.razon, retryAfter: lim.retryAfter, plan: lim.plan, uso: lim.uso, limites: lim.limites });
     }
 
-    const { message, role = 'student', file = null, files = [], incognito = false, history = [], webSearch = false, chatId = null, useTools, reasoning = false } = req.body ?? {};
+    const { message, role = 'general', file = null, files = [], incognito = false, history = [], webSearch = false, chatId = null, useTools, reasoning = false } = req.body ?? {};
     const hasText = message && String(message).trim();
     const hasFile = !!(file?.data || (files && files.length > 0));
 
@@ -1604,8 +1604,10 @@ app.post('/api/chat/stream', async (req, res) => {
     if (hasText && String(message).length > CFG.maxMsgLen) return res.status(400).json({ ok: false, error: `Mensaje muy largo (mÃ¡x ${CFG.maxMsgLen} caracteres)` });
     if (hasText && isInjection(message)) return res.status(403).json({ ok: false, error: 'No puedo procesar esa instrucciÃ³n.', code: 'chat_injection_blocked' });
 
-    const isReasoning = reasoning === true || role === 'reasoning';
-    const effectiveRole = isReasoning ? 'reasoning' : role;
+    const requestedRole = String(role || 'general').trim().toLowerCase();
+    const normalizedRole = requestedRole === 'student' || requestedRole === 'teacher' ? 'general' : requestedRole;
+    const isReasoning = reasoning === true || normalizedRole === 'reasoning';
+    const effectiveRole = isReasoning ? 'reasoning' : normalizedRole;
     const finalMessage = buildFinalMessage(message, isReasoning);
     const memoryContext = incognito ? '' : await loadMemoryContext(req.user?.id, message);
     const wantsImage = hasText && !hasFile && !isReasoning && isImageRequestSafe(message);
@@ -1827,7 +1829,7 @@ function finishSSE(sse, req, incognito, t0, tokens, provider, fullAnswer = '', c
   }
 
   if (!incognito && fullAnswer && fullAnswer.length > 20 && provider !== 'cache' && !webSources && !req.body?.reasoning && !req.body?.file) {
-    setCachedResponse(req.body?.message || '', req.body?.role || 'student', req.user?.id, fullAnswer);
+    setCachedResponse(req.body?.message || '', req.body?.role === 'student' || req.body?.role === 'teacher' ? 'general' : (req.body?.role || 'general'), req.user?.id, fullAnswer);
   }
 
   setImmediate(() => {
@@ -1849,7 +1851,7 @@ app.post('/api/chat', async (req, res) => {
       return res.status(429).json({ ok: false, error: lim.mensaje });
     }
 
-    const { message, role = 'student', file = null, files = [], incognito = false, history = [], webSearch = false, chatId = null, reasoning = false } = req.body ?? {};
+    const { message, role = 'general', file = null, files = [], incognito = false, history = [], webSearch = false, chatId = null, reasoning = false } = req.body ?? {};
     const hasText = message && String(message).trim();
     const hasFile = !!(file?.data || (files && files.length > 0));
 
@@ -1857,8 +1859,10 @@ app.post('/api/chat', async (req, res) => {
     if (hasText && String(message).length > CFG.maxMsgLen) return res.status(400).json({ ok: false, error: 'Mensaje muy largo' });
     if (hasText && isInjection(message)) return res.status(403).json({ ok: false, error: 'No puedo procesar esa instrucciÃ³n.' });
 
-    const isReasoning = reasoning === true || role === 'reasoning';
-    const effectiveRole = isReasoning ? 'reasoning' : role;
+    const requestedRole = String(role || 'general').trim().toLowerCase();
+    const normalizedRole = requestedRole === 'student' || requestedRole === 'teacher' ? 'general' : requestedRole;
+    const isReasoning = reasoning === true || normalizedRole === 'reasoning';
+    const effectiveRole = isReasoning ? 'reasoning' : normalizedRole;
     const finalMessage = buildFinalMessage(message, isReasoning);
 
     // Control de cuotas basado en uso

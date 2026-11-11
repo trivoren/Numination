@@ -1,0 +1,2 @@
+# El backend Express anterior se conserva en Git, pero la web integrada usa Supabase Edge Functions.
+/api/

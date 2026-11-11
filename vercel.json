@@ -1,12 +1,6 @@
 {
   "framework": "nextjs",
   "trailingSlash": false,
-  "rewrites": [
-    {
-      "source": "/api/(.*)",
-      "destination": "/api"
-    }
-  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -25,10 +19,5 @@
         }
       ]
     }
-  ],
-  "functions": {
-    "api/index.js": {
-      "maxDuration": 60
-    }
-  }
+  ]
 }

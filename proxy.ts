@@ -18,7 +18,6 @@ const SERVICES: Record<string, Service> = {
 const ROOT_HOSTS = new Set(["localhost", "numination.app"]);
 
 const ROOT_ROUTES: Array<{ prefix: string; service: Service }> = [
-  { prefix: "/chat", service: "chat" },
   { prefix: "/coder", service: "coder" },
   { prefix: "/docs", service: "docs" },
   { prefix: "/status", service: "status" },
@@ -79,7 +78,8 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // 1. Desde la landing, convertir rutas antiguas en subdominios.
+  // 1. Mantener las rutas principales en el mismo dominio. Solo se redirigen
+  // servicios que siguen teniendo subdominio propio (Coder, Docs y Status).
   if (ROOT_HOSTS.has(hostname)) {
     const match = ROOT_ROUTES.find(
       (route) =>

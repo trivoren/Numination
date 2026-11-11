@@ -1,4 +1,4 @@
-> **Arquitectura integrada:** para las rutas de la landing (`/`), chat (`/chat`) y login (`/auth/login`), consulta primero [INTEGRATION.md](./INTEGRATION.md). El despliegue combinado usa Next.js como frontend principal y conserva el backend Express bajo `api/index.js`.
+> **Arquitectura integrada:** para la landing (`/`), chat (`/chat`) y login (`/auth/login`), consulta primero [INTEGRATION.md](./INTEGRATION.md). Next.js sirve el frontend y Supabase Edge Functions es el backend principal; Express se conserva como legado.
 
 # Numination
 

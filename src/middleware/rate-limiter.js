@@ -161,8 +161,8 @@ export async function rateLimiter(req, res, next) {
         res.setHeader('Retry-After', String(Math.ceil((result.reset - Date.now()) / 1000) || 1));
         return res.status(429).json({
           ok: false,
-          error: 'Demasiadas peticiones. Intenta de nuevo en unos segundos.',
-          code: 'RATE_LIMIT_EXCEEDED',
+          error: 'Demasiadas peticiones. Espera un momento antes de continuar.',
+          code: 'rate_limited',
           retryAfter: Math.ceil((result.reset - Date.now()) / 1000) || 1,
         });
       }
@@ -188,8 +188,8 @@ export async function rateLimiter(req, res, next) {
       res.setHeader('Retry-After', String(r.retryAfter));
       return res.status(429).json({
         ok: false,
-        error: 'Demasiadas peticiones. Intenta de nuevo en unos segundos.',
-        code: 'RATE_LIMIT_EXCEEDED',
+        error: 'Demasiadas peticiones. Espera un momento antes de continuar.',
+        code: 'rate_limited',
         retryAfter: r.retryAfter,
         distributed: false,
       });
@@ -318,7 +318,7 @@ function createRateLimiter({
         res.setHeader('Retry-After', String(r.retryAfter));
         return res.status(429).json({
           ok: false,
-          error: 'Demasiadas peticiones. Intenta de nuevo en unos segundos.',
+          error: 'Demasiadas peticiones. Espera un momento antes de continuar.',
           code: 'rate_limited',
           limit: r.limit,
           windowMs,

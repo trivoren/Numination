@@ -64,3 +64,73 @@ El repositorio local está vinculado al proyecto `numination` (equivocado), no a
 - Redirecciones 308 de subdominios a rutas de numination.app
 - Desplegar a producción
 - Verificar rutas en producción
+
+---
+
+## 6. Despliegue exitoso a producción
+
+- Commit desplegado: `1547bf8` ("docs: agregar sección de emergencia a VERGA.md")
+- Autor del commit: `trivoren <trivorensupport@gmail.com>` (mismo que el commit en producción `0e6139f`)
+- Proyecto Vercel: `numination.chat` (prj_dY7n1bQKdVzGT9vNNA1F9UVWwLQa)
+- URL del despliegue: `https://numinationchat-7qz6tks2b-trivorensupport-7695s-projects.vercel.app`
+- Estado del despliegue: READY (3m, build 45s)
+- Alias de producción: `https://www.numination.app`
+- Build: verde (next build + TypeScript; IndexNow falló con EISDIR pero el build continuó)
+
+## 7. Verificación de producción
+
+| URL | Código | Nota |
+|-----|--------|------|
+| https://www.numination.app/ | 200 | OK (landing) |
+| https://www.numination.app/chat | 200 | OK |
+| https://www.numination.app/auth/login | 200 | OK |
+| https://www.numination.app/api/health | 200 | `{"status":"ok",...}` |
+| https://www.numination.app/api/auth/me (sin sesión) | 401 | Controlado, no es 500 |
+| https://chat.numination.app/ | 200 | OK (chat directo) |
+| https://numination.app/ | 308 | Redirige a www.numination.app (configuración de dominio) |
+
+Todas las rutas críticas responden correctamente.
+
+## 8. Cambios de código de la emergencia
+
+| Cambio | Archivo | Commit | Estado |
+|--------|---------|--------|--------|
+| Timeout de 10s en loadUser y loadSessions | public/chat.html | 196b1be | COMPLETADO |
+| Estado de error claro en loadUser/loadSessions | public/chat.html | 196b1be | COMPLETADO |
+| Panel de herramientas cerrado por defecto | public/chat.html | 196b1be | COMPLETADO |
+| Botón de reintentar en sesiones | public/chat.html | 196b1be | COMPLETADO |
+| Créditos "No disponible" si falla | public/chat.html | 196b1be | COMPLETADO |
+| next-env.d.ts restaurado | next-env.d.ts | 196b1be | COMPLETADO |
+| .next excluido de tsconfig | tsconfig.json | 6efdf68 | COMPLETADO |
+| env.local.js para pruebas | env.local.js | 2251e1f | COMPLETADO |
+| .env* ignorado en .gitignore | .gitignore | 6ddc58d | COMPLETADO |
+
+## 9. Commits realizados (en orden)
+
+| Commit | Mensaje | Autor |
+|--------|---------|-------|
+| 196b1be | fix: timeout y estado de error en loadUser/loadSessions; panel herramientas cerrado por defecto | Trivoren <tu-trivorensupport@gmail.com> |
+| 6ddc58d | fix: ignorar archivos .env en gitignore | trivoren <trivorensupport@gmail.com> |
+| 9647465 | docs: agregar diagnóstico de emergencia a CAMBIOS.md | trivoren <trivorensupport@gmail.com> |
+| 1547bf8 | docs: agregar sección de emergencia a VERGA.md | trivoren <trivorensupport@gmail.com> |
+
+## 10. Pruebas no probadas
+
+- IA respondiendo en `/chat` con cuenta de prueba: NO PROBADO (no hay cuenta de prueba proporcionada)
+- Panel de herramientas abrir/cerrar en navegador real: NO PROBADO (requiere interacción de usuario)
+- Barra lateral mostrando nombre de usuario real: NO PROBADO (requiere sesión válida)
+
+## 11. Decisiones pendientes para el usuario
+
+1. ¿Se mantiene el proyecto `numination.chat` como proyecto principal? (Ya confirmado: SÍ)
+2. ¿Cuándo se eliminan los subdominios chat/coder/docs/status? Hasta confirmar, `numination.app` redirige a `www.numination.app`.
+3. ¿Qué cuenta de prueba se usa para verificar el chat en producción?
+4. ¿El panel de profesores se construye o se elimina del alcance?
+5. ¿La clave service_role debe rotarse?
+6. ¿Se configura `numination.app` como dominio principal (sin www) en Vercel? Actualmente redirige a www.
+
+## 12. Riesgos
+
+- IndexNow falla con EISDIR en Vercel pero no bloquea el build (documentado en VERGA.md).
+- `numination.app` (sin www) redirige a `www.numination.app` por configuración de dominio, no por el despliegue de Vercel.
+

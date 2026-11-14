@@ -1594,10 +1594,13 @@ El commit en producción `0e6139f` usa el autor `trivoren <trivorensupport@gmail
 
 ### 24.7 Referencia del commit (actualizada)
 
-- **Último commit en main (HEAD)**: 196b1be ("fix: timeout y estado de error en loadUser/loadSessions; panel herramientas cerrado por defecto") [VERIFICADO]
+- **Último commit en main (HEAD)**: 1547bf8 ("docs: agregar sección de emergencia a VERGA.md") [VERIFICADO]
 - **Proyecto de Vercel**: numination.chat (prj_dY7n1bQKdVzGT9vNNA1F9UVWwLQa) [VERIFICADO]
-- **Despliegue de producción**: 465jz5m9l (Ready, commit 0e6139f, 7d) [VERIFICADO]
-- **URL de producción**: https://numination.app (a través de www.numination.app) [VERIFICADO]
+- **Despliegue de producción**: 7qz6tks2b (Ready, commit 1547bf8, 3m) [VERIFICADO]
+- **URL del despliegue**: https://numinationchat-7qz6tks2b-trivorensupport-7695s-projects.vercel.app [VERIFICADO]
+- **Alias de producción**: https://www.numination.app [VERIFICADO]
+- **URL de producción**: https://numination.app (redirige a https://www.numination.app) [VERIFICADO]
 - **URL del chat**: https://chat.numination.app [VERIFICADO]
-- **Causa del despliegue bloqueado**: autor de Git `tu-trivorensupport@gmail.com` no vinculado en Vercel
-- **Solución pendiente**: nuevo commit con autor `trivoren <trivorensupport@gmail.com>` y `npx vercel --prod`
+- **Causa del despliegue bloqueado**: autor de Git `tu-trivorensupport@gmail.com` no vinculado en Vercel — RESUELTO
+- **Solución aplicada**: nuevo commit con autor `trivoren <trivorensupport@gmail.com>` (mismo que el commit en producción `0e6139f`) y `npx vercel --prod` exitoso
+- **Rutas verificadas en producción**: / (200 via www), /chat (200 via www), /auth/login (200 via www), /api/health (200, {"status":"ok"} via www), /api/auth/me sin sesión (401 controlado), chat.numination.app/ (200)

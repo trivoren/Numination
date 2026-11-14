@@ -236,4 +236,120 @@ export async function pingRateLimiter() {
   return { ok: true, distributed: false, mode: 'memory_fallback' };
 }
 
-export { hasUpstash };
+/* ─── 7 · CONSTANTES Y API PARA TESTS ─────────────────────────────────────── */
+
+/**
+ * Valores por defecto del rate limiter (60 peticiones por minuto, ventana de 60s).
+ */
+export const DEFAULTS = Object.freeze({
+  limit: 60,
+  windowMs: 60_000,
+});
+
+/**
+ * Ventana deslizante en memoria con límite y ventana personalizables.
+ * Reutiliza MEMORY_WINDOW del fallback en memoria.
+ */
+function memoryCheckWithLimit(key, limit, windowMs) {
+  const now = nowMs();
+  const entry = MEMORY_WINDOW.get(key) || { timestamps: [], limit };
+  const windowStart = now - windowMs;
+
+  entry.timestamps = entry.timestamps.filter((t) => t > windowStart);
+
+  const allowed = entry.timestamps.length < limit;
+  if (allowed) {
+    entry.timestamps.push(now);
+    MEMORY_WINDOW.set(key, entry);
+  }
+
+  const remaining = Math.max(0, limit - entry.timestamps.length);
+  const retryAfter = allowed ? 0 : Math.max(1, windowMs - (now - (entry.timestamps[0] || now)));
+
+  return {
+    allowed,
+    limit,
+    remaining,
+    reset: now + (allowed ? 0 : retryAfter),
+    retryAfter: Math.ceil(retryAfter / 1000),
+  };
+}
+
+/**
+ * Crea un middleware de rate limiter con límites personalizados.
+ * Cuando useLibrary es false, usa siempre el fallback en memoria (no Upstash).
+ *
+ * @param {object} options
+ * @param {boolean} [options.useLibrary=false]
+ * @param {number} [options.limit=60]
+ * @param {number} [options.windowMs=60000]
+ * @returns {Function} middleware Express (req, res, next)
+ */
+export function createRateLimiter({
+  useLibrary = false,
+  limit = DEFAULTS.limit,
+  windowMs = DEFAULTS.windowMs,
+} = {}) {
+  return async function rateLimitMiddleware(req, res, next) {
+    try {
+      const userId = req.user?.id;
+      const ip = req.headers['x-forwarded-for']?.split(',')[0]?.trim()
+        || req.ip
+        || req.socket?.remoteAddress
+        || 'unknown';
+      const key = userId ? `user:${userId}` : `ip:${ip}`;
+      const isAuthenticated = Boolean(userId);
+
+      const effectiveLimit = isAuthenticated ? Math.max(limit, 100) : limit;
+      const r = memoryCheckWithLimit(key, effectiveLimit, windowMs);
+
+      res.setHeader('X-RateLimit-Limit', String(r.limit));
+      res.setHeader('X-RateLimit-Remaining', String(r.remaining));
+      res.setHeader('X-RateLimit-Reset', String(Math.ceil(r.reset / 1000)));
+
+      if (!r.allowed) {
+        res.setHeader('Retry-After', String(r.retryAfter));
+        return res.status(429).json({
+          ok: false,
+          error: 'Demasiadas peticiones. Intenta de nuevo en unos segundos.',
+          code: 'RATE_LIMIT_EXCEEDED',
+          retryAfter: r.retryAfter,
+          distributed: false,
+        });
+      }
+
+      req.rateLimit = {
+        allowed: true,
+        limit: r.limit,
+        remaining: r.remaining,
+        reset: r.reset,
+        distributed: false,
+      };
+      next();
+    } catch (err) {
+      console.warn('[rate-limiter] error interno:', err.message);
+      next();
+    }
+  };
+}
+
+/**
+ * Limpia el almacén en memoria del rate limiter (entre pruebas).
+ */
+export function resetRateLimiter() {
+  MEMORY_WINDOW.clear();
+}
+
+/**
+ * Devuelve estadísticas de diagnóstico del rate limiter.
+ */
+export function getRateLimiterStats() {
+  return {
+    engine: hasUpstash ? 'upstash' : 'memory',
+    distributed: hasUpstash,
+    defaults: DEFAULTS,
+    memoryKeys: MEMORY_WINDOW.size,
+  };
+}
+
+export { hasUpstash, DEFAULTS, createRateLimiter, resetRateLimiter, getRateLimiterStats };

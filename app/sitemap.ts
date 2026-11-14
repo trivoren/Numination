@@ -1,6 +1,9 @@
 import type { MetadataRoute } from "next";
+import { statSync } from "node:fs";
+import { join } from "node:path";
 
 const BASE_URL = "https://numination.app";
+const APP_DIR = join(process.cwd(), "app");
 
 /**
  * Sitemap del dominio canónico.
@@ -13,54 +16,69 @@ const BASE_URL = "https://numination.app";
  * Las páginas de comparación son "citation magnets" para motores de respuesta
  * (GEO/AEO): se listan con prioridad alta para que IndexNow y los crawlers de
  * IA las descubran junto con el resto del sitio.
+ *
+ * lastModified usa la fecha real de modificación del archivo fuente, no la
+ * fecha de build, para que los motores de búsqueda sepan cuándo cambió el
+ * contenido por última vez.
  */
+
+function lastModifiedDeArchivo(rutaRelativa: string): string {
+  try {
+    const stats = statSync(join(APP_DIR, rutaRelativa));
+    return stats.mtime.toISOString();
+  } catch {
+    // Si el archivo no existe, usar fecha de build como fallback
+    return new Date().toISOString();
+  }
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: `${BASE_URL}/`,
-      lastModified: "2026-11-14T00:00:00Z",
+      lastModified: lastModifiedDeArchivo("page.tsx"),
       changeFrequency: "weekly",
       priority: 1.0,
     },
     {
       url: `${BASE_URL}/que-es-numination`,
-      lastModified: "2026-11-14T00:00:00Z",
+      lastModified: lastModifiedDeArchivo("que-es-numination/page.tsx"),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${BASE_URL}/best-ia-para-estudiar`,
-      lastModified: "2026-11-14T00:00:00Z",
+      lastModified: lastModifiedDeArchivo("best-ia-para-estudiar/page.tsx"),
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: `${BASE_URL}/numination-vs-chatgpt`,
-      lastModified: "2026-11-14T00:00:00Z",
+      lastModified: lastModifiedDeArchivo("numination-vs-chatgpt/page.tsx"),
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: `${BASE_URL}/docs`,
-      lastModified: "2026-11-14T00:00:00Z",
+      lastModified: lastModifiedDeArchivo("docs/page.tsx"),
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
       url: `${BASE_URL}/privacidad`,
-      lastModified: "2026-10-18T00:00:00Z",
+      lastModified: lastModifiedDeArchivo("privacidad/page.tsx"),
       changeFrequency: "yearly",
       priority: 0.5,
     },
     {
       url: `${BASE_URL}/terminos`,
-      lastModified: "2026-10-18T00:00:00Z",
+      lastModified: lastModifiedDeArchivo("terminos/page.tsx"),
       changeFrequency: "yearly",
       priority: 0.5,
     },
     {
       url: `${BASE_URL}/status`,
-      lastModified: "2026-11-14T00:00:00Z",
+      lastModified: lastModifiedDeArchivo("status/page.tsx"),
       changeFrequency: "daily",
       priority: 0.7,
     },

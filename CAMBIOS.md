@@ -1,4 +1,4 @@
-# CAMBIOS.md — Corrección Total de Numination AI
+﻿# CAMBIOS.md — Corrección Total de Numination AI
 
 Documento de seguimiento de todas las correcciones aplicadas al proyecto Numination.
 Todo el contenido está en español. No se incluyen valores de claves, tokens ni contraseñas.
@@ -328,6 +328,66 @@ Todos los bloques JSON-LD coinciden con el contenido visible en la página. Sint
 ---
 
 ## 23. Nota de despliegue para Vercel
+
+Variables de entorno requeridas en Vercel: INDEXNOW_KEY (opcional, para scripts/indexnow.js). Las demás variables ya están configuradas en despliegues previos.
+
+---
+
+Fin de CAMBIOS.md.
+---
+
+## 24. Plan de mejora integral (sesión "MEJORA TODO TODO")
+
+### 24.1 Mejoras ya aplicadas
+
+| Mejora | Archivo | Estado |
+|--------|---------|--------|
+| Codificación UTF-8 | VERGA.md, CAMBIOS.md | COMPLETADO |
+| next-env.d.ts revertido a main | next-env.d.ts | COMPLETADO |
+| Rama de trabajo | feat/mejora-integral | ACTIVA |
+
+### 24.2 Mejoras por ejecutar
+
+| # | Mejora | Archivos afectados | Estado | Requiere confirmación |
+|---|--------|-------------------|--------|----------------------|
+| 1 | Crear pruebas AEO para content/aeo-preguntas.json | tests/aeo-preguntas.test.js | PENDIENTE | No |
+| 2 | Mejorar sitemap.ts con fechas reales de contenido | app/sitemap.ts | PENDIENTE | No |
+| 3 | Agregar tsconfig.tsbuildinfo a .gitignore | .gitignore | PENDIENTE | No |
+| 4 | Completar secciones faltantes de VERGA.md | VERGA.md | PENDIENTE | No |
+| 5 | Documentar riesgo de IndexNow en build | CAMBIOS.md, VERGA.md | PENDIENTE | No |
+| 6 | Borrar archivos .bak/.backup/.conflict | ~90 archivos en app/, public/ | PENDIENTE | SÍ |
+| 7 | Crear pruebas para banco de preguntas AEO | tests/ | PENDIENTE | No |
+
+### 24.3 Archivos .bak/.backup/.conflict candidatos a borrado
+
+Los siguientes ~90 archivos son copias de respaldo y conflictos que no aportan valor al repositorio:
+
+**app/:**
+- app/layout.tsx.bak-conflict
+- app/page.tsx.before-local-repair.bak-conflict-all
+- app/robots.ts.bak-conflict-all
+- app/sitemap.ts.bak-conflict-all
+- app/privacidad/page.tsx.bak
+- app/terminos/page.tsx.bak
+- components/Footer.tsx.bak-conflict
+- app/page.tsx.backup-countdown
+- components/LaunchCountdown.tsx.backup-countdown
+
+**public/assets/js/:** (50+ archivos .bak-conflict-all, .bak-before-proxy, .bak-before-unify, .bak-supabase-prod, .bak-ai-fix)
+
+**public/:** (15+ archivos .bak-conflict-all, .bak-ai-fix, .bak-before-unify, .bak-projects, .bak-sse-fix, .bak-supabase-prod, .before-local-repair)
+
+**Raíz:**
+- tsconfig.json.backup
+
+### 24.4 Decisiones pendientes para el usuario
+
+1. ¿Se borran los ~90 archivos .bak/.backup/.conflict listados arriba? (Requiere confirmación explícita)
+2. ¿Se agrega tsconfig.tsbuildinfo a .gitignore?
+
+---
+
+## 25. Nota de despliegue para Vercel
 
 Variables de entorno requeridas en Vercel: INDEXNOW_KEY (opcional, para scripts/indexnow.js). Las demás variables ya están configuradas en despliegues previos.
 

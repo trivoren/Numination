@@ -1469,3 +1469,50 @@ Todos los bloques JSON-LD coinciden con el contenido visible en la página. Sint
 - **Archivos modificados en esta sesión**: app/que-es-numination/page.tsx, app/best-ia-para-estudiar/page.tsx, app/numination-vs-chatgpt/page.tsx, content/aeo-preguntas.json, CAMBIOS.md, VERGA.md
 
 ---
+
+---
+
+## 23. Mejora integral (sesión "MEJORA TODO TODO")
+
+### 23.1 Mejoras aplicadas
+
+| Mejora | Archivo | Estado |
+|--------|---------|--------|
+| Codificación UTF-8 | VERGA.md, CAMBIOS.md | COMPLETADO |
+| next-env.d.ts revertido a main | next-env.d.ts | COMPLETADO |
+| Rama de trabajo | feat/mejora-integral | ACTIVA |
+| Pruebas AEO | tests/aeo-preguntas.test.js | COMPLETADO (12 pruebas) |
+| Sitemap con fechas reales | app/sitemap.ts | COMPLETADO |
+| tsconfig.tsbuildinfo en .gitignore | .gitignore | COMPLETADO |
+
+### 23.2 Archivos modificados en esta sesión
+
+- app/que-es-numination/page.tsx
+- app/best-ia-para-estudiar/page.tsx
+- app/numination-vs-chatgpt/page.tsx
+- app/sitemap.ts
+- content/aeo-preguntas.json
+- tests/aeo-preguntas.test.js
+- .gitignore
+- CAMBIOS.md
+- VERGA.md
+
+### 23.3 Archivos .bak/.backup/.conflict candidatos a borrado (pendiente de confirmación del usuario)
+
+~90 archivos en app/, public/ y raíz. Listados en CAMBIOS.md sección 24.3.
+
+### 23.4 Decisiones pendientes para el usuario
+
+1. ¿Se borran los ~90 archivos .bak/.backup/.conflict? (Requiere confirmación explícita)
+2. ¿Se hace commit y push a main?
+
+---
+
+## Referencia del commit (actualizada)
+
+- **Último commit en main (HEAD)**: 6a97ed7 ("feat: SEO y GEO completo para Numination") [VERIFICADO]
+- **Rama de trabajo actual**: feat/mejora-integral (cambios en working tree, sin commitear hacia main)
+- **Hash base (main)**: 6a97ed7
+- **Archivos modificados en esta sesión**: app/que-es-numination/page.tsx, app/best-ia-para-estudiar/page.tsx, app/numination-vs-chatgpt/page.tsx, app/sitemap.ts, content/aeo-preguntas.json, tests/aeo-preguntas.test.js, .gitignore, CAMBIOS.md, VERGA.md
+
+---

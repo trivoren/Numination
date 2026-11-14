@@ -3,6 +3,9 @@ node_modules
 .idea
 .git
 
+# Archivos generados por TypeScript
+tsconfig.tsbuildinfo
+
 # Secretos locales y vínculo del proyecto Vercel
 .env
 .env.*

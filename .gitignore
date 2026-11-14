@@ -12,3 +12,4 @@ tsconfig.tsbuildinfo
 !.env.example
 !.env.*.example
 .vercel
+.env*

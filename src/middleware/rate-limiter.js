@@ -241,7 +241,7 @@ export async function pingRateLimiter() {
 /**
  * Valores por defecto del rate limiter (60 peticiones por minuto, ventana de 60s).
  */
-export const DEFAULTS = Object.freeze({
+const DEFAULTS = Object.freeze({
   limit: 60,
   windowMs: 60_000,
 });
@@ -285,7 +285,7 @@ function memoryCheckWithLimit(key, limit, windowMs) {
  * @param {number} [options.windowMs=60000]
  * @returns {Function} middleware Express (req, res, next)
  */
-export function createRateLimiter({
+function createRateLimiter({
   useLibrary = false,
   limit = DEFAULTS.limit,
   windowMs = DEFAULTS.windowMs,
@@ -336,14 +336,14 @@ export function createRateLimiter({
 /**
  * Limpia el almacén en memoria del rate limiter (entre pruebas).
  */
-export function resetRateLimiter() {
+function resetRateLimiter() {
   MEMORY_WINDOW.clear();
 }
 
 /**
  * Devuelve estadísticas de diagnóstico del rate limiter.
  */
-export function getRateLimiterStats() {
+function getRateLimiterStats() {
   return {
     engine: hasUpstash ? 'upstash' : 'memory',
     distributed: hasUpstash,

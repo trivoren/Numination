@@ -300,6 +300,13 @@ function createRateLimiter({
       const key = userId ? `user:${userId}` : `ip:${ip}`;
       const isAuthenticated = Boolean(userId);
 
+      // Rutas exentas: nunca se limitan (health, status)
+      const path = req.path || req.url || '';
+      if (path === '/api/health' || path === '/status/health') {
+        req.rateLimit = { allowed: true, limit, remaining: limit, reset: 0, distributed: false };
+        return next();
+      }
+
       const effectiveLimit = isAuthenticated ? Math.max(limit, 100) : limit;
       const r = memoryCheckWithLimit(key, effectiveLimit, windowMs);
 
@@ -312,7 +319,7 @@ function createRateLimiter({
         return res.status(429).json({
           ok: false,
           error: 'Demasiadas peticiones. Intenta de nuevo en unos segundos.',
-          code: 'RATE_LIMIT_EXCEEDED',
+          code: 'rate_limited',
           retryAfter: r.retryAfter,
           distributed: false,
         });

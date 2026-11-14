@@ -1022,6 +1022,7 @@ El endpoint /api/health en src/index.js devuelve JSON con estado de subsistemas 
 
 - **No existen archivos .env** en el proyecto [VERIFICADO]
 - **DATABASE_URL**: se lee de process.env o de TEST_KEYS en env.local.js [VERIFICADO en src/services/supabase.js]
+- **env.local.js**: existe como archivo de prueba con claves ficticias (TEST_KEYS) para la suite de pruebas; NO es un archivo .env de producción y no contiene claves reales [VERIFICADO]
 - **No se deben crear archivos .env** según las reglas de trabajo [REGLA]
 
 ### 14.3 Despliegue en Vercel
@@ -1031,6 +1032,10 @@ El endpoint /api/health en src/index.js devuelve JSON con estado de subsistemas 
 - **Headers de seguridad**: aplicados a todas las rutas [VERIFICADO]
 - **Build**: `next build --webpack && node scripts/indexnow.js` [VERIFICADO]
 - **Riesgo**: el paso IndexNow depende de red y puede hacer fallar el despliegue [INFERIDO]
+- **Proyecto vinculado**: trivorensupport-7695s-projects/numination (Vercel) [VERIFICADO]
+- **URL de producción**: https://numination-coral.vercel.app [VERIFICADO el 14 de noviembre de 2026]
+- **Estado del despliegue**: READY (deployment dpl_4eKWrYFAkNRXwNt5M3EVxvdEsRgr) [VERIFICADO]
+- **Rutas verificadas en producción**: / (200), /auth/login (200), /chat (200), /coder (200), /api/health (200, {"status":"ok"}), /llms.txt (200), /robots.txt (200), /sitemap.xml (200), /api/chat/stream sin sesión (401 JSON controlado) [VERIFICADO]
 
 ### 14.4 Archivos de configuración de despliegue
 
@@ -1510,9 +1515,13 @@ Todos los bloques JSON-LD coinciden con el contenido visible en la página. Sint
 
 ## Referencia del commit (actualizada)
 
-- **Último commit en main (HEAD)**: 6a97ed7 ("feat: SEO y GEO completo para Numination") [VERIFICADO]
-- **Rama de trabajo actual**: feat/mejora-integral (cambios en working tree, sin commitear hacia main)
-- **Hash base (main)**: 6a97ed7
-- **Archivos modificados en esta sesión**: app/que-es-numination/page.tsx, app/best-ia-para-estudiar/page.tsx, app/numination-vs-chatgpt/page.tsx, app/sitemap.ts, content/aeo-preguntas.json, tests/aeo-preguntas.test.js, .gitignore, CAMBIOS.md, VERGA.md
+- **Último commit en main (HEAD)**: ce0b018 ("fix: mensaje de error de rate-limiter con palabra espera") [VERIFICADO]
+- **Rama de trabajo**: main (feat/mejora-integral integrada via cherry-pick de 2205628)
+- **Hash base (main previo)**: 1566bfc ("feat: AEO completo para Numination")
+- **URL de producción**: https://numination-coral.vercel.app (Vercel, lista el 14 de noviembre de 2026)
+- **Build en producción**: verde (next build + IndexNow HTTP 200; IndexNow falló con EISDIR pero el build continuó)
+- **Tests en producción**: 224 pruebas, 0 fallos, 54 suites
+- **check:types**: verde (sin errores)
+- **Archivos modificados en esta sesión**: env.local.js (nuevo, claves de prueba para tests), tsconfig.json (exclude .next), src/middleware/rate-limiter.js, tests/rate-limiter.test.js, tests/coder-files.test.js, tsconfig.tsbuildinfo (ignorado en .gitignore), next-env.d.ts (restaurado), VERGA.md, CAMBIOS.md
 
 ---

@@ -10,7 +10,8 @@
   const dataPanel = document.getElementById('connector-data-panel');
   const dataTitle = document.getElementById('connector-data-title');
   const dataOutput = document.getElementById('connector-data-output');
-  const state = { loading: false, providers: [], loaded: false };
+  const searchInput = document.getElementById('connector-search-input');
+  const state = { loading: false, providers: [], loaded: false, query: '' };
 
   const descriptions = {
     google: 'Gmail, Drive y Calendar',
@@ -126,11 +127,19 @@
 
   function render(payload) {
     state.providers = Array.isArray(payload.providers) ? payload.providers : [];
-    root.replaceChildren(...state.providers.map(renderProvider));
+    const query = state.query.toLowerCase();
+    const filtered = state.providers.filter((p) =>
+      (p.label || '').toLowerCase().includes(query) ||
+      (p.id || '').toLowerCase().includes(query) ||
+      (descriptions[p.id] || '').toLowerCase().includes(query)
+    );
+    root.className = 'connector-list';
+    root.replaceChildren(...filtered.map(renderProvider));
     if (statusEl) {
       const ready = state.providers.filter((item) => item.configured).length;
       const connected = state.providers.filter((item) => item.connected).length;
-      statusEl.textContent = `${connected} conectores conectados · ${ready} de ${state.providers.length} configurados`;
+      const showing = filtered.length;
+      statusEl.textContent = `${showing} de ${state.providers.length} conectores · ${connected} conectados`;
     }
     if (securityEl) {
       securityEl.textContent = payload.encryptionConfigured
@@ -139,17 +148,23 @@
       securityEl.style.color = payload.encryptionConfigured ? 'var(--success)' : 'var(--text-sub)';
     }
     state.loaded = true;
+    if (filtered.length === 0 && state.providers.length > 0) {
+      root.appendChild(el('p', 'connector-empty', 'No encontramos conectores con ese nombre.'));
+    }
   }
 
   async function load(force) {
-    if (state.loading || (state.loaded && !force)) return;
+    if (state.loading) return;
+    if (!force && state.loaded) return;
     state.loading = true;
+    state.query = '';
+    if (searchInput) searchInput.value = '';
     if (statusEl) statusEl.textContent = 'Cargando conectores…';
     try {
       const payload = await api('/api/integrations');
       render(payload);
     } catch (error) {
-      if (statusEl) statusEl.textContent = error.message;
+      if (statusEl) statusEl.textContent = 'No pudimos cargar los conectores. Revisa tu conexión e inténtalo de nuevo.';
       root.replaceChildren();
       state.loaded = false;
     } finally {
@@ -220,6 +235,18 @@
 
   const refreshButton = document.querySelector('#page-connectors .page-refresh');
   refreshButton?.addEventListener('click', () => load(true));
+
+  if (searchInput) {
+    let searchTimeout = null;
+    searchInput.addEventListener('input', (event) => {
+      clearTimeout(searchTimeout);
+      state.query = event.target.value;
+      searchTimeout = setTimeout(() => {
+        state.loaded = false;
+        load(false);
+      }, 150);
+    });
+  }
 
   const originalOpenPage = window.openPage;
   if (typeof originalOpenPage === 'function') {

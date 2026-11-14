@@ -216,7 +216,7 @@ window.Escritura = (function () {
 
     // Imágenes
     html = html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (match, alt, url) => {
-      return `<img src="${sanitizeURL(url)}" alt="${escapeHTML(alt)}" class="nm-image" loading="lazy" />`;
+      return `<img src="${sanitizeURL(url)}" alt="${escapeHTML(alt)}" class="nm-image" loading="lazy" data-zoom data-original-src="${sanitizeURL(url)}" />`;
     });
 
     // Enlaces

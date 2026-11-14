@@ -65,7 +65,7 @@
      ══════════════════════════════════════════════════════════════ */
 
   const $   = (sel, root = document) => root.querySelector(sel);
-  const $$  = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const $  = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const $id = (id) => document.getElementById(id);
 
   const isFn  = (v) => typeof v === 'function';
@@ -665,9 +665,9 @@
 
   const Tabs = (() => {
     function init(root = document) {
-      $$('[data-tabs]', root).forEach((group) => {
-        const triggers = $$('[data-tab]', group);
-        const panels   = $$('[data-tab-panel]', group);
+      $('[data-tabs]', root).forEach((group) => {
+        const triggers = $('[data-tab]', group);
+        const panels   = $('[data-tab-panel]', group);
         if (!triggers.length) return;
 
         const activate = (key) => {
@@ -704,8 +704,8 @@
 
   const Accordion = (() => {
     function init(root = document) {
-      $$('[data-accordion]', root).forEach((group) => {
-        const items = $$('[data-accordion-item]', group);
+      $('[data-accordion]', root).forEach((group) => {
+        const items = $('[data-accordion-item]', group);
         const single = group.dataset.accordion === 'single';
 
         items.forEach((item) => {
@@ -733,30 +733,109 @@
      15 · LIGHTBOX
      ══════════════════════════════════════════════════════════════ */
 
-  const Lightbox = (() => {
+  const ImageViewer = (() => {
     let backdrop = null;
+    let viewer = null;
+    let currentSrc = '';
+    let currentAlt = '';
 
-    function open(src, alt = '') {
-      close();
+    function escapeAttr(value) {
+      return String(value || '').replace(/"/g, '&quot;');
+    }
+
+    function create() {
       backdrop = document.createElement('div');
-      backdrop.className = 'lightbox';
-      backdrop.innerHTML = `<img src="${escapeAttr(src)}" alt="${escapeAttr(alt)}" />`;
-      backdrop.addEventListener('click', close);
+      backdrop.className = 'image-viewer-backdrop';
+      backdrop.setAttribute('role', 'dialog');
+      backdrop.setAttribute('aria-modal', 'true');
+      backdrop.setAttribute('aria-label', 'Imagen generada');
+
+      viewer = document.createElement('div');
+      viewer.className = 'image-viewer';
+
+      const header = document.createElement('div');
+      header.className = 'image-viewer-header';
+      header.innerHTML = `
+        <span class="image-viewer-title">Imagen generada</span>
+        <div class="image-viewer-header-actions">
+          <button type="button" class="image-viewer-close" aria-label="Cerrar">×</button>
+          <button type="button" class="image-viewer-menu" aria-label="Más opciones">…</button>
+        </div>
+      `;
+
+      const imageWrap = document.createElement('div');
+      imageWrap.className = 'image-viewer-image-wrap';
+      const img = document.createElement('img');
+      img.className = 'image-viewer-image';
+      img.setAttribute('alt', currentAlt);
+      img.addEventListener('load', () => {
+        document.getElementById('image-viewer-loading')?.remove();
+      });
+      img.addEventListener('error', () => {
+        imageWrap.innerHTML = '<div class="image-viewer-error">No se pudo cargar la imagen.</div>';
+      });
+      imageWrap.appendChild(img);
+
+      const loading = document.createElement('div');
+      loading.id = 'image-viewer-loading';
+      loading.className = 'image-viewer-loading';
+      loading.textContent = 'Cargando…';
+      imageWrap.appendChild(loading);
+
+      const footer = document.createElement('div');
+      footer.className = 'image-viewer-footer';
+      footer.innerHTML = `
+        <button type="button" class="image-viewer-btn image-viewer-btn-style" aria-label="Cambiar estilo">
+          <span class="image-viewer-btn-icon">✦</span>
+          <span class="image-viewer-btn-label">Cambiar estilo</span>
+        </button>
+        <button type="button" class="image-viewer-btn image-viewer-btn-download" aria-label="Descargar">
+          <span class="image-viewer-btn-icon">↓</span>
+          <span class="image-viewer-btn-label">Descargar</span>
+        </button>
+      `;
+
+      viewer.append(header, imageWrap, footer);
+      backdrop.appendChild(viewer);
       document.body.appendChild(backdrop);
+
+      viewer.querySelector('.image-viewer-close').addEventListener('click', close);
+      backdrop.addEventListener('click', (e) => { if (e.target === backdrop) close(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+
+      viewer.querySelector('.image-viewer-btn-style').addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (typeof openStyleDialog === 'function') openStyleDialog(currentSrc, currentAlt);
+      });
+
+      viewer.querySelector('.image-viewer-btn-download').addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (typeof downloadImage === 'function') downloadImage(currentSrc, currentAlt);
+      });
+
       raf(() => backdrop.classList.add('is-visible'));
     }
 
+    function open(src, alt = '') {
+      close();
+      currentSrc = src;
+      currentAlt = alt;
+      create();
+    }
+
     function close() {
-      if (!backdrop) return;
-      backdrop.classList.remove('is-visible');
-      setTimeout(() => { backdrop?.remove(); backdrop = null; }, 200);
+      if (backdrop) {
+        backdrop.classList.remove('is-visible');
+        setTimeout(() => { backdrop?.remove(); backdrop = null; viewer = null; }, 200);
+      }
+      if (typeof closeStyleDialog === 'function') closeStyleDialog();
     }
 
     function init(root = document) {
       Dom.delegate(root, '[data-zoom]', 'click', (e, img) => {
         if (img.dataset.noZoom !== undefined) return;
         e.preventDefault();
-        open(img.src, img.alt);
+        open(img.dataset.originalSrc || img.src, img.alt);
       });
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
     }
@@ -770,10 +849,10 @@
 
   const Carousel = (() => {
     function init(root = document) {
-      $$('[data-carousel]', root).forEach((el) => {
+      $('[data-carousel]', root).forEach((el) => {
         const track = el.querySelector('[data-carousel-track]');
         if (!track) return;
-        const slides = $$('[data-carousel-slide]', track);
+        const slides = $('[data-carousel-slide]', track);
         const prev = el.querySelector('[data-carousel-prev]');
         const next = el.querySelector('[data-carousel-next]');
         const dots = el.querySelector('[data-carousel-dots]');
@@ -784,7 +863,7 @@
           index = (n + slides.length) % slides.length;
           const w = slides[0].offsetWidth + gap;
           track.style.transform = `translate3d(${-index * w}px, 0, 0)`;
-          if (dots) $$('[data-dot]', dots).forEach((d, i) => d.classList.toggle('is-active', i === index));
+          if (dots) $('[data-dot]', dots).forEach((d, i) => d.classList.toggle('is-active', i === index));
         }
 
         if (prev) prev.addEventListener('click', () => go(index - 1));
@@ -1028,8 +1107,8 @@
     }
 
     function init(root = document) {
-      $$('form[data-validate]', root).forEach((form) => {
-        const fields = $$('[data-rules]', form);
+      $('form[data-validate]', root).forEach((form) => {
+        const fields = $('[data-rules]', form);
         fields.forEach((el) => {
           const rules = (el.dataset.rules || '').split('|').filter(Boolean);
           el.addEventListener('blur', () => validate(el, rules));
@@ -1091,7 +1170,7 @@
 
   const Observer = {
     when(selector, cb, opts = {}) {
-      const els = typeof selector === 'string' ? $$(selector) : [].concat(selector);
+      const els = typeof selector === 'string' ? $(selector) : [].concat(selector);
       if (!els.length) return;
       if (!('IntersectionObserver' in window)) { els.forEach(cb); return; }
       const io = new IntersectionObserver((entries) => {
@@ -1111,7 +1190,7 @@
 
   const A11y = {
     focusable(container) {
-      return $$('a[href], button:not([disabled]), textarea, input:not([disabled]), select, [tabindex]:not([tabindex="-1"])', container)
+      return $('a[href], button:not([disabled]), textarea, input:not([disabled]), select, [tabindex]:not([tabindex="-1"])', container)
         .filter((el) => el.offsetParent !== null);
     },
     trapFocus(container) {
@@ -1302,10 +1381,10 @@
     }
 
     function updateToggles(id) {
-      $$('[data-theme-picker] [data-theme-card]').forEach((card) => {
+      $('[data-theme-picker] [data-theme-card]').forEach((card) => {
         card.classList.toggle('is-active', card.dataset.themeCard === id);
       });
-      $$('[data-theme-toggle]').forEach((btn) => {
+      $('[data-theme-toggle]').forEach((btn) => {
         btn.dataset.themeId = id;
       });
     }
@@ -1329,11 +1408,11 @@
       apply(initial, true);
       Store.write(CFG.themeKey, initial);
 
-      $$('[data-theme-toggle]').forEach((btn) => {
+      $('[data-theme-toggle]').forEach((btn) => {
         btn.addEventListener('click', cycle);
       });
 
-      $$('[data-theme-card]').forEach((card) => {
+      $('[data-theme-card]').forEach((card) => {
         card.addEventListener('click', () => {
           set(card.dataset.themeCard);
           Toasts.info(`Tema: ${THEMES[card.dataset.themeCard].label}`);
@@ -1406,7 +1485,7 @@
 
   const ScrollReveal = (() => {
     function init() {
-      const els = $$('[data-reveal], [data-reveal-stagger]');
+      const els = $('[data-reveal], [data-reveal-stagger]');
       if (!els.length) return;
       if (REDUCED) { els.forEach((el) => el.classList.add('is-visible')); return; }
       Observer.when(els, (el) => el.classList.add('is-visible'), {
@@ -1445,7 +1524,7 @@
     }
 
     function init() {
-      const els = $$('[data-counter]');
+      const els = $('[data-counter]');
       if (!els.length) return;
       Observer.when(els, animate, { threshold: 0.35 });
     }
@@ -1564,7 +1643,7 @@
 
   const LazyImages = (() => {
     function init() {
-      const imgs = $$('img[data-src]');
+      const imgs = $('img[data-src]');
       if (!imgs.length) return;
       if (!('IntersectionObserver' in window)) {
         imgs.forEach((img) => { if (img.dataset.src) img.src = img.dataset.src; });
@@ -1590,7 +1669,7 @@
 
   const CopyCode = (() => {
     function init() {
-      $$('pre > code').forEach((code) => {
+      $('pre > code').forEach((code) => {
         const pre = code.parentElement;
         if (pre.querySelector('.copy-code-btn')) return;
         const btn = document.createElement('button');
@@ -1615,7 +1694,7 @@
 
   const AnchorLinks = (() => {
     function init() {
-      $$('h2[id], h3[id], h4[id]').forEach((h) => {
+      $('h2[id], h3[id], h4[id]').forEach((h) => {
         if (h.querySelector('.anchor-link')) return;
         const a = document.createElement('a');
         a.href = '#' + h.id;
@@ -1641,7 +1720,7 @@
   const ExternalLinks = (() => {
     function init() {
       const host = location.hostname;
-      $$('a[href^="http"]').forEach((a) => {
+      $('a[href^="http"]').forEach((a) => {
         try {
           const url = new URL(a.href);
           if (url.hostname !== host) {
@@ -1884,7 +1963,7 @@
 
   const Share = (() => {
     function init() {
-      $$('[data-share]').forEach((btn) => {
+      $('[data-share]').forEach((btn) => {
         btn.addEventListener('click', async () => {
           const net = btn.dataset.share;
           const url = encodeURIComponent(location.href);
@@ -1918,7 +1997,7 @@
 
   const Feedback = (() => {
     function init() {
-      $$('[data-feedback]').forEach((btn) => {
+      $('[data-feedback]').forEach((btn) => {
         btn.addEventListener('click', async () => {
           const kind = btn.dataset.feedback;
           const msg = await Modal.prompt(kind === 'bug' ? 'Describe el problema:' : '¿Qué te pareció?');
@@ -1939,7 +2018,7 @@
 
   const PrintHandler = (() => {
     function init() {
-      $$('[data-print]').forEach((btn) => btn.addEventListener('click', () => window.print()));
+      $('[data-print]').forEach((btn) => btn.addEventListener('click', () => window.print()));
       window.addEventListener('beforeprint', () => document.body.classList.add('is-printing'));
       window.addEventListener('afterprint',  () => document.body.classList.remove('is-printing'));
     }
@@ -2023,7 +2102,7 @@
       return list().some((b) => b.url === url);
     }
     function init() {
-      $$('[data-bookmark]').forEach((btn) => {
+      $('[data-bookmark]').forEach((btn) => {
         const url = location.pathname + location.search;
         btn.classList.toggle('is-active', isBookmarked(url));
         btn.addEventListener('click', () => {
@@ -2177,7 +2256,7 @@
     let current = null;
 
     function add(pattern, handler) {
-      const re = new RegExp('^' + pattern.replace(/:\w+/g, '([^/]+)') + '$');
+      const re = new RegExp('^' + pattern.replace(/:\w+/g, '([^/]+)') + ');
       const keys = (pattern.match(/:\w+/g) || []).map((k) => k.slice(1));
       routes.set(pattern, { re, keys, handler });
     }
@@ -2270,10 +2349,10 @@
       version: VERSION,
       build: BUILD,
       CFG, ROUTES,
-      $, $$,
+      $, $,
       Store, Session,
       Bus, Toasts, Modal, Tooltip, Dropdown, Tabs, Accordion,
-      Lightbox, Carousel, Drawer,
+      ImageViewer, Carousel, Drawer,
       Tween, Ease, Confetti,
       Validators, FormEngine,
       Scroll, Observer, A11y,
@@ -2283,18 +2362,124 @@
       copyToClipboard, downloadBlob, share, readFile,
     };
 
-    Bus.emit('app:booted', { version: VERSION });
-    log('boot completo');
+    Bus.emit('app:booted', { version: VERSION   /* ESTILO DE IMAGEN */
+
+  let styleDialog = null;
+
+  function downloadImage(src) {
+    if (!src) return;
+    var link = document.createElement('a');
+    var now = new Date();
+    var ts = now.toISOString().replace(/[-:]/g, '').split('.')[0];
+    var ext = src.split('.').pop().split('?')[0] || 'png';
+    link.download = 'numinacion-imagen-' + ts + '.' + ext;
+    link.href = src;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
   }
 
-  /* ══════════════════════════════════════════════════════════════
-     58 · ARRANQUE
-     ══════════════════════════════════════════════════════════════ */
+  function openStyleDialog(src) {
+    if (styleDialog) return;
+    styleDialog = document.createElement('div');
+    styleDialog.className = 'style-dialog';
+    styleDialog.setAttribute('role', 'dialog');
+    styleDialog.setAttribute('aria-modal', 'true');
+    styleDialog.setAttribute('aria-label', 'Cambiar estilo');
+    styleDialog.innerHTML = '' +
+      '<div class="style-dialog-backdrop"></div>' +
+      '<div class="style-dialog-panel">' +
+      '<button type="button" class="style-dialog-close" aria-label="Cerrar">×</button>' +
+      '<h2 class="style-dialog-title">Cambiar estilo</h2>' +
+      '<p class="style-dialog-subtitle">Se preparará un prompt automáticamente para generar otra versión.</p>' +
+      '<ul class="style-dialog-list">' +
+      '<li><button type="button" class="style-dialog-option" data-style="cinematografico">Cinematográfico</button></li>' +
+      '<li><button type="button" class="style-dialog-option" data-style="anime">Anime</button></li>' +
+      '<li><button type="button" class="style-dialog-option" data-style="3d">3D</button></li>' +
+      '<li><button type="button" class="style-dialog-option" data-style="acuarela">Acuarela</button></li>' +
+      '<li><button type="button" class="style-dialog-option" data-style="pixel-art">Pixel art</button></li>' +
+      '<li><button type="button" class="style-dialog-option" data-style="minimalista">Minimalista</button></li>' +
+      '</ul>' +
+      '</div>';
+    document.body.appendChild(styleDialog);
+    raf(function() { styleDialog.classList.add('is-visible'); });
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', boot);
-  } else {
-    boot();
+    styleDialog.querySelector('.style-dialog-close')?.addEventListener('click', closeStyleDialog);
+    styleDialog.querySelector('.style-dialog-backdrop')?.addEventListener('click', closeStyleDialog);
+    styleDialog.querySelectorAll('.style-dialog-option').forEach(function(btn) {
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        var style = btn.dataset.style;
+        generateStyleVariant(src, style);
+        closeStyleDialog();
+      });
+    });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeStyleDialog(); });
   }
 
-})();
+  function closeStyleDialog() {
+    if (styleDialog) {
+      styleDialog.classList.remove('is-visible');
+      setTimeout(function() { styleDialog?.remove(); styleDialog = null; }, 200);
+    }
+  }
+
+  async function generateStyleVariant(src, style) {
+    var phrases = {
+      cinematografico: 'con encuadre cinematográfico, iluminación dramática y profundidad de campo.',
+      anime: 'en estilo anime, con líneas limpias y colores vivos.',
+      '3d': 'en render 3D, con materiales realistas e iluminación suave.',
+      acuarela: 'en estilo acuarela, con trazos suaves y bordes difuminados.',
+      'pixel-art': 'en pixel art, con paleta limitada y píxeles visibles.',
+      minimalista: 'en estilo minimalista, con pocos elementos y mucho espacio negativo.',
+    };
+    var phrase = phrases[style] || '';
+    var originalPrompt = 'Imagen generada por Numination';
+    var prompt = originalPrompt.trim().replace(/\s+/g, ' ').slice(0, 2000);
+    prompt += ' ' + phrase;
+
+    try {
+      var res = await fetch('/api/images/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ prompt: prompt, sourceImage: src }),
+      });
+      if (!res.ok) {
+        var err = await res.json().catch(function() { return {}; });
+        if (err.code === 'SALDO_INSUFICIENTE') {
+          if (window.showToast) window.showToast('No tienes créditos suficientes para generar otra versión.', 'error');
+          else alert('No tienes créditos suficientes para generar otra versión.');
+          return;
+        }
+        throw new Error(err.error || 'No se pudo generar la versión.');
+      }
+      var data = await res.json();
+      if (data && data.imageUrl) {
+        appendImageToChat(data.imageUrl);
+        if (window.showToast) window.showToast('Nueva versión generada.', 'ok');
+      }
+    } catch (error) {
+      if (window.showToast) window.showToast('No pudimos generar la versión nueva. Inténtalo de nuevo.', 'error');
+      else alert('No pudimos generar la versión nueva. Inténtalo de nuevo.');
+    }
+  }
+
+  function appendImageToChat(src) {
+    var thread = document.getElementById('thread') || document.getElementById('incognito-thread');
+    if (!thread) return;
+    var msg = document.createElement('div');
+    msg.className = 'message message--assistant';
+    msg.style.marginBottom = '16px';
+    msg.innerHTML = '' +
+      '<div class="message-avatar">N</div>' +
+      '<div class="message-bubble">' +
+      '<img src="' + src + '" alt="Imagen generada" class="nm-image" loading="lazy" data-zoom data-original-src="' + src + '" style="max-width:420px; border-radius:16px; display:block; margin:8px 0;" />' +
+      '<p style="font-size:12px; color:var(--text-sub); margin-top:4px;">Imagen generada correctamente.</p>' +
+      '</div>';
+    thread.appendChild(msg);
+    var chatArea = document.getElementById('chat-area');
+    if (chatArea) chatArea.scrollTop = chatArea.scrollHeight;
+  }
+window.openImageStyleDialog = openStyleDialog;
+});

@@ -118,8 +118,8 @@ describe('rate-limiter · 60 peticiones por minuto', () => {
     limiter(req, res, next);
     await flush();
 
-    assert.equal(calls.headers['ratelimit-limit'], '60');
-    assert.equal(calls.headers['ratelimit-remaining'], '59');
+    assert.equal(calls.headers['x-ratelimit-limit'], '60');
+    assert.equal(calls.headers['x-ratelimit-remaining'], '59');
   });
 
   it('bloquea todas las peticiones siguientes dentro de la ventana', async () => {

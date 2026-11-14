@@ -1525,3 +1525,79 @@ Todos los bloques JSON-LD coinciden con el contenido visible en la página. Sint
 - **Archivos modificados en esta sesión**: env.local.js (nuevo, claves de prueba para tests), tsconfig.json (exclude .next), src/middleware/rate-limiter.js, tests/rate-limiter.test.js, tests/coder-files.test.js, tsconfig.tsbuildinfo (ignorado en .gitignore), next-env.d.ts (restaurado), VERGA.md, CAMBIOS.md
 
 ---
+
+## 24. Emergencia: chat sin Supabase y despliegue bloqueado (14 de noviembre de 2026)
+
+### 24.1 Síntomas reportados
+
+- Barra lateral muestra "Cargando..." sin terminar de cargar el nombre del usuario.
+- Saldo de créditos muestra 500 pero el chat no carga sesiones, historial ni conectores.
+- Panel de HERRAMIENTAS y MODO aparece abierto al cargar (debe cerrarse).
+- Supabase no responde desde la interfaz en `/chat`.
+
+### 24.2 Diagnóstico de la conexión con Supabase
+
+| Comprobación | Resultado | Estado |
+|--------------|-----------|--------|
+| Edge Function `/api/health` | 200 | OK |
+| `www.numination.app/api/health` | 308 (redirige a www) | OK (redirección esperada) |
+| `chat.numination.app/` | 200 | OK |
+| `numination.app/` | 308 → `www.numination.app/` | Redirección de dominio sin www a www |
+| `numination.app/auth/login` | 308 → `www.numination.app/auth/login` | Redirección de dominio |
+| `numination.app/api/health` | 308 → `www.numination.app/api/health` | Redirección de dominio |
+
+Supabase no está pausado (la Edge Function responde 200). El problema de "Cargando..." es que `loadUser()` y `loadSessions()` en `public/chat.html` hacen `fetch` sin timeout a `/api/auth/me` y `/api/chats`. Cuando la sesión es válida pero Supabase no responde, el fetch se queda colgado para siempre.
+
+### 24.3 Proyecto Vercel y despliegue bloqueado
+
+| Ítem | Valor |
+|------|-------|
+| Proyecto de producción (con dominios) | `numination.chat` |
+| ProjectId | `prj_dY7n1bQKdVzGT9vNNA1F9UVWwLQa` |
+| OrgId | `team_SnDSrpJr0LTyXzi0iezK8lyI` |
+| Proyecto vinculado localmente (antes) | `numination` (equivocado) |
+| Proyecto vinculado localmente (ahora) | `numination.chat` (corregido en .vercel/project.json) |
+| Despliegue de producción actual | `465jz5m9l` (Ready, 7d, commit `0e6139f`) |
+| Dominios alias del despliegue Ready | numination.app, www.numination.app, chat.numination.app, docs.numination.app, coder.numination.app, status.numination.app |
+| Despliegues recientes | Todos Blocked excepto 465jz5m9l Ready |
+
+### 24.4 Causa del despliegue bloqueado
+
+**Motivo**: "The deployment was blocked because Vercel couldn't find a Git account for the commit author."
+
+Los commits recientes de la sesión de emergencia usan el autor `Trivoren <tu-trivorensupport@gmail.com>`. Ese correo no tiene una cuenta de Git vinculada en Vercel.
+
+El commit en producción `0e6139f` usa el autor `trivoren <trivorensupport@gmail.com>` (sin el prefijo "tu-"), que sí está vinculado a Vercel.
+
+**Solución**: configurar git local con `user.name=trivoren` y `user.email=trivorensupport@gmail.com` (el mismo del commit en producción) y hacer un commit nuevo (no reescribir el bloqueado).
+
+### 24.5 Cambios de código de la emergencia
+
+| Cambio | Archivo | Estado |
+|--------|---------|--------|
+| Timeout de 10s en loadUser y loadSessions | public/chat.html | COMPLETADO (commit 196b1be) |
+| Estado de error claro en loadUser/loadSessions | public/chat.html | COMPLETADO (commit 196b1be) |
+| Panel de herramientas cerrado por defecto | public/chat.html | COMPLETADO (commit 196b1be) |
+| Botón de reintentar en sesiones | public/chat.html | COMPLETADO (commit 196b1be) |
+| Créditos "No disponible" si falla | public/chat.html | COMPLETADO (commit 196b1be) |
+| next-env.d.ts restaurado | next-env.d.ts | COMPLETADO (commit 196b1be) |
+| .next excluido de tsconfig | tsconfig.json | COMPLETADO (sesión anterior) |
+| env.local.js para pruebas | env.local.js | COMPLETADO (sesión anterior) |
+
+### 24.6 Decisiones pendientes para el usuario
+
+1. ¿Se mantiene el proyecto `numination.chat` como proyecto principal? (Ya confirmado: SÍ)
+2. ¿Cuándo se eliminan los subdominios chat/coder/docs/status? Hasta confirmar, se redirigen con 308.
+3. ¿Qué cuenta de prueba se usa para verificar el chat en producción?
+4. ¿El panel de profesores se construye o se elimina del alcance?
+5. ¿La clave service_role debe rotarse?
+
+### 24.7 Referencia del commit (actualizada)
+
+- **Último commit en main (HEAD)**: 196b1be ("fix: timeout y estado de error en loadUser/loadSessions; panel herramientas cerrado por defecto") [VERIFICADO]
+- **Proyecto de Vercel**: numination.chat (prj_dY7n1bQKdVzGT9vNNA1F9UVWwLQa) [VERIFICADO]
+- **Despliegue de producción**: 465jz5m9l (Ready, commit 0e6139f, 7d) [VERIFICADO]
+- **URL de producción**: https://numination.app (a través de www.numination.app) [VERIFICADO]
+- **URL del chat**: https://chat.numination.app [VERIFICADO]
+- **Causa del despliegue bloqueado**: autor de Git `tu-trivorensupport@gmail.com` no vinculado en Vercel
+- **Solución pendiente**: nuevo commit con autor `trivoren <trivorensupport@gmail.com>` y `npx vercel --prod`

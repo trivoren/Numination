@@ -5,6 +5,37 @@ export const metadata = {
   title: "Términos y Condiciones — Numination AI",
   description:
     "Condiciones de acceso y uso de Numination AI, su workspace, herramientas de IA y funciones relacionadas.",
+  alternates: {
+    canonical: "https://numination.app/terminos",
+  },
+  openGraph: {
+    title: "Términos y Condiciones — Numination AI",
+    description:
+      "Condiciones de acceso y uso de Numination AI, su workspace, herramientas de IA y funciones relacionadas.",
+    url: "https://numination.app/terminos",
+    siteName: "Numination",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Términos y Condiciones Numination",
+      },
+    ],
+    locale: "es_CO",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Términos y Condiciones — Numination AI",
+    description:
+      "Condiciones de acceso y uso de Numination AI, su workspace, herramientas de IA y funciones relacionadas.",
+    images: ["/og-image.png"],
+  },
+  robots: {
+    index: false,
+    follow: true,
+  },
 };
 
 const sections = [

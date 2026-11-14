@@ -5,6 +5,37 @@ export const metadata = {
   title: "Política de Privacidad — Numination AI",
   description:
     "Información sobre el tratamiento de datos personales, chats, proyectos, archivos y servicios externos en Numination AI.",
+  alternates: {
+    canonical: "https://numination.app/privacidad",
+  },
+  openGraph: {
+    title: "Política de Privacidad — Numination AI",
+    description:
+      "Información sobre el tratamiento de datos personales, chats, proyectos, archivos y servicios externos en Numination AI.",
+    url: "https://numination.app/privacidad",
+    siteName: "Numination",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Política de Privacidad Numination",
+      },
+    ],
+    locale: "es_CO",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Política de Privacidad — Numination AI",
+    description:
+      "Información sobre el tratamiento de datos personales, chats, proyectos, archivos y servicios externos en Numination AI.",
+    images: ["/og-image.png"],
+  },
+  robots: {
+    index: false,
+    follow: true,
+  },
 };
 
 const sections = [

@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   },
   description: PAGE_DESCRIPTION,
   alternates: {
-    canonical: "/",
+    canonical: "https://numination.app/",
   },
   openGraph: {
     title: PAGE_TITLE,

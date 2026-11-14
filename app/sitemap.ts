@@ -15,56 +15,54 @@ const BASE_URL = "https://numination.app";
  * IA las descubran junto con el resto del sitio.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date().toISOString();
-
   return [
     {
       url: `${BASE_URL}/`,
-      lastModified,
-      changeFrequency: "daily",
+      lastModified: "2026-11-14T00:00:00Z",
+      changeFrequency: "weekly",
       priority: 1.0,
     },
     {
+      url: `${BASE_URL}/que-es-numination`,
+      lastModified: "2026-11-14T00:00:00Z",
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${BASE_URL}/best-ia-para-estudiar`,
-      lastModified,
+      lastModified: "2026-11-14T00:00:00Z",
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: `${BASE_URL}/numination-vs-chatgpt`,
-      lastModified,
+      lastModified: "2026-11-14T00:00:00Z",
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: `${BASE_URL}/docs`,
-      lastModified,
+      lastModified: "2026-11-14T00:00:00Z",
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
-      url: `${BASE_URL}/status`,
-      lastModified,
-      changeFrequency: "daily",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/login`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.8,
+      url: `${BASE_URL}/privacidad`,
+      lastModified: "2026-10-18T00:00:00Z",
+      changeFrequency: "yearly",
+      priority: 0.5,
     },
     {
       url: `${BASE_URL}/terminos`,
-      lastModified,
+      lastModified: "2026-10-18T00:00:00Z",
       changeFrequency: "yearly",
       priority: 0.5,
     },
     {
-      url: `${BASE_URL}/privacidad`,
-      lastModified,
-      changeFrequency: "yearly",
-      priority: 0.5,
+      url: `${BASE_URL}/status`,
+      lastModified: "2026-11-14T00:00:00Z",
+      changeFrequency: "daily",
+      priority: 0.7,
     },
   ];
 }

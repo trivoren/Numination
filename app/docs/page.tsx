@@ -4,6 +4,35 @@ import path from "node:path";
 
 export const metadata = {
   title: "Documentación — Numination",
+  description:
+    "Documentación técnica de Numination: arquitectura, API, seguridad, infraestructura y desarrollo.",
+  alternates: {
+    canonical: "https://numination.app/docs",
+  },
+  openGraph: {
+    title: "Documentación — Numination",
+    description:
+      "Documentación técnica de Numination: arquitectura, API, seguridad, infraestructura y desarrollo.",
+    url: "https://numination.app/docs",
+    siteName: "Numination",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Documentación Numination",
+      },
+    ],
+    locale: "es_CO",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Documentación — Numination",
+    description:
+      "Documentación técnica de Numination: arquitectura, API, seguridad, infraestructura y desarrollo.",
+    images: ["/og-image.png"],
+  },
 };
 
 export default async function DocsPage() {

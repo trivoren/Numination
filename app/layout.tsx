@@ -104,7 +104,6 @@ const ORGANIZATION_JSON_LD = {
         height: 512,
       },
       sameAs: [
-        "https://github.com/trivoren/Numination",
         "https://x.com/numination",
         "https://linkedin.com/company/numination",
       ],

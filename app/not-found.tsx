@@ -1,4 +1,14 @@
 import "./not-found.css";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Página no encontrada — Numination",
+  description: "La página que buscas no existe en Numination. Regresa al inicio o explora la documentación.",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 export default function NotFound() {
   return (

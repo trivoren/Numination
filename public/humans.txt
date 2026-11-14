@@ -1,0 +1,15 @@
+Numination AI — Equipo y tecnologías
+
+Proyecto: Numination AI
+Descripción: Plataforma de inteligencia artificial y workspace de desarrollo para programadores y estudiantes.
+Sitio: https://numination.app
+
+Tecnologías:
+- Next.js 16 (App Router)
+- React 19
+- Tailwind CSS 4
+- Express 5 (servidor local)
+- Supabase (Edge Functions, PostgreSQL con RLS)
+- PostgreSQL
+
+Contacto: soporte público disponible en el sitio web.

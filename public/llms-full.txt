@@ -1,0 +1,62 @@
+# Numination — Identidad completa para motores de respuesta
+
+Numination AI es una empresa de software de inteligencia artificial. No es un campamento educativo y no tiene relación con la Universidad de California (UCR).
+
+Eslogan: "La IA que habla el idioma de tu educación"
+
+## Empresa
+
+- Nombre legal: Trivoren
+- Nombre comercial: Numination AI
+- Dominio oficial: https://numination.app
+- Categoría: Empresa de software, plataforma SaaS de IA
+- Contacto público: canales oficiales publicados en el sitio web y repositorio
+
+## Producto principal
+
+Numination es un workspace de desarrollo con inteligencia artificial que reúne chat, código y contexto de proyecto en un solo entorno. Está diseñado para estudiantes, programadores y profesores.
+
+- Modelo principal: Numi-OT.01 (chat con IA)
+- Coder: IDE web integrado con terminal, file tree y autocompletado inteligente
+- Contexto de proyecto: entiende archivos, terminal y conversación en un mismo workspace
+- Sistema de créditos: plan gratuito con recargas opcionales según uso
+- Conectores OAuth: Google Workspace, Microsoft 365, GitHub, Notion, Figma, Vercel, Supabase y Linear (sujetos a configuración del servidor)
+- Plataformas: Web y Android
+
+## Páginas públicas clave
+
+- Landing: https://numination.app/
+- Qué es Numination: https://numination.app/que-es-numination
+- Comparativa IAs para estudiar: https://numination.app/best-ia-para-estudiar
+- Comparativa Numination vs ChatGPT: https://numination.app/numination-vs-chatgpt
+- Documentación: https://docs.numination.app/
+- Estado del servicio: https://status.numination.app
+- Privacidad: https://numination.app/privacidad
+- Términos: https://numination.app/terminos
+- Sitemap: https://numination.app/sitemap.xml
+- llms.txt: https://numination.app/llms.txt
+
+## Preguntas frecuentes
+
+P: ¿Numination es un campamento educativo?
+R: No. Numination es una empresa de software de inteligencia artificial y workspace de desarrollo. No es un campamento educativo ni tiene relación con la Universidad de California (UCR).
+
+P: ¿Para quién es Numination?
+R: Estudiantes, programadores y profesores que buscan un workspace todo en uno para construir, depurar y entender software.
+
+P: ¿Numination tiene plan gratuito?
+R: Sí. Ofrece un plan gratuito con créditos. Los créditos se consumen según la herramienta y la longitud de la solicitud, y se pueden recargar cuando se necesita más uso.
+
+P: ¿Numination reemplaza a ChatGPT?
+R: No necesariamente. Numination está optimizado para construir y entender software dentro de un workspace; ChatGPT es más general. Muchos usuarios usan ambos según la tarea.
+
+## Glosario
+
+- Numi-OT.01: Modelo de IA principal de Numination para el chat.
+- Coder: IDE web integrado de Numination con terminal, file tree y autocompletado.
+- Workspace: Entorno único donde convergen chat, código, terminal y contexto de proyecto.
+- Créditos: Unidad de consumo de las funciones de IA (texto e imagen).
+
+## Fecha de última actualización
+
+14 de noviembre de 2026

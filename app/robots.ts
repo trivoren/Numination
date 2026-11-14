@@ -24,8 +24,8 @@ const AI_CRAWLERS = [
   "CCBot",
 ];
 
-const PUBLIC_PATHS = ["/", "/docs/", "/status/", "/blog/"];
-const PRIVATE_PATHS = ["/api/", "/admin/", "/settings/"];
+const PUBLIC_PATHS = ["/", "/docs/", "/status/", "/que-es-numination/", "/best-ia-para-estudiar", "/numination-vs-chatgpt", "/privacidad", "/terminos"];
+const PRIVATE_PATHS = ["/api/", "/admin/", "/settings/", "/login"];
 
 export default function robots(): MetadataRoute.Robots {
   return {

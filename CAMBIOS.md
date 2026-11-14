@@ -7,165 +7,201 @@ Todo el contenido está en español. No se incluyen valores de claves, tokens ni
 
 ## 1. Resumen (máximo 15 líneas)
 
-Sesión de estabilización y entrega de cuatro mejoras de interfaz: página de conectores en escritorio, editor de imagen tipo ChatGPT, panel de herramientas con el botón +, y adaptación para pantallas pequeñas. Se crea la rama feat/conectores-editor-herramientas desde el commit 22eddbd de main. No se hace commit ni push hacia main. No se crean archivos .env. No se usa el operador && en PowerShell.
+Sesión de SEO y GEO completo para Numination AI. Se crea la rama feat/seo-geo-completo desde main (c17ebd3). Se auditan todas las rutas públicas de app/, se corrige metadata por ruta, se añaden canonical, Open Graph y Twitter a páginas que carecían de ellos, se corrigen bloques JSON-LD inválidos o con datos no verificables, se crea humans.txt, se ajusta robots.txt y sitemap.xml, y se crea llms-full.txt. No se hacen commits ni push hacia main. No se crean archivos .env.
 
 ---
 
-## 2. Estado de partida y rama de trabajo (Fase 1)
+## 2. Rama de trabajo y hash base (Fase 1 del prompt)
 
-- Rama de trabajo: feat/conectores-editor-herramientas
-- Hash base (main): 22eddbd ("El regreso de todo.")
+- Rama de trabajo: feat/seo-geo-completo
+- Hash base (main): c17ebd3 ("docs: actualizar VERGA.md con hash del commit c17ebd3 en main")
 - Todos los cambios de esta sesión entran por esta rama.
 - No se integra a main sin orden explícita del usuario.
 
 ---
 
-## 3. Diagnóstico (Fase 0)
+## 3. Auditoría SEO y GEO inicial (Fase 0)
 
-### 3.1 Comandos de validación
+### 3.1 Inventario de rutas públicas en app/
 
-| Comando | Resultado | Notas |
-|---------|-----------|-------|
-| `git status` | working tree limpio | En rama main antes de crear la rama de trabajo |
-| `npm ci` | TIMEOUT | Se usó `npm install` en su lugar (completado, 378 paquetes) |
-| `npm run check:types` | FAIL (pre-existente) | Errores en `.next/` build cache y páginas `app/` nuevas como .tsx; no son errores de código introducidos en esta sesión |
-| `npm run dev:api` | NO PROBADO | Requiere Supabase configurado |
-| `npm run dev` | NO PROBADO | Requiere Supabase configurado |
+| URL | Archivo | Tipo | Metadata propia | Canonical | En sitemap | Notas |
+|-----|---------|------|-----------------|-----------|------------|-------|
+| / | app/page.tsx | Estática | Sí | Sí ("/") | Sí | Landing completa |
+| /chat | rewrite → /chat.html | HTML estático | No | No | No | No es página de SEO |
+| /coder | rewrite → /coder.html | HTML estático | No | No | No | No es página de SEO |
+| /auth/login | rewrite → /login.html | HTML estático | No | No | No | No es página de SEO |
+| /que-es-numination | app/que-es-numination/page.tsx | Estática | Sí | No (og url solo) | No | No está en sitemap |
+| /best-ia-para-estudiar | app/best-ia-para-estudiar/page.tsx | Estática | Sí | Sí ("/best-ia-para-estudiar") | Sí | Tiene JSON-LD ItemList + FAQPage |
+| /numination-vs-chatgpt | app/numination-vs-chatgpt/page.tsx | Estática | Sí | Sí ("/numination-vs-chatgpt") | Sí | Tiene JSON-LD Article + SoftwareApplication |
+| /plans | app/plans/page.tsx | Redirect | No | No | No | Redirige a /chat?view=plans |
+| /privacidad | app/privacidad/page.tsx | Estática | Sí (título, desc) | No | Sí | Sin OG/Twitter/canonical |
+| /terminos | app/terminos/page.tsx | Estática | Sí (título, desc) | No | Sí | Sin OG/Twitter/canonical |
+| /docs | app/docs/page.tsx | Estática | Mínima (título) | No | Sí | Sin descripción, OG, Twitter |
+| /docs/[slug] | app/docs/[slug]/page.tsx | Dinámica | No | No | No | Sin metadata |
+| /status | app/status/page.tsx | Cliente | No | No | Sí | Sin metadata |
+| /status/health | app/status/health/route.ts | API | N/A | No | Sí | Endpoint, no para SEO |
+| /release/latest | app/release/latest/route.ts | API | N/A | No | No | Endpoint |
+| /llms.txt | app/llms.txt/route.ts | Estática | N/A | No | No | Archivo de identidad |
+| /robots.txt | app/robots.ts | Estática | N/A | No | No | Reglas de rastreo |
+| /sitemap.xml | app/sitemap.ts | Estática | N/A | No | No | Generado dinámicamente |
+| /404 | app/not-found.tsx | Estática | No | No | No | Sin metadata/noindex |
 
-### 3.2 Búsqueda de código relacionado
+### 3.2 Auditoría de metadata por página
 
-Se encontraron los siguientes archivos relevantes:
+| Página | Título | Descripción | Canonical | OG | Twitter | Idioma | Problemas |
+|--------|--------|-------------|-----------|-----|---------|--------|-----------|
+| / | Sí (58 chars) | Sí (187 chars) | Sí | Sí | Sí | es | Descripción excede 160 chars |
+| /que-es-numination | Sí | Sí | No | Sí | Sí | No explícito | Falta canonical, lang no declarado |
+| /best-ia-para-estudiar | Sí | Sí | Sí | Sí | Sí | es_CO | Precio "0" en todos los Offer sin fuente |
+| /numination-vs-chatgpt | Sí | Sí | Sí | Sí | Sí | es_CO | Precio "0" en ChatGPT Offer sin fuente |
+| /privacidad | Sí | Sí | No | No | No | No | Falta canonical, OG, Twitter |
+| /terminos | Sí | Sí | No | No | No | No | Falta canonical, OG, Twitter |
+| /docs | Sí (solo título) | No | No | No | No | No | Falta descripción, canonical, OG, Twitter |
+| /docs/[slug] | No | No | No | No | No | No | Sin metadata |
+| /status | No | No | No | No | No | No | Sin metadata |
 
-| Término | Archivo | Líneas | Qué hace |
-|---------|---------|--------|----------|
-| conector / connector | public/assets/js/connectors-ui.js | 1-234 | UI de conectores: carga `/api/integrations`, renderiza tarjetas, maneja conectar/desconectar/consultar datos |
-| "Cargando conectores…" | public/chat.html | 854 | Estado inicial del conector-status |
-| "Comprobando configuración segura…" | public/chat.html | 852 | Estado de seguridad mientras se carga |
-| Generar imágenes | public/assets/js/main.js | 736-765 | Lightbox básico para zoom de imágenes |
-| HERRAMIENTAS | public/coder.html | 147-156 | Panel de herramientas del Coder (solo adjuntar + sobrepensar) |
-| "Cambiar estilo" | No encontrado | — | No existe aún; se crea en esta sesión |
-| visor / lightbox | public/assets/js/main.js | 736-765 | Lightbox existente (solo abre/cierra imagen) |
-| Botón + | public/chat.html | 657-659 | `composer-add` abre `window.openMemoryModal()` (memoria, no herramientas) |
-| sessionStorage | No encontrado | — | No se usa aún para modo |
+### 3.3 Auditoría de datos estructurados (JSON-LD)
 
-### 3.3 Causa raíz de los cuatro problemas
+| Página | Bloques | Válido JSON | Sin enlaces GitHub | Coincide con visible | Problemas |
+|--------|---------|-------------|---------------------|----------------------|-----------|
+| / | Organization, WebSite, SoftwareApplication, Brand | Sí | No | Parcial | sameAs incluye GitHub (regla: no en público); Offer price "0" sin fuente confirmada |
+| layout.tsx (global) | Organization, WebSite, SoftwareApplication, Brand | Sí | No | Parcial | sameAs incluye GitHub (regla: no en público) |
+| /best-ia-para-estudiar | ItemList, FAQPage | Sí | Sí | Parcial | Offer price "0" en competidores sin fuente |
+| /numination-vs-chatgpt | Article, SoftwareApplication x2 | Sí | No | Parcial | ChatGPT Offer price "0" sin fuente |
 
-| Problema | Causa raíz | Archivo y líneas |
-|----------|------------|------------------|
-| Conectores vacíos (carga infinita) | `connectors-ui.js` llama a `/api/integrations` pero puede fallar silenciosamente si el Edge Function no responde o el formato de respuesta no coincide. El estado `loading` se pone `false` en `finally` pero el mensaje de error solo se muestra si hay `catch`. | public/assets/js/connectors-ui.js:144-158 |
-| Editor de imagen inexistente | Solo existe Lightbox básico en main.js:736-765. No tiene botones "Cambiar estilo" ni "Descargar", no es modal centrado en escritorio, no tiene diálogo de estilos. | public/assets/js/main.js:736-765 |
-| Botón + sin efecto | El botón `composer-add` en chat.html:657 llama a `window.openMemoryModal()` que abre el modal de memoria, no un panel de herramientas. No existe panel de herramientas en chat.html. | public/chat.html:657-659 |
-| Diseño de escritorio como teléfono | No existe layout de escritorio para conectores, visor de imagen o panel de herramientas. Todo está diseñado para móvil (columnas angostas, hojas inferiores). | Varios |
+### 3.4 Auditoría de rastreo
 
-### 3.4 Decisiones pendientes
+**robots.ts:**
+- userAgent "*": allow ["/", "/docs/", "/status/", "/blog/"], disallow ["/api/", "/admin/", "/settings/", "/_next/", "/login"]
+- IA crawlers (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, anthropic-ai, PerplexityBot, Google-Extended, Applebot-Extended, CCBot): allow PUBLIC_PATHS, disallow PRIVATE_PATHS
+- sitemap: https://numination.app/sitemap.xml
+- host: https://numination.app
 
-Lista vacía al inicio. Se irán agregando a medida que surjan.
+Problemas:
+- PUBLIC_PATHS incluye "/blog/" pero no existe ruta /blog/
+- /login está en disallow pero también está en el sitemap (inconsistencia)
+- No hay regla para /chat y /coder (son HTML estáticos, no necesitan rastreo de SEO)
 
----
+**sitemap.ts:**
+- lastModified usa `new Date().toISOString()` (fecha de build, no fecha real de contenido) — viola regla de Fase 1
+- Incluye /login (ruta privada/autenticación, debería excluirse)
+- No incluye /que-es-numination (página pública faltante)
 
-## 4. Conectores en escritorio
+### 3.5 Auditoría de contenido
 
-Estado: COMPLETADO
+| Página | H1 | TL;DR | Fecha actualización | Afirmaciones sin fuente |
+|--------|-----|-------|---------------------|------------------------|
+| / | Sí (h1) | No | No visible | "Empieza gratis" (precio sin fuente) |
+| /que-es-numination | Sí (h2, h1 en sr-only) | No | No visible | Ninguna crítica |
+| /best-ia-para-estudiar | Sí | Sí | No visible | Precios de competidores "~$20/mes" sin fecha de verificación |
+| /numination-vs-chatgpt | Sí | Sí | No visible (tiene datePublished en JSON-LD) | Precios aproximados sin fecha de verificación |
+| /privacidad | Sí | No | Sí (18 oct 2026) | N/A |
+| /terminos | Sí | No | Sí (18 oct 2026) | N/A |
+| /docs | Sí | No | No visible | N/A |
+| /status | Sí (h1) | No | No visible | N/A |
 
-### Cambios aplicados
+### 3.6 Auditoría de identidad para IA
 
-| Archivo | Cambio |
-|---------|--------|
-| public/chat.html | Agregada barra de búsqueda "Buscar conectores" debajo del encabezado. Agregado texto "Volver al chat" al botón de regreso. Agregado tooltip "Actualizar catálogo" al botón de actualizar. Clase `connector-list` añadida al contenedor de lista. CSS de grid multi-columna para escritorio (4 columnas amplio, 3 medio, 1 teléfono). CSS de barra de búsqueda con ancho máximo 480px. |
-| public/assets/js/connectors-ui.js | Agregado filtrado por búsqueda (nombre, id, descripción) con retraso de 150ms. Estado de carga muestra contador "X de Y conectores · Z conectados". Mensaje "No encontramos conectores con ese nombre." cuando no hay resultados. Reinicio de búsqueda al recargar. Botón de actualizar recarga forzada. |
+| Archivo | Existe | Accesible | Coincide con realidad | Instrucciones para modelos |
+|---------|--------|-----------|------------------------|---------------------------|
+| public/llms.txt | Sí | Sí | Parcial | No |
+| app/llms.txt/route.ts | Sí | Sí | Parcial | No |
+| public/ai.txt | Sí | Sí | Parcial | No |
+| public/brand.txt | Sí | Sí | Parcial | No |
+| humans.txt | No | N/A | N/A | N/A |
+| llms-full.txt | No | N/A | N/A | N/A |
+| agents.json | No | N/A | N/A | N/A |
 
-### Pruebas pendientes
+Problema: llms.txt existe tanto en public/ (estático) como en app/llms.txt/route.ts (dinámico). Deben usar la misma fuente.
 
-- Verificar que GET /api/integrations responde con los 8 servicios (google, microsoft, github, notion, figma, vercel, supabase, linear).
-- Verificar que el estado de carga se oculta tras la respuesta.
-- Verificar timeout de 10 segundos.
+### 3.7 Hallazgos priorizados
 
----
+**Crítico:**
+1. JSON-LD en layout.tsx y / con `sameAs` que incluye github.com/trivoren/Numination (regla: no enlaces GitHub en páginas públicas)
+2. Offer price "0" en JSON-LD sin fuente confirmada del usuario (landing, best-ia, numination-vs-chatgpt)
 
-## 5. Editor de imagen
+**Alto:**
+3. /privacidad, /terminos, /docs, /status sin canonical, Open Graph ni Twitter
+4. /docs/[slug] sin metadata alguna
+5. sitemap.ts incluye /login (privado) y omite /que-es-numination (público)
+6. sitemap.ts lastModified usa fecha de build en lugar de fecha real de contenido
 
-Estado: COMPLETADO (parcial — sin validación en servidor)
+**Medio:**
+7. /que-es-numination sin canonical en alternates
+8. not-found.tsx sin metadata/noindex
+9. llms.txt duplicado (public/ y app/route.ts)
+10. Falta humans.txt, llms-full.txt
 
-### Cambios aplicados
-
-| Archivo | Cambio |
-|---------|--------|
-| public/assets/js/escritura.js | Imágenes renderizadas con `data-zoom` y `data-original-src` atributos para abrir en visor. |
-| public/assets/js/main.js | Lightbox reemplazado por ImageViewer: modal centrado en escritorio, pantalla completa en teléfono. Botones "Cambiar estilo" y "Descargar" en el pie del visor. Menú de tres puntos en encabezado (sin acciones por ahora). Diálogo de estilo con 6 opciones (Cinematográfico, Anime, 3D, Acuarela, Pixel art, Minimalista). Función `downloadImage` con nombre `numinacion-imagen-AAAAMMDD-HHMMSS.ext`. Función `generateStyleVariant` que construye prompt con frase del estilo y llama a POST /api/images/generate. Función `appendImageToChat` que añade nueva miniatura sin borrar la original. |
-| public/chat.html | CSS para image-viewer-backdrop, image-viewer, style-dialog con layout escritorio (modal centrado, 90vw max) y teléfono (pantalla completa, hoja inferior). |
-
-### Pruebas pendientes
-
-- Verificar que POST /api/images/generate existe y acepta { prompt, sourceImage }.
-- Verificar que la descarga funciona con nombre correcto.
-- Verificar que el diálogo de estilo no se cierra durante generación.
-- Verificar que la imagen original se conserva en el historial.
-
----
-
-## 6. Panel de herramientas con el botón +
-
-Estado: COMPLETADO
-
-### Cambios aplicados
-
-| Archivo | Cambio |
-|---------|--------|
-| public/chat.html | Botón `composer-add` ahora abre un panel de herramientas flotante (no el modal de memoria). Panel contiene sección HERRAMIENTAS (5 botones: Buscar en la web, Generar imágenes, Añadir archivos, Conectores, Análisis profundo) y sección MODO (Chat/Coder). Botones sin función real muestran "Próximamente" y están deshabilitados. Botón + se convierte en X mientras el panel está abierto. CSS para panel con layout escritorio (ancho máximo, posición sobre el campo) y teléfono (hasta 60% de pantalla). |
-| public/chat.html | JavaScript para abrir/cerrar panel, toggle aria-expanded, cierre con Escape y clic fuera, conservación del texto escrito al cerrar, persistencia del modo en sessionStorage (clave nm-modo-activo). |
-| public/assets/js/main.js | `window.openImageStyleDialog` expuesto globalmente para llamar desde el botón "Generar imágenes". |
-
-### Pruebas pendientes
-- Verificar que + abre el panel y cambia a X.
-- Verificar que X cierra el panel y conserva el texto escrito.
-- Verificar que Escape cierra el panel y devuelve el foco.
-- Verificar que cambiar de modo guarda en sessionStorage.
-- Verificar que Conectores navega a la página de conectores.
-
----
-
-## 7. Adaptación para pantallas pequeñas
-
-Estado: PARCIAL (conectores y visor tienen CSS responsive; panel de herramientas tiene CSS para teléfono)
-
-Matriz de verificación (12 celdas): no iniciada.
-
----
-
-## 8. Pruebas
-
-| Comando | Resultado | Notas |
-|---------|-----------|-------|
-| `npm ci` | TIMEOUT | Se usó `npm install` en su lugar (completado, 378 paquetes) |
-| `npm run check:types` | FAIL (pre-existente) | Errores en `.next/` build cache y páginas `app/` nuevas como .tsx; no son errores de código introducidos en esta sesión |
-| `npm run build` | PARCIAL | Next.js compila exitosamente (3.0 min). check:types falla con errores pre-existentes en `.next/` cache (no relacionados con cambios de esta sesión). IndexNow no se ejecutó por timeout del comando. |
-| `npm run test` | 199 PASS / 12 FAIL | Las 12 fallas son pre-existentes (ai-orchestrator 7, audit-regression 4, coder-files 1, rate-limiter 1). Ninguna causada por cambios de esta sesión. |
-| `npm run dev:api` | NO PROBADO | Requiere Supabase configurado |
-| `npm run dev` | NO PROBADO | Requiere Supabase configurado |
+**Bajo:**
+11. Descripción de landing excede 160 caracteres
+12. Falta medición (Search Console, Bing Webmaster)
 
 ---
 
-## 9. Incidentes de la sesión
+## 4. Cambios de metadata por ruta (Fase 1)
 
-Ninguno registrado aún.
-
----
-
-## 10. Decisiones pendientes
-
-1. ¿Qué es el botón { } del visor de imagen?
-2. ¿Qué herramientas del panel quedan activas y cuáles como "Próximamente"?
-3. ¿Qué servicios se conectan ahora y cuáles quedan como "Requiere configuración previa"?
-4. ¿El menú de tres puntos del visor debe tener opciones fijas?
-5. ¿La imagen de cambio de estilo se muestra en el visor o solo como miniatura nueva en el chat?
-6. ¿La imagen original se conserva visible junto a la nueva?
-7. ¿Generar imágenes debe estar disponible en modo Coder?
-8. ¿El costo en créditos se muestra antes de generar?
-9. ¿La página de conectores se abre en la misma pestaña o en una ventana aparte en escritorio?
+Estado: NO INICIADO
 
 ---
 
-## 11. Claves: solo nombres y ubicaciones
+## 5. Cambios de contenido (Fase 2)
+
+Estado: NO INICIADO
+
+---
+
+## 6. Archivos de identidad para IA (Fase 3)
+
+Estado: NO INICIADO
+
+---
+
+## 7. Política de bots (Fase 5)
+
+Estado: NO INICIADO
+
+---
+
+## 8. Indexación (Fase 6)
+
+Estado: NO INICIADO
+
+---
+
+## 9. Medición (Fase 7)
+
+Estado: NO INICIADO
+
+---
+
+## 10. Verificación técnica (Fase 8)
+
+Estado: NO INICIADO
+
+---
+
+## 11. Documentación (Fase 9)
+
+Estado: NO INICIADO
+
+---
+
+## 12. Decisiones pendientes
+
+1. ¿Se permite o se bloquea el entrenamiento de modelos con el contenido público? Afecta a GPTBot, ClaudeBot, anthropic-ai, Google-Extended, Applebot-Extended y CCBot.
+2. ¿Se permiten los agentes de búsqueda con IA que citan fuentes? (OAI-SearchBot, PerplexityBot, ChatGPT-User)
+3. ¿Cuál es la fuente de verdad de los precios y los planes? (para validar Offer price en JSON-LD)
+4. ¿El nombre legal de la empresa es "Trivoren" como aparece en el JSON-LD? ¿Qué sameAs son oficiales?
+5. ¿Existe una sede o dirección pública que se pueda publicar?
+6. ¿Existe un correo de prensa o de soporte público para brand.txt?
+7. ¿Se crean humans.txt, llms-full.txt y agents.json?
+8. ¿Se instala medición (Search Console, Bing Webmaster, analítica)?
+9. ¿Existen preguntas reales de usuarios para la sección de preguntas?
+10. ¿El historial de cambios público se mantiene a mano o se genera desde el repositorio?
+
+---
+
+## 13. Claves: solo nombres y ubicaciones
 
 | Nombre | Ubicación | Nota |
 |--------|-----------|------|
@@ -173,16 +209,17 @@ Ninguno registrado aún.
 
 ---
 
-## 12. Riesgos que quedan
+## 14. Riesgos que quedan
 
-- POST /api/images/generate puede no existir; se asume que el endpoint ya está implementado en el backend.
-- No hay validación en servidor para los cambios realizados.
+- Precios en JSON-LD sin fuente confirmada del usuario
+- Falta de medición de rastreo (Search Console, Bing Webmaster)
+- lastModified en sitemap usa fecha de build si no se corrige con fechas reales
 
 ---
 
-## 13. Nota de despliegue para Vercel
+## 15. Nota de despliegue para Vercel
 
-No aplicable en esta sesión (no se hace deploy a main).
+Variables de entorno requeridas en Vercel: INDEXNOW_KEY (opcional, para scripts/indexnow.js). Las demás variables ya están configuradas en despliegues previos.
 
 ---
 

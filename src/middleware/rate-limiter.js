@@ -320,6 +320,8 @@ function createRateLimiter({
           ok: false,
           error: 'Demasiadas peticiones. Intenta de nuevo en unos segundos.',
           code: 'rate_limited',
+          limit: r.limit,
+          windowMs,
           retryAfter: r.retryAfter,
           distributed: false,
         });

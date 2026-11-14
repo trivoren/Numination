@@ -1323,22 +1323,28 @@
         const creditsPageEl = document.getElementById('page-credits-val');
 
         try {
-          const res = await fetch('/api/auth/me', { credentials: 'include' });
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 10000);
+
+          const res = await fetch('/api/auth/me', {
+            credentials: 'include',
+            signal: controller.signal
+          });
+          clearTimeout(timeoutId);
+
           if (!res.ok) throw new Error('HTTP ' + res.status);
-          
+
           const data = await res.json();
           if(!data.ok || !data.user) throw new Error('No user');
 
           const user = data.user;
           const name = user.name || (user.email ? user.email.split('@')[0] : 'Usuario');
-          const initial = name.charAt(0).toUpperCase();
-          
+
           if(nameEl) nameEl.textContent = name;
           if(emailEl) emailEl.textContent = user.email || 'Sin correo';
-          
+
           if(avatarEl && avatarEl.tagName === 'IMG') {
             if(user.picture || user.avatar) avatarEl.src = user.picture || user.avatar;
-            // sin foto: se conserva el logo oficial de Numination
           }
 
           const credits = user.credits ?? user.balance ?? 500;
@@ -1346,8 +1352,10 @@
           if(creditsPageEl) creditsPageEl.textContent = credits;
 
         } catch(e) {
-          if(nameEl) nameEl.textContent = 'Usuario';
+          if(nameEl) nameEl.textContent = 'Sesión no disponible';
           if(emailEl) emailEl.textContent = 'Inicia sesión';
+          if(creditsEl) creditsEl.textContent = 'No disponible';
+          if(creditsPageEl) creditsPageEl.textContent = 'No disponible';
         }
       }
 
@@ -1438,12 +1446,17 @@
       async function loadSessions() {
         if(!sessionsList) return;
         try {
-          const res = await fetch('/api/chats', { credentials: 'include' });
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 10000);
+
+          const res = await fetch('/api/chats', { credentials: 'include', signal: controller.signal });
+          clearTimeout(timeoutId);
+
           if (!res.ok) throw new Error('HTTP ' + res.status);
-          
+
           const data = await res.json();
           sessionsList.innerHTML = '';
-          
+
           if (data.ok && data.chats && data.chats.length > 0) {
             data.chats.forEach(chat => {
               const item = document.createElement('div');
@@ -1463,7 +1476,7 @@
             sessionsList.innerHTML = `<div style="padding:16px; font-size:13px; color:var(--text-sub); text-align:center;">Sin resultados</div>`;
           }
         } catch (e) {
-          if(sessionsList) sessionsList.innerHTML = `<div style="padding:16px; font-size:13px; color:var(--text-sub); text-align:center;">Error de conexión</div>`;
+          if(sessionsList) sessionsList.innerHTML = `<div style="padding:16px; font-size:13px; color:var(--text-sub); text-align:center;">Error de conexión. <button style="margin-left:8px; cursor:pointer;" onclick="loadSessions()">Reintentar</button></div>`;
         }
       }
 
@@ -2094,6 +2107,11 @@
       const chatInput = document.getElementById('chat-input');
 
       if (toolsToggle && toolsPanel) {
+        // Estado inicial garantizado: panel cerrado
+        toolsPanel.hidden = true;
+        toolsToggle.setAttribute('aria-expanded', 'false');
+        toolsToggle.classList.remove('is-active');
+
         toolsToggle.addEventListener('click', function() {
           const isOpen = !toolsPanel.hidden;
           toolsPanel.hidden = !isOpen;

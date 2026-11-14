@@ -258,6 +258,17 @@ describe('coder-files · upsert idempotente', () => {
    ═══════════════════════════════════════════════════════════════════════════ */
 
 describe('coder-files · normalización de rutas', () => {
+  let db = null;
+
+  beforeEach(() => {
+    db = storeMock([]);
+  });
+
+  afterEach(() => {
+    restoreDatabase();
+    db = null;
+  });
+
   it('acepta una ruta normal y la limpia', () => {
     const result = normalizeFilename('src/app/main.js');
 

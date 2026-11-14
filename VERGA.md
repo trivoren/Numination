@@ -1515,7 +1515,7 @@ Todos los bloques JSON-LD coinciden con el contenido visible en la página. Sint
 
 ## Referencia del commit (actualizada)
 
-- **Último commit en main (HEAD)**: ce0b018 ("fix: mensaje de error de rate-limiter con palabra espera") [VERIFICADO]
+- **Último commit en main (HEAD)**: 3d01945 ("docs: actualizar VERGA.md y CAMBIOS.md con despliegue a producción") [VERIFICADO]
 - **Rama de trabajo**: main (feat/mejora-integral integrada via cherry-pick de 2205628)
 - **Hash base (main previo)**: 1566bfc ("feat: AEO completo para Numination")
 - **URL de producción**: https://numination-coral.vercel.app (Vercel, lista el 14 de noviembre de 2026)

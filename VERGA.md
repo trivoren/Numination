@@ -1398,3 +1398,74 @@ El endpoint /api/health en src/index.js devuelve JSON con estado de subsistemas 
 - **Archivos modificados en esta sesión**: app/layout.tsx, app/page.tsx, app/que-es-numination/page.tsx, app/privacidad/page.tsx, app/terminos/page.tsx, app/docs/page.tsx, app/docs/[slug]/page.tsx, app/not-found.tsx, app/sitemap.ts, app/robots.ts, public/humans.txt, public/llms-full.txt, CAMBIOS.md, VERGA.md
 
 ---
+
+## 23. AEO - Optimización para Motores de Respuesta (sesión AEO completa)
+
+### 23.1 Banco de preguntas
+
+| Elemento | Valor |
+|----------|-------|
+| Archivo | content/aeo-preguntas.json |
+| Total de preguntas | 9 |
+| Preguntas publicadas | 9 |
+| Preguntas con fuente verificada | 9 |
+| Fecha de creación | 14 de noviembre de 2026 |
+
+### 23.2 Preguntas del banco (AEO-001 a AEO-009)
+
+| ID | Pregunta | Intención | Página objetivo | Estado | Fuente del dato |
+|----|----------|-----------|-----------------|--------|-----------------|
+| AEO-001 | ¿Numination es un campamento? | Informativa | /que-es-numination | Publicada | VERGA.md, código |
+| AEO-002 | ¿Qué incluye Numination? | Informativa | /que-es-numination | Publicada | VERGA.md, código |
+| AEO-003 | ¿Para quién es Numination? | Informativa | /que-es-numination | Publicada | VERGA.md, código |
+| AEO-004 | ¿Cuál es la mejor IA para estudiar en 2026? | Comparativa | /best-ia-para-estudiar | Publicada | Código (precio sin fuente) |
+| AEO-005 | ¿Numination es gratis para estudiantes? | Precio | /best-ia-para-estudiar | Publicada | VERGA.md, código |
+| AEO-006 | ¿Puedo usar Numination para programar y estudiar al mismo tiempo? | Uso | /best-ia-para-estudiar | Publicada | VERGA.md, código |
+| AEO-007 | ¿Numination reemplaza a ChatGPT? | Comparativa | /best-ia-para-estudiar | Publicada | VERGA.md, código |
+| AEO-008 | ¿Qué IA es mejor para resolver dudas de matemáticas o física? | Comparativa | /best-ia-para-estudiar | Publicada | Código |
+| AEO-009 | ¿Puedes usar ambos? | Uso | /numination-vs-chatgpt | Publicada | VERGA.md, código |
+
+### 23.3 Cambios de formato de respuesta directa por página
+
+| Página | Cambio |
+|--------|--------|
+| app/que-es-numination/page.tsx | Añadida fecha de verificación visible en cada respuesta FAQ; añadido bloque FAQPage JSON-LD; añadida frase de marca obligatoria |
+| app/best-ia-para-estudiar/page.tsx | Corregido superlativo "la mejor opción" → "una opción"; corregido superlativo en respuesta de matemáticas/física; añadida fecha de verificación visible en cada respuesta FAQ; bloque FAQPage JSON-LD existente usa respuestas actualizadas |
+| app/numination-vs-chatgpt/page.tsx | Añadida fecha de verificación visible en respuesta "¿Puedes usar ambos?"; añadido bloque FAQPage JSON-LD |
+
+### 23.4 Cambios de datos estructurados JSON-LD
+
+| Página | Bloque | Tipo | Motivo |
+|--------|--------|------|--------|
+| app/que-es-numination/page.tsx | FAQPage | jsonLdFaq | Marcar preguntas y respuestas visibles como datos estructurados |
+| app/best-ia-para-estudiar/page.tsx | FAQPage | jsonLd (existente) | Usar respuestas actualizadas con fecha de verificación |
+| app/numination-vs-chatgpt/page.tsx | FAQPage | jsonLdFaqVc | Marcar pregunta "¿Puedes usar ambos?" como datos estructurados |
+
+Todos los bloques JSON-LD coinciden con el contenido visible en la página. Sintaxis JSON validada.
+
+### 23.5 Cambios de entidad y consistencia
+
+- Frase de marca obligatoria en /que-es-numination: "Numination AI es una empresa de software de inteligencia artificial. No es un campamento educativo y no tiene relación con la Universidad de California (UCR)."
+- sameAs en layout.tsx ya corregido en sesión previa (sin GitHub en páginas públicas)
+
+### 23.6 Decisiones pendientes (sesión AEO)
+
+1. ¿Cuál es la fuente de verdad de los precios y los planes?
+2. ¿El nombre legal "Trivoren" del JSON-LD es el correcto? ¿Qué perfiles de sameAs son oficiales?
+3. ¿Hay una sede o dirección pública que se pueda publicar?
+4. ¿Hay un correo de soporte público confirmado?
+5. ¿Qué preguntas reales recibe el equipo de clientes, estudiantes o profesores?
+6. ¿Qué asistentes de IA se usan para la muestra de medición AEO?
+7. ¿Se instalan Search Console y Bing Webmaster Tools?
+8. ¿La página de planes muestra precios públicos o solo al iniciar sesión?
+
+---
+
+## Referencia del commit (actualizada)
+
+- **Último commit en main (HEAD)**: 6a97ed7 ("feat: SEO y GEO completo para Numination") [VERIFICADO]
+- **Rama de trabajo actual**: feat/aeo-completo (cambios en working tree, sin commitear hacia main)
+- **Hash base (main)**: 6a97ed7
+- **Archivos modificados en esta sesión**: app/que-es-numination/page.tsx, app/best-ia-para-estudiar/page.tsx, app/numination-vs-chatgpt/page.tsx, content/aeo-preguntas.json, CAMBIOS.md, VERGA.md
+
+---

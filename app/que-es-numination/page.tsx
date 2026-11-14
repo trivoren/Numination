@@ -4,28 +4,40 @@ import Link from "next/link";
 const PAGE_TITLE = "¿Qué es Numination AI?";
 const PAGE_DESCRIPTION = "Numination es una plataforma de IA y workspace para desarrollo, no un campamento educativo. Descubre nuestras herramientas de IA, Coder integrado y sistema de créditos.";
 
+const FECHA_VERIFICACION = "14 de noviembre de 2026";
+
 const faqs = [
   {
     question: "¿Numination es un campamento?",
-    answer: "No, Numination es una plataforma de software y workspace para desarrollo. No es un campamento educativo ni tiene relación con campus universitarios."
+    answer: "No, Numination es una empresa de software de inteligencia artificial y workspace de desarrollo. No es un campamento educativo ni tiene relación con la Universidad de California (UCR). Verificado: " + FECHA_VERIFICACION + "."
   },
   {
     question: "¿Qué incluye Numination?",
-    answer: "Numination incluye Chat IA con Numi-OT.01, Coder IA (IDE web con terminal y file tree), sistema de créditos transparente y contexto de proyecto integrado."
+    answer: "Numination incluye Chat IA con Numi-OT.01, Coder IA (IDE web con terminal y file tree), sistema de créditos y contexto de proyecto integrado. Verificado: " + FECHA_VERIFICACION + "."
   },
   {
     question: "¿Para quién es Numination?",
-    answer: "Numination está diseñado para programadores y desarrolladores que buscan un workspace todo en uno para construir, depurar y entender software."
+    answer: "Numination está diseñado para programadores y desarrolladores que buscan un workspace todo en uno para construir, depurar y entender software. También sirve a estudiantes y profesores. Verificado: " + FECHA_VERIFICACION + "."
   }
 ];
 
-const features = [
-  "Chat IA: Asistente conversacional impulsado por Numi-OT.01",
-  "Coder IA: IDE web integrado con terminal, file tree y autocompletado inteligente",
-  "Sistema de créditos: Plan gratuito con recargas según necesidad",
-  "Contexto de proyecto: Entiende tu código y proporciona ayuda contextual",
-  "Multiplataforma: Accesible desde Android y Web"
-];
+const jsonLdFaq = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "@id": "https://numination.app/que-es-numination#faq",
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.answer,
+        },
+      })),
+    },
+  ],
+};
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -53,6 +65,10 @@ export const metadata: Metadata = {
 export default function QueEsNuminationPage() {
   return (
     <main className="relative">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdFaq).replace(/</g, "\\u003c") }}
+      />
       <h1 className="sr-only">{PAGE_TITLE}</h1>
       <section className="max-w-4xl mx-auto px-4 py-12">
         <h2 className="text-3xl font-bold mb-8">{PAGE_TITLE}</h2>
@@ -80,3 +96,11 @@ export default function QueEsNuminationPage() {
     </main>
   );
 }
+
+const features = [
+  "Chat IA: Asistente conversacional impulsado por Numi-OT.01",
+  "Coder IA: IDE web integrado con terminal, file tree y autocompletado inteligente",
+  "Sistema de créditos: Plan gratuito con recargas según necesidad",
+  "Contexto de proyecto: Entiende tu código y proporciona ayuda contextual",
+  "Multiplataforma: Accesible desde Android y Web"
+];

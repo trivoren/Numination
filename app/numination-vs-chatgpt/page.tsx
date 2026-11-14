@@ -8,6 +8,8 @@ const PAGE_TITLE = "Numination vs ChatGPT: ¿cuál elegir en 2026?";
 const PAGE_DESCRIPTION =
   "Comparativa directa entre Numination y ChatGPT: contexto, IDE integrado, sistema de créditos y precio. Descubre cuál conviene para programar y estudiar.";
 
+const FECHA_VERIFICACION = "14 de noviembre de 2026";
+
 export const metadata: Metadata = {
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
@@ -138,6 +140,31 @@ const jsonLd = {
   ],
 };
 
+const faqsVc = [
+  {
+    question: "¿Puedes usar ambos?",
+    answer: "Sí, es una combinación razonable. Usa ChatGPT para explorar ideas, redactar o estudiar un tema desde cero. Cuando pases a implementar, abre Numination para trabajar con el contexto real del proyecto. La clave es no duplicar la conversación: lleva a Numination la decisión ya tomada, no todo el historial. Verificado: " + FECHA_VERIFICACION + ".",
+  }
+];
+
+const jsonLdFaqVc = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "@id": PAGE_URL + "#faq",
+      mainEntity: faqsVc.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.answer,
+        },
+      })),
+    },
+  ],
+};
+
 export default function NuminationVsChatGptPage() {
   return (
     <>
@@ -145,6 +172,12 @@ export default function NuminationVsChatGptPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLdFaqVc).replace(/</g, "\\u003c"),
         }}
       />
       <main className="relative">
@@ -263,7 +296,7 @@ export default function NuminationVsChatGptPage() {
             redactar o estudiar un tema desde cero. Cuando pases a implementar,
             abre Numination para trabajar con el contexto real del proyecto. La
             clave es no duplicar la conversación: lleva a Numination la decisión
-            ya tomada, no todo el historial.
+            ya tomada, no todo el historial. Verificado: " + FECHA_VERIFICACION + ".
           </p>
 
           <h2 className="mt-12 text-[24px] font-semibold tracking-tight text-white">

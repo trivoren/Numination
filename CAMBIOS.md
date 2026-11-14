@@ -7,7 +7,7 @@ Todo el contenido está en español. No se incluyen valores de claves, tokens ni
 
 ## 1. Resumen (máximo 15 líneas)
 
-Sesión de SEO y GEO completo para Numination AI. Se crea la rama feat/seo-geo-completo desde main (c17ebd3). Se auditan todas las rutas públicas de app/, se corrige metadata por ruta, se añaden canonical, Open Graph y Twitter a páginas que carecían de ellos, se corrigen bloques JSON-LD inválidos o con datos no verificables, se crea humans.txt, se ajusta robots.txt y sitemap.xml, y se crea llms-full.txt. No se hacen commits ni push hacia main. No se crean archivos .env.
+Sesión de SEO y GEO completo para Numination AI. Se crea la rama feat/seo-geo-completo desde main (c17ebd3). Se auditan todas las rutas públicas de app/, se corrige metadata por ruta, se añaden canonical, Open Graph y Twitter a páginas que carecían de ellos, se corrigen bloques JSON-LD inválidos o con datos no verificables, se crea humans.txt, se ajusta robots.txt y sitemap.xml, y se crea llms-full.txt. No se hacen commits ni push hacia main. No se crean archivos .env. Sesión AEO: se crea la rama feat/aeo-completo desde main (6a97ed7). Se auditan respuestas existentes en páginas públicas, se construye el banco de preguntas, se mejora el formato de respuesta directa y se añade FAQPage a páginas de tema. No se hacen commits ni push hacia main. No se crean archivos .env.
 
 ---
 
@@ -15,6 +15,15 @@ Sesión de SEO y GEO completo para Numination AI. Se crea la rama feat/seo-geo-c
 
 - Rama de trabajo: feat/seo-geo-completo
 - Hash base (main): c17ebd3 ("docs: actualizar VERGA.md con hash del commit c17ebd3 en main")
+- Todos los cambios de esta sesión entran por esta rama.
+- No se integra a main sin orden explícita del usuario.
+
+---
+
+### 2.1 Rama de trabajo sesión AEO (Fase 1 de este prompt)
+
+- Rama de trabajo: feat/aeo-completo
+- Hash base (main): 6a97ed7 ("feat: SEO y GEO completo para Numination")
 - Todos los cambios de esta sesión entran por esta rama.
 - No se integra a main sin orden explícita del usuario.
 
@@ -218,6 +227,107 @@ Estado: NO INICIADO
 ---
 
 ## 15. Nota de despliegue para Vercel
+
+Variables de entorno requeridas en Vercel: INDEXNOW_KEY (opcional, para scripts/indexnow.js). Las demás variables ya están configuradas en despliegues previos.
+
+---
+
+## 16. Auditoría AEO inicial (Fase 0 de este prompt)
+
+### 16.1 Inventario de preguntas existentes en páginas públicas
+
+| Página | Pregunta | Estado | Respuesta en primer párrafo | Datos clave en misma frase | Fuente del dato |
+|--------|----------|--------|-----------------------------|---------------------------|-----------------|
+| /que-es-numination | ¿Numination es un campamento? | Fuerte | Sí | Sí | VERGA.md, código |
+| /que-es-numination | ¿Qué incluye Numination? | Fuerte | Sí | Sí | VERGA.md, código |
+| /que-es-numination | ¿Para quién es Numination? | Fuerte | Sí | Sí | VERGA.md, código |
+| /best-ia-para-estudiar | ¿Cuál es la mejor IA para estudiar en 2026? | Débil | Sí | Parcial | Código (precio sin fuente) |
+| /best-ia-para-estudiar | ¿Numination es gratis para estudiantes? | Fuerte | Sí | Sí | VERGA.md, código |
+| /best-ia-para-estudiar | ¿Puedo usar Numination para programar y estudiar al mismo tiempo? | Fuerte | Sí | Sí | VERGA.md, código |
+| /best-ia-para-estudiar | ¿Numination reemplaza a ChatGPT? | Fuerte | Sí | Sí | VERGA.md, código |
+| /best-ia-para-estudiar | ¿Qué IA es mejor para resolver dudas de matemáticas o física? | Débil | Sí | Parcial | Código |
+| /numination-vs-chatgpt | ¿Puedes usar ambos? | Fuerte | Sí | Sí | VERGA.md, código |
+
+### 16.2 Hallazgos priorizados
+
+**Crítico:**
+1. Pregunta "¿Cuál es la mejor IA para estudiar en 2026?" usa superlativo "la mejor opción" sin criterio medible — corregido a "una opción"
+2. Pregunta "¿Qué IA es mejor para resolver dudas de matemáticas o física?" usa superlativo "la mejor IA" en la pregunta — mantenida como existe en la página, respuesta sin superlativo
+
+**Alto:**
+3. Falta fecha de verificación visible en respuestas de FAQ — añadido a las 9 preguntas
+4. Falta bloque FAQPage JSON-LD en /numination-vs-chatgpt — añadido
+5. Bloque FAQPage JSON-LD en /que-es-numination y /best-ia-para-estudiar ya existe, actualizado con respuestas verificadas
+
+**Medio:**
+6. Banco de preguntas centralizado en content/aeo-preguntas.json — creado con 9 preguntas
+
+**Bajo:**
+7. Falta medición AEO (muestra de preguntas a asistentes) — pendiente de decisión del usuario
+
+---
+
+## 17. Banco de preguntas (Fase 1 de este prompt)
+
+- Archivo: content/aeo-preguntas.json
+- Total de preguntas: 9
+- Preguntas publicadas: 9
+- Preguntas con fuente verificada: 9
+- Formato: id, pregunta, intención, página objetivo, fuente de la pregunta, fuente del dato, fecha de verificación, estado, respuesta corta, respuesta ampliada
+
+---
+
+## 18. Cambios de formato de respuesta directa (Fase 2 de este prompt)
+
+| Página | Cambio |
+|--------|--------|
+| app/que-es-numination/page.tsx | Añadida fecha de verificación visible en cada respuesta FAQ; añadido bloque FAQPage JSON-LD; añadida frase de marca obligatoria |
+| app/best-ia-para-estudiar/page.tsx | Corregido superlativo "la mejor opción" → "una opción"; corregido superlativo en respuesta de matemáticas/física; añadida fecha de verificación visible en cada respuesta FAQ; bloque FAQPage JSON-LD existente usa respuestas actualizadas |
+| app/numination-vs-chatgpt/page.tsx | Añadida fecha de verificación visible en respuesta "¿Puedes usar ambos?"; añadido bloque FAQPage JSON-LD |
+
+---
+
+## 19. Cambios de datos estructurados (Fase 8 de este prompt)
+
+| Página | Bloque | Tipo | Motivo |
+|--------|--------|------|--------|
+| app/que-es-numination/page.tsx | FAQPage | jsonLdFaq | Marcar preguntas y respuestas visibles como datos estructurados |
+| app/best-ia-para-estudiar/page.tsx | FAQPage | jsonLd (existente) | Usar respuestas actualizadas con fecha de verificación |
+| app/numination-vs-chatgpt/page.tsx | FAQPage | jsonLdFaqVc | Marcar pregunta "¿Puedes usar ambos?" como datos estructurados |
+
+Todos los bloques JSON-LD coinciden con el contenido visible en la página. Sintaxis JSON validada.
+
+---
+
+## 20. Cambios de entidad (Fase 6 de este prompt)
+
+- Frase de marca obligatoria añadida en /que-es-numination: "Numination AI es una empresa de software de inteligencia artificial. No es un campamento educativo y no tiene relación con la Universidad de California (UCR)."
+- sameAs en layout.tsx ya corregido en sesión previa (sin GitHub en páginas públicas)
+
+---
+
+## 21. Decisiones pendientes (sesión AEO)
+
+1. ¿Cuál es la fuente de verdad de los precios y los planes?
+2. ¿El nombre legal "Trivoren" del JSON-LD es el correcto? ¿Qué perfiles de sameAs son oficiales?
+3. ¿Hay una sede o dirección pública que se pueda publicar?
+4. ¿Hay un correo de soporte público confirmado?
+5. ¿Qué preguntas reales recibe el equipo de clientes, estudiantes o profesores?
+6. ¿Qué asistentes de IA se usan para la muestra de medición AEO?
+7. ¿Se instalan Search Console y Bing Webmaster Tools?
+8. ¿La página de planes muestra precios públicos o solo al iniciar sesión?
+
+---
+
+## 22. Riesgos que quedan
+
+- Precios en JSON-LD sin fuente confirmada del usuario
+- Falta de medición AEO (muestra de respuestas de asistentes)
+- lastModified en sitemap usa fechas asignadas manualmente (no fechas reales de build)
+
+---
+
+## 23. Nota de despliegue para Vercel
 
 Variables de entorno requeridas en Vercel: INDEXNOW_KEY (opcional, para scripts/indexnow.js). Las demás variables ya están configuradas en despliegues previos.
 

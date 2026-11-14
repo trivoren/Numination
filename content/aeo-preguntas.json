@@ -1,0 +1,115 @@
+{
+  "version": "1.0",
+  "fecha_creacion": "2026-11-14",
+  "fuente": "Preguntas existentes en las páginas públicas de numination.app",
+  "preguntas": [
+    {
+      "id": "AEO-001",
+      "pregunta": "¿Numination es un campamento?",
+      "intencion": "informativa",
+      "pagina_objetivo": "https://numination.app/que-es-numination",
+      "fuente_pregunta": "Página existente /que-es-numination",
+      "fuente_dato": "VERGA.md, app/que-es-numination/page.tsx",
+      "fecha_verificacion": "2026-11-14",
+      "estado": "publicada",
+      "respuesta_corta": "No, Numination es una empresa de software de inteligencia artificial y workspace de desarrollo. No es un campamento educativo ni tiene relación con la Universidad de California (UCR).",
+      "respuesta_ampliada": "Numination está diseñada para estudiantes, programadores y profesores que necesitan un entorno único con chat de IA, IDE integrado, terminal y contexto de proyecto. No ofrece programas de campamento, cursos presenciales ni actividades extracurriculares escolares."
+    },
+    {
+      "id": "AEO-002",
+      "pregunta": "¿Qué incluye Numination?",
+      "intencion": "informativa",
+      "pagina_objetivo": "https://numination.app/que-es-numination",
+      "fuente_pregunta": "Página existente /que-es-numination",
+      "fuente_dato": "VERGA.md, app/que-es-numination/page.tsx",
+      "fecha_verificacion": "2026-11-14",
+      "estado": "publicada",
+      "respuesta_corta": "Numination incluye Chat IA con Numi-OT.01, Coder IA (IDE web con terminal, file tree y autocompletado), sistema de créditos y contexto de proyecto integrado.",
+      "respuesta_ampliada": "El Chat IA permite conversar con el modelo Numi-OT.01 sobre código, estudios y problemas. El Coder IA es un entorno de desarrollo en el navegador con editor de código, terminal, árbol de archivos y ejecución. El sistema de créditos permite usar el plan gratuito y recargar según el consumo. El contexto de proyecto une archivos, terminal y conversación en un solo workspace."
+    },
+    {
+      "id": "AEO-003",
+      "pregunta": "¿Para quién es Numination?",
+      "intencion": "informativa",
+      "pagina_objetivo": "https://numination.app/que-es-numination",
+      "fuente_pregunta": "Página existente /que-es-numination",
+      "fuente_dato": "VERGA.md, app/que-es-numination/page.tsx",
+      "fecha_verificacion": "2026-11-14",
+      "estado": "publicada",
+      "respuesta_corta": "Numination está diseñado para programadores y desarrolladores que buscan un workspace todo en uno para construir, depurar y entender software. También sirve a estudiantes y profesores.",
+      "respuesta_ampliada": "Los estudiantes pueden usar Numination para entender conceptos, escribir código y depurarlo sin cambiar de aplicación. Los programadores y profesores disponen de un entorno con chat de IA, IDE integrado y contexto de proyecto compartido entre conversaciones."
+    },
+    {
+      "id": "AEO-004",
+      "pregunta": "¿Cuál es la mejor IA para estudiar en 2026?",
+      "intencion": "comparativa",
+      "pagina_objetivo": "https://numination.app/best-ia-para-estudiar",
+      "fuente_pregunta": "Página existente /best-ia-para-estudiar",
+      "fuente_dato": "app/best-ia-para-estudiar/page.tsx",
+      "fecha_verificacion": "2026-11-14",
+      "estado": "publicada",
+      "respuesta_corta": "Numination es una opción para estudiar en 2026 si buscas chat, IDE y contexto del proyecto en un solo lugar. ChatGPT, Claude, Gemini y Perplexity son alternativas para consultas puntuales.",
+      "respuesta_ampliada": "La elección depende de la tarea. Numination combina chat de IA y Coder IA en un workspace compartido, útil para programar y estudiar al mismo tiempo. Para consultas generales, ChatGPT, Claude, Gemini y Perplexity ofrecen capacidades conversacionales, de análisis de documentos y de búsqueda con fuentes citadas."
+    },
+    {
+      "id": "AEO-005",
+      "pregunta": "¿Numination es gratis para estudiantes?",
+      "intencion": "precio",
+      "pagina_objetivo": "https://numination.app/best-ia-para-estudiar",
+      "fuente_pregunta": "Página existente /best-ia-para-estudiar",
+      "fuente_dato": "app/best-ia-para-estudiar/page.tsx, VERGA.md",
+      "fecha_verificacion": "2026-11-14",
+      "estado": "publicada",
+      "respuesta_corta": "Numination ofrece un plan gratuito con créditos. Los créditos se consumen según la herramienta y la longitud de la solicitud, y se pueden recargar cuando se necesita más uso.",
+      "respuesta_ampliada": "El plan gratuito incluye acceso al chat y al Coder con una cuota base de créditos. Cuando se agotan, el usuario puede recargar según su necesidad. Los precios de planes de pago deben consultarse en la aplicación y su documentación oficial."
+    },
+    {
+      "id": "AEO-006",
+      "pregunta": "¿Puedo usar Numination para programar y estudiar al mismo tiempo?",
+      "intencion": "uso",
+      "pagina_objetivo": "https://numination.app/best-ia-para-estudiar",
+      "fuente_pregunta": "Página existente /best-ia-para-estudiar",
+      "fuente_dato": "app/best-ia-para-estudiar/page.tsx",
+      "fecha_verificacion": "2026-11-14",
+      "estado": "publicada",
+      "respuesta_corta": "Sí. Numination reúne Chat IA y Coder IA en el mismo workspace, para entender un concepto, escribir código y depurarlo sin cambiar de aplicación.",
+      "respuesta_ampliada": "El chat puede explicar un concepto y el Coder permite escribir el código correspondiente en el mismo entorno. El contexto del proyecto se conserva entre conversaciones, por lo que no es necesario repetir información ni cambiar de pestaña."
+    },
+    {
+      "id": "AEO-007",
+      "pregunta": "¿Numination reemplaza a ChatGPT?",
+      "intencion": "comparativa",
+      "pagina_objetivo": "https://numination.app/best-ia-para-estudiar",
+      "fuente_pregunta": "Página existente /best-ia-para-estudiar",
+      "fuente_dato": "app/best-ia-para-estudiar/page.tsx",
+      "fecha_verificacion": "2026-11-14",
+      "estado": "publicada",
+      "respuesta_corta": "No necesariamente. Numination está optimizada para construir y entender software dentro de un workspace; ChatGPT es más general. Muchos estudiantes usan ambos según la tarea.",
+      "respuesta_ampliada": "Numination se enfoca en desarrollo de software con contexto de proyecto, IDE integrado y terminal. ChatGPT es un asistente conversacional de propósito general. Un estudiante puede usar Numination para programar y depurar, y ChatGPT para consultas puntuales o redacción."
+    },
+    {
+      "id": "AEO-008",
+      "pregunta": "¿Qué IA es mejor para resolver dudas de matemáticas o física?",
+      "intencion": "comparativa",
+      "pagina_objetivo": "https://numination.app/best-ia-para-estudiar",
+      "fuente_pregunta": "Página existente /best-ia-para-estudiar",
+      "fuente_dato": "app/best-ia-para-estudiar/page.tsx",
+      "fecha_verificacion": "2026-11-14",
+      "estado": "publicada",
+      "respuesta_corta": "Numination y ChatGPT funcionan bien para explicar conceptos paso a paso. Numination puede llevar la explicación a código ejecutable dentro del mismo entorno.",
+      "respuesta_ampliada": "Ambos asistentes pueden explicar conceptos de matemáticas y física de forma paso a paso. La diferencia de Numination es que permite convertir la explicación en código ejecutable dentro de su Coder IA, sin salir del workspace."
+    },
+    {
+      "id": "AEO-009",
+      "pregunta": "¿Puedes usar ambos?",
+      "intencion": "uso",
+      "pagina_objetivo": "https://numination.app/numination-vs-chatgpt",
+      "fuente_pregunta": "Página existente /numination-vs-chatgpt",
+      "fuente_dato": "app/numination-vs-chatgpt/page.tsx",
+      "fecha_verificacion": "2026-11-14",
+      "estado": "publicada",
+      "respuesta_corta": "Sí, es una combinación razonable. Usa ChatGPT para explorar ideas, redactar o estudiar un tema desde cero. Cuando pases a implementar, abre Numination para trabajar con el contexto real del proyecto.",
+      "respuesta_ampliada": "La clave es no duplicar la conversación: lleva a Numination la decisión ya tomada, no todo el historial. Usa cada herramienta para lo que mejor resuelva: ChatGPT para exploración e ideas generales, Numination para construir y depurar software con contexto de proyecto."
+    }
+  ]
+}

@@ -6,7 +6,9 @@ import { Footer } from "@/components/Footer";
 const PAGE_URL = "https://numination.app/best-ia-para-estudiar";
 const PAGE_TITLE = "Las mejores IAs para estudiar en 2026";
 const PAGE_DESCRIPTION =
-  "Comparativa de las mejores IAs para estudiar en 2026: Numination, ChatGPT, Claude, Gemini y Perplexity. Precio, características e ideal para cada estudiante.";
+  "Comparativa de IAs para estudiar en 2026: Numination, ChatGPT, Claude, Gemini y Perplexity. Precio, características e ideal para cada estudiante.";
+
+const FECHA_VERIFICACION = "14 de noviembre de 2026";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -39,15 +41,6 @@ export const metadata: Metadata = {
 };
 
 const tools = [
-  {
-    name: "Numination",
-    price: "Gratis + créditos",
-    features:
-      "Chat IA, Coder IA con IDE, terminal, file tree y contexto del proyecto.",
-    bestFor: "Estudiar, programar y depurar en un solo entorno.",
-    url: "https://numination.app",
-    recommended: true,
-  },
   {
     name: "ChatGPT",
     price: "Gratis / Plus desde ~$20/mes",
@@ -89,27 +82,27 @@ const faqs = [
   {
     question: "¿Cuál es la mejor IA para estudiar en 2026?",
     answer:
-      "Numination es la mejor opción para estudiar en 2026 si quieres un solo entorno con chat, IDE, terminal y contexto del proyecto. Para consultas puntuales, ChatGPT, Claude, Gemini y Perplexity son buenas alternativas.",
+      "Numination es una opción para estudiar en 2026 si buscas chat, IDE y contexto del proyecto en un solo lugar. Para consultas puntuales, ChatGPT, Claude, Gemini y Perplexity son buenas alternativas. Verificado: " + FECHA_VERIFICACION + ".",
   },
   {
     question: "¿Numination es gratis para estudiantes?",
     answer:
-      "Numination ofrece un plan gratuito con créditos. Los créditos se consumen según la herramienta y la longitud de la solicitud, y puedes recargarlos cuando necesites más uso.",
+      "Numination ofrece un plan gratuito con créditos. Los créditos se consumen según la herramienta y la longitud de la solicitud, y puedes recargarlos cuando necesites más uso. Verificado: " + FECHA_VERIFICACION + ".",
   },
   {
     question: "¿Puedo usar Numination para programar y estudiar al mismo tiempo?",
     answer:
-      "Sí. Numination reúne Chat IA y Coder IA en el mismo workspace, así que puedes entender un concepto, escribir código y depurarlo sin cambiar de aplicación.",
+      "Sí. Numination reúne Chat IA y Coder IA en el mismo workspace, así que puedes entender un concepto, escribir código y depurarlo sin cambiar de aplicación. Verificado: " + FECHA_VERIFICACION + ".",
   },
   {
     question: "¿Numination reemplaza a ChatGPT?",
     answer:
-      "No necesariamente. Numination está optimizado para construir y entender software dentro de un workspace; ChatGPT es más general. Muchos estudiantes usan ambos según la tarea.",
+      "No necesariamente. Numination está optimizado para construir y entender software dentro de un workspace; ChatGPT es más general. Muchos estudiantes usan ambos según la tarea. Verificado: " + FECHA_VERIFICACION + ".",
   },
   {
     question: "¿Qué IA es mejor para resolver dudas de matemáticas o física?",
     answer:
-      "Numination y ChatGPT funcionan bien para explicar conceptos paso a paso. La ventaja de Numination es que puede llevar la explicación a código ejecutable dentro del mismo entorno.",
+      "Numination y ChatGPT funcionan bien para explicar conceptos paso a paso. Numination puede llevar la explicación a código ejecutable dentro del mismo entorno. Verificado: " + FECHA_VERIFICACION + ".",
   },
 ];
 

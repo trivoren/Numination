@@ -161,6 +161,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     },
     {
+      url: `${BASE_URL}/documentacion/autenticacion`,
+      lastModified: lastModifiedDeArchivo("documentacion/autenticacion/page.tsx"),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
+      url: `${BASE_URL}/documentacion/coder`,
+      lastModified: lastModifiedDeArchivo("documentacion/coder/page.tsx"),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
+      url: `${BASE_URL}/guias/debug`,
+      lastModified: lastModifiedDeArchivo("guias/debug/page.tsx"),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
+      url: `${BASE_URL}/guias/estudio-con-ia`,
+      lastModified: lastModifiedDeArchivo("guias/estudio-con-ia/page.tsx"),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
       url: `${BASE_URL}/status`,
       lastModified: lastModifiedDeArchivo("status/page.tsx"),
       changeFrequency: "daily",

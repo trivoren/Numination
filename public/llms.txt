@@ -11,6 +11,8 @@ Sitio principal: https://numination.app
 ## Guías de uso
 - Guía de uso del chat: https://numination.app/guias/uso-chat
 - Guía de uso de Coder IA: https://numination.app/guias/coder
+- Guía de depuración de código: https://numination.app/guias/debug
+- Guía de estudio con IA: https://numination.app/guias/estudio-con-ia
 
 ## Casos de uso y público
 - Casos de uso: https://numination.app/casos-uso
@@ -35,6 +37,8 @@ Sitio principal: https://numination.app
 
 ## Documentación y estado
 - Documentación: https://docs.numination.app
+- Documentación de autenticación: https://numination.app/documentacion/autenticacion
+- Documentación de Coder IA: https://numination.app/documentacion/coder
 - Estado del servicio: https://status.numination.app
 
 ## Legal

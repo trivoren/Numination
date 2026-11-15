@@ -173,11 +173,11 @@ Resultados:
 - IndexNow falla con EISDIR en Vercel pero no bloquea el build (documentado en VERGA.md).
 - `numinacion.app` (apex) no resuelve DNS desde esta sesión. Es configuración de dominio en Vercel/registrador, no código.
 
-## 15. Sesión SEO, GEO y AEO (15 de noviembre de 2026)
+## 15. Sesión SEO masivo, GEO y AEO (15 de noviembre de 2026)
 
 ### Resumen (máximo 15 líneas)
 
-Se configuró el dominio canónico (`numination.app`), se eliminaron enlaces a GitHub de páginas públicas, se corrigieron canonicales y H1, se crearon las páginas `/novedades`, `/recursos` y `/prensa`, se actualizó `sitemap.ts`, se creó el script de auditoría SEO (`scripts/seo-audit.mjs`), se crearon archivos de documentación de indexación, analítica, AEO y presencia externa. Todos los valores pendientes de usuario (Search Console, GA4, nombre legal, perfiles, correo) quedan en `null` en `lib/sitio.ts`.
+Se configuró el dominio canónico (`numination.app`), se eliminaron enlaces a GitHub de páginas públicas, se corrigieron canonicales y H1, se reescribió la landing con contenido citable y tabla comparativa honesta, se crearon las páginas `/novedades`, `/recursos`, `/prensa`, `/glosario`, `/preguntas-frecuentes`, `/guias/uso-chat` y `/guias/coder`, se actualizaron `sitemap.ts`, `llms.txt` y `llms-full.txt`, y se creó el script de auditoría SEO (`scripts/seo-audit.mjs`). Todos los valores pendientes de usuario (Search Console, GA4, nombre legal, perfiles, correo) quedan en `null` en `lib/sitio.ts`.
 
 ### Auditoría inicial (Fase 0)
 
@@ -186,7 +186,7 @@ Se configuró el dominio canónico (`numination.app`), se eliminaron enlaces a G
 - Páginas auditadas (antes): 8
 - Errores críticos (antes): 5 — todos "github.com en página pública" en 5 páginas
 - Tres problemas más frecuentes (antes): github.com en página pública (5)
-- Páginas auditadas (después): 11
+- Páginas auditadas (después): 15
 - Errores críticos (después): 0
 - Títulos duplicados: 0
 - Descripciones duplicadas: 0
@@ -216,12 +216,19 @@ Se configuró el dominio canónico (`numination.app`), se eliminaron enlaces a G
 | Crear /prensa | app/prensa/page.tsx | 7de3ce5 | COMPLETADO |
 | URLs llms.txt a dominio canónico | public/llms.txt | 7de3ce5 | COMPLETADO |
 | Configuración única del sitio | lib/sitio.ts | 1b2e6b1, 7de3ce5 | COMPLETADO |
+| Reescribir landing con contenido citable y tabla comparativa | app/page.tsx | 64fafc5 | COMPLETADO |
+| Crear /glosario con 10 definiciones | app/glosario/page.tsx | 64fafc5 | COMPLETADO |
+| Crear /preguntas-frecuentes con 13 preguntas y FAQPage JSON-LD | app/preguntas-frecuentes/page.tsx | 64fafc5 | COMPLETADO |
+| Crear /guias/uso-chat | app/guias/uso-chat/page.tsx | 64fafc5 | COMPLETADO |
+| Crear /guias/coder | app/guias/coder/page.tsx | 64fafc5 | COMPLETADO |
+| Actualizar llms-full.txt con contenido completo | public/llms-full.txt | 64fafc5 | COMPLETADO |
+| Expandir sitemap con guías, glosario y preguntas frecuentes | app/sitemap.ts | 64fafc5 | COMPLETADO |
 
 ### Documentación creada
 
 | Archivo | Contenido | Estado |
 |---------|-----------|--------|
-| docs/seo-auditoria.json | Resultado de auditoría automatizada | CREADO |
+| docs/seo-auditoria.json | Resultado de auditoría automatizada (15 páginas, 0 errores) | CREADO |
 | docs/indexacion.md | Pasos para Search Console y Bing | CREADO |
 | docs/analitica.md | Configuración GA4 y eventos | CREADO |
 | docs/aeo-muestra.md | 20 preguntas para seguimiento AEO | CREADO |
@@ -235,6 +242,7 @@ Se configuró el dominio canónico (`numination.app`), se eliminaron enlaces a G
 | f5a3ba2 | fix: quitar redirect www->apex de Next.js para romper bucle de redirección en Vercel |
 | 7de3ce5 | feat: SEO - páginas novedades, recursos y prensa; sitemap actualizado; privacidad/terminos indexables; llms.txt con dominio canónico |
 | ed075dd | docs: agregar SEGURIDAD-PRUEBAS.md, docs de indexación, analítica, AEO y presencia externa |
+| 64fafc5 | feat: SEO masivo - landing con contenido citable, guías de uso, glosario, preguntas frecuentes, llms actualizados y sitemap expandido |
 
 ### Decisiones pendientes (SEO/GEO/AEO)
 

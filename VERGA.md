@@ -1633,7 +1633,7 @@ Mejorar el SEO técnico y de contenido al máximo dentro de las reglas del proye
 
 | Condición | Resultado | Estado |
 |-----------|-----------|--------|
-| Producción = HEAD de main | main `fdf9da2`, despliegue `dpl_AJuXbpfKC37eGXCh1S4jB4CsKSub` en Ready | OK |
+| Producción = HEAD de main | main `6f9e28c`, despliegue `dpl_AZmh23qD4wvheSyfaCwWgyNFes1S` en Ready | OK |
 | `https://numination.app/` responde 200 | Responde 308 → `www.numination.app` (configuración de plataforma en Vercel) | BLOQUEO PARCIAL |
 | Chat carga sin pantalla infinita | Verificado en sesiones previas | OK |
 
@@ -1776,7 +1776,7 @@ Archivos creados: `docs/indexacion.md`, `docs/analitica.md`.
 
 | Despliegue | URL | Estado | Commit |
 |------------|-----|--------|--------|
-| dpl_AJuXbpfKC37eGXCh1S4jB4CsKSub | https://numinationchat-ecqxdah1y-trivorensupport-7695s-projects.vercel.app | Ready | fdf9da2 |
+| dpl_AZmh23qD4wvheSyfaCwWgyNFes1S | https://numinationchat-ezjzgs0qc-trivorensupport-7695s-projects.vercel.app | Ready | 6f9e28c |
 | Alias | https://www.numination.app | Activo | — |
 | Alias | https://numination.app | DNS no resuelve | Pendiente configuración Vercel |
 
@@ -1804,10 +1804,10 @@ Archivos creados: `docs/indexacion.md`, `docs/analitica.md`.
 
 ### 25.15 Referencia del commit (actualizada)
 
-- **Último commit en main (HEAD)**: `fdf9da2` ("feat: SEO - páginas créditos, API documentación y sobre nosotros; sitemap y llms expandidos")
-- **Despliegue de producción**: `dpl_AJuXbpfKC37eGXCh1S4jB4CsKSub` (Ready, commit `fdf9da2`)
-- **URL del despliegue**: https://numinationchat-ecqxdah1y-trivorensupport-7695s-projects.vercel.app
+- **Último commit en main (HEAD)**: `6f9e28c` ("docs: actualizar VERGA.md y CAMBIOS.md con 21 páginas auditadas y despliegue fdf9da2")
+- **Despliegue de producción**: `dpl_AZmh23qD4wvheSyfaCwWgyNFes1S` (Ready, commit `6f9e28c`)
+- **URL del despliegue**: https://numinationchat-ezjzgs0qc-trivorensupport-7695s-projects.vercel.app
 - **Alias de producción**: https://www.numination.app
 - **URL de producción**: https://numination.app (DNS no resuelve, pendiente configuración de dominio en Vercel)
-- **Fecha y hora**: 15 de noviembre de 2026, despliegue final `dpl_AJuXbpfKC37eGXCh1S4jB4CsKSub`
+- **Fecha y hora**: 15 de noviembre de 2026, despliegue final `dpl_AZmh23qD4wvheSyfaCwWgyNFes1S`
 

@@ -12,6 +12,11 @@ Sitio principal: https://numination.app
 - Guía de uso del chat: https://numination.app/guias/uso-chat
 - Guía de uso de Coder IA: https://numination.app/guias/coder
 
+## Casos de uso y público
+- Casos de uso: https://numination.app/casos-uso
+- Para estudiantes: https://numination.app/estudiantes
+- Generadoras de IA para imágenes: https://numination.app/generadoras-imagen
+
 ## Contenido público
 - ¿Qué es Numination?: https://numination.app/que-es-numination
 - Mejores IAs para estudiar en 2026: https://numination.app/best-ia-para-estudiar

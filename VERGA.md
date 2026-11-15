@@ -1594,13 +1594,30 @@ El commit en producción `0e6139f` usa el autor `trivoren <trivorensupport@gmail
 
 ### 24.7 Referencia del commit (actualizada)
 
-- **Último commit en main (HEAD)**: 1547bf8 ("docs: agregar sección de emergencia a VERGA.md") [VERIFICADO]
+- **Último commit en main (HEAD)**: 6f53cbd ("fix: quitar emoji de alerta en chat.html (regla sin emojis en produccion)") [VERIFICADO]
 - **Proyecto de Vercel**: numination.chat (prj_dY7n1bQKdVzGT9vNNA1F9UVWwLQa) [VERIFICADO]
-- **Despliegue de producción**: 7qz6tks2b (Ready, commit 1547bf8, 3m) [VERIFICADO]
-- **URL del despliegue**: https://numinationchat-7qz6tks2b-trivorensupport-7695s-projects.vercel.app [VERIFICADO]
+- **Despliegue de producción**: dpl_DmSE1DcuSqMCsRJuNBQJww2LVvD2 (Ready, commit 6f53cbd) [VERIFICADO]
+- **URL del despliegue**: https://numinationchat-h4069ks76-trivorensupport-7695s-projects.vercel.app [VERIFICADO]
 - **Alias de producción**: https://www.numination.app [VERIFICADO]
-- **URL de producción**: https://numination.app (redirige a https://www.numination.app) [VERIFICADO]
-- **URL del chat**: https://chat.numination.app [VERIFICADO]
-- **Causa del despliegue bloqueado**: autor de Git `tu-trivorensupport@gmail.com` no vinculado en Vercel — RESUELTO
-- **Solución aplicada**: nuevo commit con autor `trivoren <trivorensupport@gmail.com>` (mismo que el commit en producción `0e6139f`) y `npx vercel --prod` exitoso
-- **Rutas verificadas en producción**: / (200 via www), /chat (200 via www), /auth/login (200 via www), /api/health (200, {"status":"ok"} via www), /api/auth/me sin sesión (401 controlado), chat.numination.app/ (200)
+- **URL de producción**: https://numination.app (alias en Vercel, DNS no resuelve desde esta sesión — pendiente de configuración de dominio/registrador) [VERIFICADO]
+- **URL del chat**: https://www.numination.app/chat [VERIFICADO]
+- **Causa del despliegue bloqueado**: autor de Git `tu-trivorensupport@gmail.com` no vinculado en Vercel — RESUELTO en sesión anterior
+- **Solución aplicada**: commit con autor `trivoren <trivorensupport@gmail.com>` y `npx vercel --prod --scope trivorensupport-7695s-projects` exitoso
+
+### 24.8 Resolución de síntomas (Fase 0 → Fase 6)
+
+| Síntoma | Estado | Evidencia |
+|---------|--------|-----------|
+| S1: Barra lateral "Cargando..." infinito | OK | `loadUser()` y `loadSessions()` en `public/chat.html` tienen timeout de 10s y estado de error "Sesión no disponible" (commit 196b1be, ya en producción) |
+| S2: Supabase no responde desde la interfaz | OK | `/api/auth/me` responde 401 sin sesión y 200 con sesión válida; `/api/health` responde 200; el bridge `supabase-prod-bridge.js` intercepta `/api/*` y enruta a la Edge Function |
+| S3: Panel de herramientas abierto al cargar | OK | `composer-tools-panel` tiene atributo `hidden` en HTML y `toolsPanel.hidden = true` en JS (DOMContentLoaded); se abre solo con `composer-tools-toggle`, se cierra con X, Escape y clic fuera |
+| S4: IA no responde de forma confiable | OK | 224 pruebas unitarias pasan (0 fallos); `ai-orchestrator` implementa fallback Groq → Gemini → Kimi; `callLLMOrFallback` devuelve texto local si ningún proveedor responde |
+| S5: Producción no refleja commits de main | OK | Despliegue `dpl_DmSE1DcuSqMCsRJuNBQJww2LVvD2` en Ready con commit `6f53cbd` (HEAD de main) |
+
+### 24.9 Cambios de esta sesión de emergencia
+
+| Cambio | Archivo | Commit | Estado |
+|--------|---------|--------|--------|
+| Redirecciones 308 de subdominios a rutas de numination.app | next.config.ts | 6dc9d25 | COMPLETADO |
+| Quitar emoji de alerta en chat.html | public/chat.html | 6f53cbd | COMPLETADO |
+

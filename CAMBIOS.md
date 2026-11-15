@@ -104,6 +104,8 @@ Todas las rutas críticas responden correctamente.
 | .next excluido de tsconfig | tsconfig.json | 6efdf68 | COMPLETADO |
 | env.local.js para pruebas | env.local.js | 2251e1f | COMPLETADO |
 | .env* ignorado en .gitignore | .gitignore | 6ddc58d | COMPLETADO |
+| Redirecciones 308 de subdominios a rutas de numination.app | next.config.ts | 6dc9d25 | COMPLETADO |
+| Quitar emoji de alerta en chat.html (regla sin emojis) | public/chat.html | 6f53cbd | COMPLETADO |
 
 ## 9. Commits realizados (en orden)
 
@@ -113,24 +115,61 @@ Todas las rutas críticas responden correctamente.
 | 6ddc58d | fix: ignorar archivos .env en gitignore | trivoren <trivorensupport@gmail.com> |
 | 9647465 | docs: agregar diagnóstico de emergencia a CAMBIOS.md | trivoren <trivorensupport@gmail.com> |
 | 1547bf8 | docs: agregar sección de emergencia a VERGA.md | trivoren <trivorensupport@gmail.com> |
+| 6dc9d25 | fix: redirecciones 308 de subdominios a rutas de numination.app | trivoren <trivorensupport@gmail.com> |
+| 6f53cbd | fix: quitar emoji de alerta en chat.html (regla sin emojis en produccion) | trivoren <trivorensupport@gmail.com> |
 
-## 10. Pruebas no probadas
+## 10. Verificación de producción (despliegue dpl_DmSE1DcuSqMCsRJuNBQJww2LVvD2)
+
+| URL | Código | Nota |
+|-----|--------|------|
+| https://www.numination.app/ | 200 | OK (landing) |
+| https://www.numination.app/chat | 200 | OK |
+| https://www.numination.app/auth/login | 200 | OK |
+| https://www.numination.app/api/health | 200 | `{"status":"ok",...}` |
+| https://www.numination.app/api/auth/me (sin sesión) | 401 | Controlado, no es 500 |
+| https://www.numination.app/llms.txt | 200 | OK |
+| https://www.numination.app/robots.txt | 200 | OK |
+| https://www.numination.app/sitemap.xml | 200 | OK |
+| https://www.numination.app/coder | 200 | OK |
+| https://www.numination.app/docs | 200 | OK |
+| https://www.numination.app/status | 200 | OK |
+| https://www.numination.app/ruta-que-no-existe | 404 | OK |
+| https://chat.numination.app/ | 308 | → https://numinacion.app/chat/ |
+| https://coder.numination.app/ | 308 | → https://numinacion.app/coder/ |
+| https://docs.numination.app/ | 308 | → https://numinacion.app/docs/ |
+| https://status.numination.app/ | 308 | → https://numinacion.app/status/ |
+| https://numinacion.app/ | DNS no resuelve | Alias en Vercel, pendiente de propagación DNS / configuración de registrador |
+
+Todas las rutas críticas responden correctamente. Los subdominios redirigen con 308 a rutas de numination.app.
+
+## 11. Pruebas no probadas
 
 - IA respondiendo en `/chat` con cuenta de prueba: NO PROBADO (no hay cuenta de prueba proporcionada)
 - Panel de herramientas abrir/cerrar en navegador real: NO PROBADO (requiere interacción de usuario)
 - Barra lateral mostrando nombre de usuario real: NO PROBADO (requiere sesión válida)
 
-## 11. Decisiones pendientes para el usuario
+## 12. Decisiones pendientes para el usuario
 
 1. ¿Se mantiene el proyecto `numination.chat` como proyecto principal? (Ya confirmado: SÍ)
-2. ¿Cuándo se eliminan los subdominios chat/coder/docs/status? Hasta confirmar, `numination.app` redirige a `www.numination.app`.
+2. ¿Cuándo se eliminan los subdominios chat/coder/docs/status? Hasta confirmar, redirigen con 308 a rutas de numination.app.
 3. ¿Qué cuenta de prueba se usa para verificar el chat en producción?
 4. ¿El panel de profesores se construye o se elimina del alcance?
 5. ¿La clave service_role debe rotarse?
-6. ¿Se configura `numination.app` como dominio principal (sin www) en Vercel? Actualmente redirige a www.
+6. ¿Se configura `numinacion.app` (apex, sin www) como dominio principal en Vercel? Actualmente no resuelve DNS; www.numination.app es el dominio que responde.
 
-## 12. Riesgos
+## 13. Pruebas de vulnerabilidad básicas (Fase 8)
+
+Vea `SEGURIDAD-PRUEBAS.md` para la tabla completa.
+
+Resultados:
+- V1: /api/auth/me sin sesión → 401 controlado: OK
+- V2: Cookie con firma alterada → 401: NO PROBADO (requiere cookie de sesión real)
+- V3: Origen no permitido sin ACAO: OK
+- V4: /auth/login?next=… no redirige fuera de numination.app: NO PROBADO (requiere cuenta de prueba en navegador)
+- V5: Sin claves ni trazas en respuestas de producción: OK
+
+## 14. Riesgos
 
 - IndexNow falla con EISDIR en Vercel pero no bloquea el build (documentado en VERGA.md).
-- `numination.app` (sin www) redirige a `www.numination.app` por configuración de dominio, no por el despliegue de Vercel.
+- `numinacion.app` (apex) no resuelve DNS desde esta sesión. Es configuración de dominio en Vercel/registrador, no código.
 

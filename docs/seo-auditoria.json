@@ -1,0 +1,331 @@
+{
+  "fecha": "2026-11-15T18:50:48.366Z",
+  "origen": "https://www.numination.app",
+  "urlsAudited": 11,
+  "erroresCriticosTotales": 0,
+  "titulosDuplicados": [],
+  "descripcionesDuplicadas": [],
+  "topProblemas": [],
+  "paginas": [
+    {
+      "url": "https://numination.app/",
+      "httpFinal": 200,
+      "redirectChain": [
+        "https://numination.app/",
+        "https://www.numination.app/"
+      ],
+      "saltosRedirect": 1,
+      "titulo": "La IA para quienes resuelven problemas | Numination",
+      "longitudTitulo": 51,
+      "descripcion": "Convierte preguntas, ideas y problemas en software que funciona. Numination reúne chat, código y contexto real en un solo workspace con IA. Empieza gratis.",
+      "longitudDescripcion": 155,
+      "canonical": "https://numination.app",
+      "canonicales": [
+        "https://numination.app"
+      ],
+      "lang": "es",
+      "h1Count": 1,
+      "imagenesSinAlt": [],
+      "jsonLdValido": true,
+      "jsonLdBloques": 2,
+      "tieneGithub": false,
+      "emojis": 0,
+      "enlacesInternos": 11,
+      "enlacesRotos": 0,
+      "erroresCriticos": [],
+      "advertencias": []
+    },
+    {
+      "url": "https://numination.app/que-es-numination",
+      "httpFinal": 200,
+      "redirectChain": [
+        "https://numination.app/que-es-numination",
+        "https://www.numination.app/que-es-numination"
+      ],
+      "saltosRedirect": 1,
+      "titulo": "¿Qué es Numination AI? | Numination",
+      "longitudTitulo": 35,
+      "descripcion": "Numination es una plataforma de IA y workspace para desarrollo, no un campamento educativo. Descubre nuestras herramientas de IA, Coder integrado y sistema de créditos.",
+      "longitudDescripcion": 168,
+      "canonical": "https://numination.app/que-es-numination",
+      "canonicales": [
+        "https://numination.app/que-es-numination"
+      ],
+      "lang": "es",
+      "h1Count": 1,
+      "imagenesSinAlt": [],
+      "jsonLdValido": true,
+      "jsonLdBloques": 2,
+      "tieneGithub": false,
+      "emojis": 0,
+      "enlacesInternos": 0,
+      "enlacesRotos": 0,
+      "erroresCriticos": [],
+      "advertencias": [
+        "descripción 168 caracteres (rango 120-160)"
+      ]
+    },
+    {
+      "url": "https://numination.app/best-ia-para-estudiar",
+      "httpFinal": 200,
+      "redirectChain": [
+        "https://numination.app/best-ia-para-estudiar",
+        "https://www.numination.app/best-ia-para-estudiar"
+      ],
+      "saltosRedirect": 1,
+      "titulo": "Las mejores IAs para estudiar en 2026 | Numination",
+      "longitudTitulo": 50,
+      "descripcion": "Comparativa de IAs para estudiar en 2026: Numination, ChatGPT, Claude, Gemini y Perplexity. Precio, características e ideal para cada estudiante.",
+      "longitudDescripcion": 145,
+      "canonical": "https://numination.app/best-ia-para-estudiar",
+      "canonicales": [
+        "https://numination.app/best-ia-para-estudiar"
+      ],
+      "lang": "es",
+      "h1Count": 1,
+      "imagenesSinAlt": [],
+      "jsonLdValido": true,
+      "jsonLdBloques": 2,
+      "tieneGithub": false,
+      "emojis": 0,
+      "enlacesInternos": 15,
+      "enlacesRotos": 0,
+      "erroresCriticos": [],
+      "advertencias": []
+    },
+    {
+      "url": "https://numination.app/numination-vs-chatgpt",
+      "httpFinal": 200,
+      "redirectChain": [
+        "https://numination.app/numination-vs-chatgpt",
+        "https://www.numination.app/numination-vs-chatgpt"
+      ],
+      "saltosRedirect": 1,
+      "titulo": "Numination vs ChatGPT: ¿cuál elegir en 2026? | Numination",
+      "longitudTitulo": 57,
+      "descripcion": "Comparativa directa entre Numination y ChatGPT: contexto, IDE integrado, sistema de créditos y precio. Descubre cuál conviene para programar y estudiar.",
+      "longitudDescripcion": 152,
+      "canonical": "https://numination.app/numination-vs-chatgpt",
+      "canonicales": [
+        "https://numination.app/numination-vs-chatgpt"
+      ],
+      "lang": "es",
+      "h1Count": 1,
+      "imagenesSinAlt": [],
+      "jsonLdValido": true,
+      "jsonLdBloques": 3,
+      "tieneGithub": false,
+      "emojis": 0,
+      "enlacesInternos": 15,
+      "enlacesRotos": 0,
+      "erroresCriticos": [],
+      "advertencias": []
+    },
+    {
+      "url": "https://numination.app/docs",
+      "httpFinal": 200,
+      "redirectChain": [
+        "https://numination.app/docs",
+        "https://www.numination.app/docs"
+      ],
+      "saltosRedirect": 1,
+      "titulo": "Documentación — Numination | Numination",
+      "longitudTitulo": 39,
+      "descripcion": "Documentación técnica de Numination: arquitectura, API, seguridad, infraestructura y desarrollo.",
+      "longitudDescripcion": 96,
+      "canonical": "https://numination.app/docs",
+      "canonicales": [
+        "https://numination.app/docs"
+      ],
+      "lang": "es",
+      "h1Count": 1,
+      "imagenesSinAlt": [],
+      "jsonLdValido": true,
+      "jsonLdBloques": 1,
+      "tieneGithub": false,
+      "emojis": 0,
+      "enlacesInternos": 25,
+      "enlacesRotos": 0,
+      "erroresCriticos": [],
+      "advertencias": [
+        "descripción 96 caracteres (rango 120-160)"
+      ]
+    },
+    {
+      "url": "https://numination.app/privacidad",
+      "httpFinal": 200,
+      "redirectChain": [
+        "https://numination.app/privacidad",
+        "https://www.numination.app/privacidad"
+      ],
+      "saltosRedirect": 1,
+      "titulo": "Política de Privacidad — Numination AI | Numination",
+      "longitudTitulo": 51,
+      "descripcion": "Información sobre el tratamiento de datos personales, chats, proyectos, archivos y servicios externos en Numination AI.",
+      "longitudDescripcion": 119,
+      "canonical": "https://numination.app/privacidad",
+      "canonicales": [
+        "https://numination.app/privacidad"
+      ],
+      "lang": "es",
+      "h1Count": 1,
+      "imagenesSinAlt": [],
+      "jsonLdValido": true,
+      "jsonLdBloques": 1,
+      "tieneGithub": false,
+      "emojis": 0,
+      "enlacesInternos": 15,
+      "enlacesRotos": 0,
+      "erroresCriticos": [],
+      "advertencias": [
+        "descripción 119 caracteres (rango 120-160)"
+      ]
+    },
+    {
+      "url": "https://numination.app/terminos",
+      "httpFinal": 200,
+      "redirectChain": [
+        "https://numination.app/terminos",
+        "https://www.numination.app/terminos"
+      ],
+      "saltosRedirect": 1,
+      "titulo": "Términos y Condiciones — Numination AI | Numination",
+      "longitudTitulo": 51,
+      "descripcion": "Condiciones de acceso y uso de Numination AI, su workspace, herramientas de IA y funciones relacionadas.",
+      "longitudDescripcion": 104,
+      "canonical": "https://numination.app/terminos",
+      "canonicales": [
+        "https://numination.app/terminos"
+      ],
+      "lang": "es",
+      "h1Count": 1,
+      "imagenesSinAlt": [],
+      "jsonLdValido": true,
+      "jsonLdBloques": 1,
+      "tieneGithub": false,
+      "emojis": 0,
+      "enlacesInternos": 15,
+      "enlacesRotos": 0,
+      "erroresCriticos": [],
+      "advertencias": [
+        "descripción 104 caracteres (rango 120-160)"
+      ]
+    },
+    {
+      "url": "https://numination.app/novedades",
+      "httpFinal": 200,
+      "redirectChain": [
+        "https://numination.app/novedades",
+        "https://www.numination.app/novedades"
+      ],
+      "saltosRedirect": 1,
+      "titulo": "Novedades y cambios de Numination | Numination",
+      "longitudTitulo": 46,
+      "descripcion": "Historial de cambios, mejoras y nuevas funciones de Numination AI con fecha de publicación. Consulta qué se ha añadido o corregido en cada versión.",
+      "longitudDescripcion": 147,
+      "canonical": "https://numination.app/novedades",
+      "canonicales": [
+        "https://numination.app/novedades"
+      ],
+      "lang": "es",
+      "h1Count": 1,
+      "imagenesSinAlt": [],
+      "jsonLdValido": true,
+      "jsonLdBloques": 1,
+      "tieneGithub": false,
+      "emojis": 0,
+      "enlacesInternos": 0,
+      "enlacesRotos": 0,
+      "erroresCriticos": [],
+      "advertencias": []
+    },
+    {
+      "url": "https://numination.app/recursos",
+      "httpFinal": 200,
+      "redirectChain": [
+        "https://numination.app/recursos",
+        "https://www.numination.app/recursos"
+      ],
+      "saltosRedirect": 1,
+      "titulo": "Recursos y guías de Numination | Numination",
+      "longitudTitulo": 43,
+      "descripcion": "Página índice de todos los recursos públicos de Numination: documentación, guías de uso, comparativas, estado del servicio y archivos de identidad para motores de respuesta.",
+      "longitudDescripcion": 173,
+      "canonical": "https://numination.app/recursos",
+      "canonicales": [
+        "https://numination.app/recursos"
+      ],
+      "lang": "es",
+      "h1Count": 1,
+      "imagenesSinAlt": [],
+      "jsonLdValido": true,
+      "jsonLdBloques": 1,
+      "tieneGithub": false,
+      "emojis": 0,
+      "enlacesInternos": 14,
+      "enlacesRotos": 0,
+      "erroresCriticos": [],
+      "advertencias": [
+        "descripción 173 caracteres (rango 120-160)"
+      ]
+    },
+    {
+      "url": "https://numination.app/prensa",
+      "httpFinal": 200,
+      "redirectChain": [
+        "https://numination.app/prensa",
+        "https://www.numination.app/prensa"
+      ],
+      "saltosRedirect": 1,
+      "titulo": "Prensa y contacto de Numination | Numination",
+      "longitudTitulo": 44,
+      "descripcion": "Datos de prensa de Numination AI: nombre de la empresa, descripción, logotipo, contacto y aclaración de marca. Para periodistas y medios que necesiten información verificable.",
+      "longitudDescripcion": 175,
+      "canonical": "https://numination.app/prensa",
+      "canonicales": [
+        "https://numination.app/prensa"
+      ],
+      "lang": "es",
+      "h1Count": 1,
+      "imagenesSinAlt": [],
+      "jsonLdValido": true,
+      "jsonLdBloques": 1,
+      "tieneGithub": false,
+      "emojis": 0,
+      "enlacesInternos": 3,
+      "enlacesRotos": 0,
+      "erroresCriticos": [],
+      "advertencias": [
+        "descripción 175 caracteres (rango 120-160)"
+      ]
+    },
+    {
+      "url": "https://numination.app/status",
+      "httpFinal": 200,
+      "redirectChain": [
+        "https://numination.app/status",
+        "https://www.numination.app/status"
+      ],
+      "saltosRedirect": 1,
+      "titulo": "Numination | IA para desarrollo y programación",
+      "longitudTitulo": 46,
+      "descripcion": "Numination es un workspace de desarrollo con IA diseñado para construir, depurar y entender software. Un solo entorno, contexto real y cero fricción.",
+      "longitudDescripcion": 149,
+      "canonical": "https://numination.app",
+      "canonicales": [
+        "https://numination.app"
+      ],
+      "lang": "es",
+      "h1Count": 1,
+      "imagenesSinAlt": [],
+      "jsonLdValido": true,
+      "jsonLdBloques": 1,
+      "tieneGithub": false,
+      "emojis": 0,
+      "enlacesInternos": 1,
+      "enlacesRotos": 0,
+      "erroresCriticos": [],
+      "advertencias": []
+    }
+  ]
+}

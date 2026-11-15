@@ -39,6 +39,7 @@ Numination es un workspace de desarrollo con inteligencia artificial que reúne 
 - Sistema de créditos: https://numination.app/creditos
 - Documentación de la API: https://numination.app/api-documentacion
 - Sobre Numination AI: https://numination.app/sobre-nosotros
+- Conectores: https://numination.app/conectores
 - Documentación: https://docs.numination.app/
 - Estado del servicio: https://status.numination.app
 - Privacidad: https://numination.app/privacidad

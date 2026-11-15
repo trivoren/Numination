@@ -21,6 +21,7 @@ Sitio principal: https://numination.app
 - Sistema de créditos: https://numination.app/creditos
 - Documentación de la API: https://numination.app/api-documentacion
 - Sobre Numination AI: https://numination.app/sobre-nosotros
+- Conectores: https://numination.app/conectores
 
 ## Contenido público
 - ¿Qué es Numination?: https://numination.app/que-es-numination

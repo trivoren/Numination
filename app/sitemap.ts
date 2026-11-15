@@ -155,6 +155,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     },
     {
+      url: `${BASE_URL}/conectores`,
+      lastModified: lastModifiedDeArchivo("conectores/page.tsx"),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
       url: `${BASE_URL}/status`,
       lastModified: lastModifiedDeArchivo("status/page.tsx"),
       changeFrequency: "daily",

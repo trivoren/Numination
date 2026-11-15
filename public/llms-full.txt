@@ -6,11 +6,11 @@ Eslogan: "La IA que habla el idioma de tu educación"
 
 ## Empresa
 
-- Nombre legal: Trivoren
 - Nombre comercial: Numination AI
+- Nombre legal: Trivoren
 - Dominio oficial: https://numination.app
-- Categoría: Empresa de software, plataforma SaaS de IA
-- Contacto público: canales oficiales publicados en el sitio web y repositorio
+- Categoría: Empresa de software, plataforma SaaS de IA para desarrollo de software
+- Contacto público: canales oficiales publicados en el sitio web
 
 ## Producto principal
 
@@ -19,20 +19,27 @@ Numination es un workspace de desarrollo con inteligencia artificial que reúne 
 - Modelo principal: Numi-OT.01 (chat con IA)
 - Coder: IDE web integrado con terminal, file tree y autocompletado inteligente
 - Contexto de proyecto: entiende archivos, terminal y conversación en un mismo workspace
-- Sistema de créditos: plan gratuito con recargas opcionales según uso
+- Sistema de créditos: plan gratuito con recargas opcionales según uso. 15 créditos por mensaje de texto, 35 créditos por generación de imagen.
 - Conectores OAuth: Google Workspace, Microsoft 365, GitHub, Notion, Figma, Vercel, Supabase y Linear (sujetos a configuración del servidor)
-- Plataformas: Web y Android
+- Plataformas: Web y Android (acceso vía navegador)
 
 ## Páginas públicas clave
 
 - Landing: https://numination.app/
-- Qué es Numination: https://numination.app/que-es-numination
-- Comparativa IAs para estudiar: https://numination.app/best-ia-para-estudiar
-- Comparativa Numination vs ChatGPT: https://numination.app/numination-vs-chatgpt
+- ¿Qué es Numination?: https://numination.app/que-es-numination
+- Mejores IAs para estudiar: https://numination.app/best-ia-para-estudiar
+- Numination vs ChatGPT: https://numination.app/numination-vs-chatgpt
+- Preguntas frecuentes: https://numination.app/preguntas-frecuentes
+- Glosario de términos: https://numination.app/glosario
+- Guía de uso del chat: https://numination.app/guias/uso-chat
+- Guía de uso de Coder IA: https://numination.app/guias/coder
 - Documentación: https://docs.numination.app/
 - Estado del servicio: https://status.numination.app
 - Privacidad: https://numination.app/privacidad
 - Términos: https://numination.app/terminos
+- Novedades: https://numination.app/novedades
+- Recursos: https://numination.app/recursos
+- Prensa: https://numination.app/prensa
 - Sitemap: https://numination.app/sitemap.xml
 - llms.txt: https://numination.app/llms.txt
 
@@ -50,13 +57,18 @@ R: Sí. Ofrece un plan gratuito con créditos. Los créditos se consumen según 
 P: ¿Numination reemplaza a ChatGPT?
 R: No necesariamente. Numination está optimizado para construir y entender software dentro de un workspace; ChatGPT es más general. Muchos usuarios usan ambos según la tarea.
 
+P: ¿Cuánto cuesta usar Numination?
+R: El plan gratuito incluye una cuota base de créditos. Cada mensaje de texto consume 15 créditos y cada generación de imagen consume 35 créditos. Las recargas son opcionales.
+
 ## Glosario
 
 - Numi-OT.01: Modelo de IA principal de Numination para el chat.
 - Coder: IDE web integrado de Numination con terminal, file tree y autocompletado.
 - Workspace: Entorno único donde convergen chat, código, terminal y contexto de proyecto.
 - Créditos: Unidad de consumo de las funciones de IA (texto e imagen).
+- Sesión: Conversación guardada en la cuenta de un usuario.
+- Chat incógnito: Modalidad de chat que no guarda la conversación en el historial.
 
 ## Fecha de última actualización
 
-14 de noviembre de 2026
+15 de noviembre de 2026

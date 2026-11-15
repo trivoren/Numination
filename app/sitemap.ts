@@ -95,6 +95,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.5,
     },
     {
+      url: `${BASE_URL}/glosario`,
+      lastModified: lastModifiedDeArchivo("glosario/page.tsx"),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
+      url: `${BASE_URL}/preguntas-frecuentes`,
+      lastModified: lastModifiedDeArchivo("preguntas-frecuentes/page.tsx"),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
+      url: `${BASE_URL}/guias/uso-chat`,
+      lastModified: lastModifiedDeArchivo("guias/uso-chat/page.tsx"),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
+      url: `${BASE_URL}/guias/coder`,
+      lastModified: lastModifiedDeArchivo("guias/coder/page.tsx"),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
       url: `${BASE_URL}/status`,
       lastModified: lastModifiedDeArchivo("status/page.tsx"),
       changeFrequency: "daily",

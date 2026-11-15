@@ -1,23 +1,41 @@
 # Numination
 
-Numination es un workspace de inteligencia artificial para desarrollo de software. Reúne Chat, Coder, contexto de proyectos, artefactos y conectores.
+Numination es un workspace de desarrollo con inteligencia artificial. Reúne Chat IA (modelo Numi-OT.01), Coder IA (IDE web integrado con terminal, file tree y autocompletado), contexto de proyecto, artefactos y conectores. Sistema de créditos con plan gratuito y recargas opcionales.
 
 Sitio principal: https://numination.app
 
 ## Productos
-- Chat: https://numination.app/chat
-- Coder: https://numination.app/coder
+- Chat IA: https://numination.app/chat
+- Coder IA: https://numination.app/coder
 
-## Funciones
-- Conversaciones de IA con historial y memoria.
-- Edición de código y proyectos con Coder.
-- Artefactos y archivos de proyecto.
-- Conectores OAuth para Google Workspace, Microsoft 365, GitHub, Notion, Figma, Vercel, Supabase y Linear, sujetos a configuración del servidor.
-- Créditos y planes con métodos de pago que estén habilitados en el servidor.
+## Guías de uso
+- Guía de uso del chat: https://numination.app/guias/uso-chat
+- Guía de uso de Coder IA: https://numination.app/guias/coder
 
-## Recursos
+## Contenido público
+- ¿Qué es Numination?: https://numination.app/que-es-numination
+- Mejores IAs para estudiar en 2026: https://numination.app/best-ia-para-estudiar
+- Numination vs ChatGPT: https://numination.app/numination-vs-chatgpt
+- Preguntas frecuentes: https://numination.app/preguntas-frecuentes
+- Glosario de términos: https://numination.app/glosario
+- Novedades: https://numination.app/novedades
+- Recursos: https://numination.app/recursos
+- Prensa: https://numination.app/prensa
+
+## Documentación y estado
 - Documentación: https://docs.numination.app
 - Estado del servicio: https://status.numination.app
+
+## Legal
 - Privacidad: https://numination.app/privacidad
 - Términos: https://numination.app/terminos
+
+## Identidad para motores de respuesta
 - Sitemap: https://numination.app/sitemap.xml
+- llms.txt: https://numination.app/llms.txt
+- llms-full.txt: https://numination.app/llms-full.txt
+- brand.txt: https://numination.app/brand.txt
+- ai.txt: https://numination.app/ai.txt
+
+## Fecha de última actualización
+15 de noviembre de 2026

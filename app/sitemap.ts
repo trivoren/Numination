@@ -185,6 +185,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     },
     {
+      url: `${BASE_URL}/guias/reportar-bugs`,
+      lastModified: lastModifiedDeArchivo("guias/reportar-bugs/page.tsx"),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
+      url: `${BASE_URL}/guias/privacidad-datos`,
+      lastModified: lastModifiedDeArchivo("guias/privacidad-datos/page.tsx"),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
+      url: `${BASE_URL}/guias/recargar-creditos`,
+      lastModified: lastModifiedDeArchivo("guias/recargar-creditos/page.tsx"),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
+      url: `${BASE_URL}/guias/integrar-conectores`,
+      lastModified: lastModifiedDeArchivo("guias/integrar-conectores/page.tsx"),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
       url: `${BASE_URL}/status`,
       lastModified: lastModifiedDeArchivo("status/page.tsx"),
       changeFrequency: "daily",

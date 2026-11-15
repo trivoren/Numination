@@ -11,8 +11,25 @@ const BASE_URL = "https://numination.app";
  *
  * Los agentes de IA (GEO/AEO) reciben reglas explícitas: pueden leer el
  * contenido público pensado para ser citado, pero no las rutas internas.
+ *
+ * Se permite explícitamente a todos los rastreadores tradicionales y de IA:
+ * Googlebot, Bingbot, DuckDuckGo, Brave Search, Startpage, Baidu, Yandex,
+ * Yahoo, Ecosia, GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot,
+ * anthropic-ai, PerplexityBot, Google-Extended, Applebot-Extended, CCBot.
+ *
+ * No se usa NOARCHIVE ni NOCACHE: Bing Copilot y otros motores de respuesta
+ * necesitan poder citar el contenido.
  */
 const AI_CRAWLERS = [
+  "Googlebot",
+  "Bingbot",
+  "DuckDuckGo",
+  "Brave Search",
+  "Startpage",
+  "Baiduspider",
+  "YandexBot",
+  "Yahoo",
+  "Ecosia",
   "GPTBot",
   "OAI-SearchBot",
   "ChatGPT-User",
@@ -24,7 +41,32 @@ const AI_CRAWLERS = [
   "CCBot",
 ];
 
-const PUBLIC_PATHS = ["/", "/docs/", "/status/", "/que-es-numination/", "/best-ia-para-estudiar", "/numination-vs-chatgpt", "/privacidad", "/terminos"];
+const PUBLIC_PATHS = [
+  "/",
+  "/docs/",
+  "/status/",
+  "/que-es-numination/",
+  "/best-ia-para-estudiar",
+  "/numination-vs-chatgpt",
+  "/privacidad",
+  "/terminos",
+  "/novedades",
+  "/recursos",
+  "/prensa",
+  "/glosario",
+  "/preguntas-frecuentes",
+  "/guias/uso-chat",
+  "/guias/coder",
+  "/guias/debug",
+  "/guias/estudio-con-ia",
+  "/casos-uso",
+  "/estudiantes",
+  "/generadoras-imagen",
+  "/creditos",
+  "/api-documentacion",
+  "/sobre-nosotros",
+  "/conectores",
+];
 const PRIVATE_PATHS = ["/api/", "/admin/", "/settings/", "/login"];
 
 export default function robots(): MetadataRoute.Robots {

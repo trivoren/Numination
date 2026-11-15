@@ -177,7 +177,7 @@ Resultados:
 
 ### Resumen (máximo 15 líneas)
 
-Se configuró el dominio canónico (`numination.app`), se eliminaron enlaces a GitHub de páginas públicas, se corrigieron canonicales y H1, se reescribió la landing con contenido citable y tabla comparativa honesta, se crearon las páginas `/novedades`, `/recursos`, `/prensa`, `/glosario`, `/preguntas-frecuentes`, `/guias/uso-chat`, `/guias/coder`, `/casos-uso`, `/estudiantes`, `/generadoras-imagen`, `/creditos`, `/api-documentacion`, `/sobre-nosotros` y `/conectores`, se actualizaron `sitemap.ts`, `llms.txt` y `llms-full.txt`, y se creó el script de auditoría SEO (`scripts/seo-audit.mjs`). Todos los valores pendientes de usuario (Search Console, GA4, nombre legal, perfiles, correo) quedan en `null` en `lib/sitio.ts`.
+Se configuró el dominio canónico (`numination.app`), se eliminaron enlaces a GitHub de páginas públicas, se corrigieron canonicales y H1, se reescribió la landing con contenido citable y tabla comparativa honesta, se crearon las páginas `/novedades`, `/recursos`, `/prensa`, `/glosario`, `/preguntas-frecuentes`, `/guias/uso-chat`, `/guias/coder`, `/casos-uso`, `/estudiantes`, `/generadoras-imagen`, `/creditos`, `/api-documentacion`, `/sobre-nosotros`, `/conectores`, `/documentacion/autenticacion`, `/documentacion/coder`, `/guias/debug` y `/guias/estudio-con-ia`, se actualizaron `sitemap.ts`, `llms.txt` y `llms-full.txt`, y se creó el script de auditoría SEO (`scripts/seo-audit.mjs`). Todos los valores pendientes de usuario (Search Console, GA4, nombre legal, perfiles, correo) quedan en `null` en `lib/sitio.ts`.
 
 ### Auditoría inicial (Fase 0)
 
@@ -186,7 +186,7 @@ Se configuró el dominio canónico (`numination.app`), se eliminaron enlaces a G
 - Páginas auditadas (antes): 8
 - Errores críticos (antes): 5 — todos "github.com en página pública" en 5 páginas
 - Tres problemas más frecuentes (antes): github.com en página pública (5)
-- Páginas auditadas (después): 22
+- Páginas auditadas (después): 26
 - Errores críticos (después): 0
 - Títulos duplicados: 0
 - Descripciones duplicadas: 0
@@ -236,6 +236,12 @@ Se configuró el dominio canónico (`numination.app`), se eliminaron enlaces a G
 | Crear /conectores | app/conectores/page.tsx | 82724d8 | COMPLETADO |
 | URLs llms.txt y llms-full.txt con conectores | public/llms.txt, public/llms-full.txt | 82724d8 | COMPLETADO |
 | Expandir sitemap con conectores | app/sitemap.ts | 82724d8 | COMPLETADO |
+| Crear /documentacion/autenticacion | app/documentacion/autenticacion/page.tsx | a88100d | COMPLETADO |
+| Crear /documentacion/coder | app/documentacion/coder/page.tsx | a88100d | COMPLETADO |
+| Crear /guias/debug | app/guias/debug/page.tsx | a88100d | COMPLETADO |
+| Crear /guias/estudio-con-ia | app/guias/estudio-con-ia/page.tsx | a88100d | COMPLETADO |
+| URLs llms.txt y llms-full.txt con nuevas páginas | public/llms.txt, public/llms-full.txt | a88100d | COMPLETADO |
+| Expandir sitemap con documentación y guías | app/sitemap.ts | a88100d | COMPLETADO |
 
 ### Documentación creada
 
@@ -259,6 +265,7 @@ Se configuró el dominio canónico (`numination.app`), se eliminaron enlaces a G
 | 74ae6ab | feat: SEO - páginas casos de uso, estudiantes y generadoras de imágenes; sitemap y llms expandidos |
 | fdf9da2 | feat: SEO - páginas créditos, API documentación y sobre nosotros; sitemap y llms expandidos |
 | 82724d8 | feat: SEO - página de conectores OAuth; sitemap y llms expandidos |
+| a88100d | feat: SEO - páginas de autenticación, coder, guías de debug y estudio con IA; sitemap y llms expandidos |
 
 ### Decisiones pendientes (SEO/GEO/AEO)
 

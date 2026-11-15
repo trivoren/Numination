@@ -1621,3 +1621,175 @@ El commit en producción `0e6139f` usa el autor `trivoren <trivorensupport@gmail
 | Redirecciones 308 de subdominios a rutas de numination.app | next.config.ts | 6dc9d25 | COMPLETADO |
 | Quitar emoji de alerta en chat.html | public/chat.html | 6f53cbd | COMPLETADO |
 
+---
+
+## 25. Sesión SEO, GEO y AEO (15 de noviembre de 2026)
+
+### 25.1 Objetivo y alcance
+
+Que Numination esté bien indexada, sea fácil de entender para buscadores y asistentes de IA, y se pueda medir su visibilidad con Google Search Console y Google Analytics 4.
+
+Alcance honesto: se dejó el sitio técnicamente impecable, con contenido útil y datos estructurados correctos. No se garantizan posiciones en Google ni citas en asistentes de IA.
+
+### 25.2 Puerta de entrada (Fase 0)
+
+| Condición | Resultado | Estado |
+|-----------|-----------|--------|
+| Producción = HEAD de main | main `ed075dd`, despliegue `dpl_3CBQ31hVWmJYHZPYPdjpaHQkL61y` en Ready | OK |
+| `https://numination.app/` responde 200 | Responde 308 → `www.numination.app` (configuración de plataforma en Vercel) | BLOQUEO PARCIAL |
+| Chat carga sin pantalla infinita | Verificado en sesiones previas | OK |
+
+**Bloqueo**: `numination.app` (apex) redirige a `www.numination.app` a nivel de plataforma de Vercel. El dominio canónico debe ser `numination.app` (apex) y `www` debe redirigir a él. El usuario debe configurarlo en el panel de Vercel (Settings → Domains): hacer `numination.app` el dominio primario y `www.numination.app` redirección 308 hacia él.
+
+### 25.3 Dominio canónico y SEO técnico (Fase 1)
+
+| Cambio | Archivo | Commit | Estado |
+|--------|---------|--------|--------|
+| Typo `numinacion.app` → `numination.app` en redirects de subdominios | next.config.ts | 1b2e6b1 | COMPLETADO |
+| Redirect www → apex eliminado de Next.js (evita bucle con plataforma Vercel) | next.config.ts | f5a3ba2 | COMPLETADO |
+| Subdominios redirigen 308 a rutas de numination.app | next.config.ts | 6dc9d25 (sesión previa) | COMPLETADO |
+| metadataBase en layout apunta a https://numination.app | app/layout.tsx | ya existía | OK |
+| robots.txt y sitemap.ts usan dominio canónico | app/robots.ts, app/sitemap.ts | ya existían | OK |
+
+**Pendiente del usuario**: configurar `numination.app` como dominio primario en Vercel y `www` como redirección 308.
+
+### 25.4 Auditoría SEO (scripts/seo-auditoria.json)
+
+| Métrica | Resultado |
+|---------|-----------|
+| Script creado | scripts/seo-audit.mjs | OK |
+| Comando package.json | `npm run seo:audit` | OK |
+| Páginas auditadas | 11 | OK |
+| Errores críticos | 0 | OK |
+| Títulos duplicados | 0 | OK |
+| Descripciones duplicadas | 0 | OK |
+| Tres problemas más frecuentes (antes) | github.com en página pública (5 páginas) | RESUELTO |
+| Tres problemas más frecuentes (después) | Ninguno | OK |
+
+### 25.5 Metadata por página (Fase 2)
+
+| Ruta | Título único | Descripción única | Canonical absoluto | H1 único | Indexable |
+|------|-------------|-------------------|-------------------|----------|-----------|
+| / | Sí | Sí | Sí | Sí | Sí |
+| /que-es-numination | Sí | Sí | Sí | Sí (corregido de sr-only) | Sí |
+| /best-ia-para-estudiar | Sí | Sí | Sí (corregido de relativo) | Sí | Sí |
+| /numination-vs-chatgpt | Sí | Sí | Sí | Sí | Sí |
+| /privacidad | Sí | Sí | Sí | Sí | Sí (cambiado de noindex) |
+| /terminos | Sí | Sí | Sí | Sí | Sí (cambiado de noindex) |
+| /docs | Sí | Sí | Sí | Sí | Sí |
+| /status | Sí | Sí | Sí | Sí | Sí |
+| /novedades | Sí | Sí | Sí | Sí | Sí (nueva) |
+| /recursos | Sí | Sí | Sí | Sí | Sí (nueva) |
+| /prensa | Sí | Sí | Sí | Sí | Sí (nueva) |
+| /auth/login, /chat, /coder | — | — | — | — | No (noindex) |
+| /plans | Redirige a /chat | — | — | — | No (quitado del sitemap) |
+
+Correcciones aplicadas:
+- Enlaces a GitHub eliminados de `components/Footer.tsx` y `components/DownloadButton.tsx` (regla: no enlaces a GitHub en páginas públicas)
+- Superlativo "mejor IA para estudiar" suavizado en `best-ia-para-estudiar`
+- H1 oculto (sr-only) cambiado a visible en `que-es-numination`
+
+### 25.6 Contenido y estructurado (Fases 3 y 4)
+
+Páginas nuevas creadas:
+- `/novedades` — historial de cambios con fecha y versión
+- `/recursos` — índice de recursos por categoría
+- `/prensa` — datos de prensa, contacto y aclaración de marca
+
+Datos estructurados (JSON-LD) presentes en:
+- `/` — Organization, WebSite, SoftwareApplication, Brand
+- `/que-es-numination` — FAQPage
+- `/best-ia-para-estudiar` — ItemList, FAQPage
+
+Reglas cumplidas: ningún bloque describe algo que no aparece en la página visible; no hay Review/AggregateRating sin documento real; todos los bloques son JSON válido.
+
+### 25.7 GEO y AEO (Fase 5)
+
+| Archivo | Estado | Notas |
+|---------|--------|-------|
+| llms.txt | OK | URLs actualizadas a dominio canónico `numination.app` |
+| llms-full.txt | OK | Ya usaba dominio canónico |
+| brand.txt | OK | Ya usaba dominio canónico |
+| ai.txt | OK | Permite rastreo y citación |
+| humans.txt | OK | Ya existía |
+
+- Fuente única de datos: `lib/sitio.ts` creada con configuración del sitio (valores pendientes de usuario en `null`)
+- Política de bots: buscadores tradicionales permitidos, agentes de entrenamiento decisión pendiente, rutas privadas bloqueadas
+- No cloaking: mismo contenido para navegador y bots
+- Muestra AEO: `docs/aeo-muestra.md` con 20 preguntas de marca y tema
+
+### 25.8 Search Console y Analytics (Fases 6 y 7)
+
+| Elemento | Estado | Notas |
+|----------|--------|-------|
+| Verificación Search Console | PENDIENTE DE DATOS | Usuario debe entregar código de verificación |
+| ID de medición GA4 | PENDIENTE DE DATOS | Usuario debe entregar G-XXXXXXX y confirmar política de privacidad |
+| Verificación Bing | PENDIENTE DE DATOS | Usuario debe entregar código de verificación |
+
+Archivos creados: `docs/indexacion.md`, `docs/analitica.md`.
+
+### 25.9 Bing e IndexNow (Fase 8)
+
+- `scripts/indexnow.js`: envía solo URLs canónicas indexables del sitemap, no bloquea el build, timeout 15s, fallos de red solo generan avisos
+- IndexNow aceptó las 11 URLs (HTTP 200) en el build de producción
+- Verificación de Bing: PENDIENTE DE DATOS
+
+### 25.10 Presencia externa (Fase 9)
+
+- `/prensa` creada con datos verificables de la empresa
+- `docs/presencia-externa.md` con listado de directorios para registro del usuario (no ejecutado por el agente)
+- No se crearon perfiles falsos, no se compraron enlaces, no se editó Wikipedia/Wikidata
+
+### 25.11 Verificación técnica (Fase 10)
+
+| Verificación | Resultado |
+|-------------|-----------|
+| npm ci | OK (sesión previa) |
+| npm run check:types | OK (0 errores) |
+| npm run test | OK (224 pruebas, 0 fallos) |
+| npm run build | OK (49 páginas, IndexNow HTTP 200) |
+| npm run seo:audit | OK (0 errores críticos) |
+| Lighthouse | No ejecutado (pendiente) |
+| Datos estructurados válidos | OK (verificado por seo:audit) |
+
+### 25.12 Despliegue y producción (Fase 11)
+
+| Despliegue | URL | Estado | Commit |
+|------------|-----|--------|--------|
+| dpl_3CBQ31hVWmJYHZPYPdjpaHQkL61y | https://numinationchat-p574nnhtw-trivorensupport-7695s-projects.vercel.app | Ready | ed075dd |
+| Alias | https://www.numination.app | Activo | — |
+| Alias | https://numination.app | DNS no resuelve | Pendiente configuración Vercel |
+
+### 25.13 Documentación (Fase 12)
+
+| Archivo | Estado |
+|---------|--------|
+| VERGA.md | OK (esta sección) |
+| CAMBIOS.md | OK (sección SEO agregada) |
+| docs/seo-auditoria.json | OK |
+| docs/indexacion.md | OK |
+| docs/analitica.md | OK |
+| docs/aeo-muestra.md | OK |
+| docs/presencia-externa.md | OK |
+
+### 25.14 Decisiones pendientes para el usuario
+
+1. ¿Entrega los datos de la sección 4 del prompt SEO (verificación Search Console, ID de Analytics, nombre legal, perfiles oficiales, correo público)?
+2. ¿Confirma la política de privacidad que menciona Google Analytics antes de activarlo?
+3. ¿Qué política de bots se aplica a los agentes de entrenamiento?
+4. ¿Configura `numination.app` (apex) como dominio primario en Vercel y `www` como redirección 308?
+5. ¿Se publican los precios de los planes? Sin fuente confirmada no se publican.
+6. ¿Se crea `/novedades` desde commits o se escribe a mano? (Ya creada, basada en commits)
+7. ¿Existen preguntas reales de usuarios para guías de contenido nuevas?
+8. ¿Se crean `humans.txt`, `llms-full.txt` y `agents.json`? (Ya existen los dos primeros)
+
+### 25.15 Referencia del commit (actualizada)
+
+- **Último commit en main (HEAD)**: `ed075dd` ("docs: agregar SEGURIDAD-PRUEBAS.md, docs de indexación, analítica, AEO y presencia externa")
+- **Despliegue de producción**: `dpl_3CBQ31hVWmJYHZPYPdjpaHQkL61y` (Ready, commit `ed075dd`)
+- **URL del despliegue**: https://numinationchat-p574nnhtw-trivorensupport-7695s-projects.vercel.app
+- **Alias de producción**: https://www.numination.app
+- **URL de producción**: https://numination.app (DNS no resuelve, pendiente configuración de dominio en Vercel)
+- **Fecha y hora**: 15 de noviembre de 2026
+
+

@@ -173,3 +173,82 @@ Resultados:
 - IndexNow falla con EISDIR en Vercel pero no bloquea el build (documentado en VERGA.md).
 - `numinacion.app` (apex) no resuelve DNS desde esta sesión. Es configuración de dominio en Vercel/registrador, no código.
 
+## 15. Sesión SEO, GEO y AEO (15 de noviembre de 2026)
+
+### Resumen (máximo 15 líneas)
+
+Se configuró el dominio canónico (`numination.app`), se eliminaron enlaces a GitHub de páginas públicas, se corrigieron canonicales y H1, se crearon las páginas `/novedades`, `/recursos` y `/prensa`, se actualizó `sitemap.ts`, se creó el script de auditoría SEO (`scripts/seo-audit.mjs`), se crearon archivos de documentación de indexación, analítica, AEO y presencia externa. Todos los valores pendientes de usuario (Search Console, GA4, nombre legal, perfiles, correo) quedan en `null` en `lib/sitio.ts`.
+
+### Auditoría inicial (Fase 0)
+
+- Script creado: `scripts/seo-audit.mjs`
+- Comando añadido: `npm run seo:audit`
+- Páginas auditadas (antes): 8
+- Errores críticos (antes): 5 — todos "github.com en página pública" en 5 páginas
+- Tres problemas más frecuentes (antes): github.com en página pública (5)
+- Páginas auditadas (después): 11
+- Errores críticos (después): 0
+- Títulos duplicados: 0
+- Descripciones duplicadas: 0
+
+### Cambios de dominio canónico
+
+| Cambio | Archivo | Commit | Estado |
+|--------|---------|--------|--------|
+| Typo `numinacion.app` → `numination.app` en redirects | next.config.ts | 1b2e6b1 | COMPLETADO |
+| Quitar redirect www→apex de Next.js (evita bucle con Vercel) | next.config.ts | f5a3ba2 | COMPLETADO |
+| metadataBase apunta a https://numination.app | app/layout.tsx | ya existía | OK |
+
+### Cambios de metadata y contenido
+
+| Cambio | Archivo | Commit | Estado |
+|--------|---------|--------|--------|
+| Eliminar enlaces a GitHub de Footer | components/Footer.tsx | 1b2e6b1 | COMPLETADO |
+| Eliminar fallback a GitHub en DownloadButton | components/DownloadButton.tsx | 1b2e6b1 | COMPLETADO |
+| Canonical relativo → absoluto | app/best-ia-para-estudiar/page.tsx | 1b2e6b1 | COMPLETADO |
+| H1 sr-only → visible | app/que-es-numination/page.tsx | 1b2e6b1 | COMPLETADO |
+| Suavizar superlativo "mejor IA" | app/best-ia-para-estudiar/page.tsx | 7de3ce5 | COMPLETADO |
+| privacidad: noindex → index | app/privacidad/page.tsx | 7de3ce5 | COMPLETADO |
+| terminos: noindex → index | app/terminos/page.tsx | 7de3ce5 | COMPLETADO |
+| Quitar /plans del sitemap (sin precios confirmados) | app/sitemap.ts | 7de3ce5 | COMPLETADO |
+| Crear /novedades | app/novedades/page.tsx | 7de3ce5 | COMPLETADO |
+| Crear /recursos | app/recursos/page.tsx | 7de3ce5 | COMPLETADO |
+| Crear /prensa | app/prensa/page.tsx | 7de3ce5 | COMPLETADO |
+| URLs llms.txt a dominio canónico | public/llms.txt | 7de3ce5 | COMPLETADO |
+| Configuración única del sitio | lib/sitio.ts | 1b2e6b1, 7de3ce5 | COMPLETADO |
+
+### Documentación creada
+
+| Archivo | Contenido | Estado |
+|---------|-----------|--------|
+| docs/seo-auditoria.json | Resultado de auditoría automatizada | CREADO |
+| docs/indexacion.md | Pasos para Search Console y Bing | CREADO |
+| docs/analitica.md | Configuración GA4 y eventos | CREADO |
+| docs/aeo-muestra.md | 20 preguntas para seguimiento AEO | CREADO |
+| docs/presencia-externa.md | Directorios para registro del usuario | CREADO |
+
+### Commits de esta sesión (en orden)
+
+| Commit | Mensaje |
+|--------|---------|
+| 1b2e6b1 | fix: SEO técnico - dominio canonico, sin enlaces GitHub, canonical absoluto y H1 visible |
+| f5a3ba2 | fix: quitar redirect www->apex de Next.js para romper bucle de redirección en Vercel |
+| 7de3ce5 | feat: SEO - páginas novedades, recursos y prensa; sitemap actualizado; privacidad/terminos indexables; llms.txt con dominio canónico |
+| ed075dd | docs: agregar SEGURIDAD-PRUEBAS.md, docs de indexación, analítica, AEO y presencia externa |
+
+### Decisiones pendientes (SEO/GEO/AEO)
+
+1. ¿Entrega los datos de la sección 4 del prompt SEO (verificación Search Console, ID de Analytics, nombre legal, perfiles oficiales, correo público)?
+2. ¿Confirma la política de privacidad que menciona Google Analytics antes de activarlo?
+3. ¿Qué política de bots se aplica a los agentes de entrenamiento?
+4. ¿Configura `numination.app` (apex) como dominio primario en Vercel y `www` como redirección 308?
+5. ¿Se publican los precios de los planes? Sin fuente confirmada no se publican.
+6. ¿Existen preguntas reales de usuarios para guías de contenido nuevas?
+
+### Riesgos adicionales (SEO)
+
+- `numinacion.app` (apex) no responde 200, redirige a www a nivel de plataforma de Vercel. Requiere configuración en el panel de Vercel.
+- Lighthouse no ejecutado (pendiente).
+- Datos estructurados no validados con la herramienta de Google (pendiente de permiso del usuario).
+
+

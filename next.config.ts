@@ -4,6 +4,35 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: process.cwd(),
   allowedDevOrigins: ["*.localhost"],
 
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "chat.numination.app" }],
+        destination: "https://numinacion.app/chat/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "coder.numination.app" }],
+        destination: "https://numinacion.app/coder/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "docs.numination.app" }],
+        destination: "https://numinacion.app/docs/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "status.numination.app" }],
+        destination: "https://numinacion.app/status/:path*",
+        permanent: true,
+      },
+    ];
+  },
+
   async rewrites() {
     return [
       { source: "/chat", destination: "/chat.html" },

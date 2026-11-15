@@ -1623,7 +1623,7 @@ El commit en producción `0e6139f` usa el autor `trivoren <trivorensupport@gmail
 
 ---
 
-## 25. Sesión SEO masivo, GEO y AEO (15 de noviembre de 2026)
+## 25. Sesión SEO masivo expandido, GEO y AEO (15 de noviembre de 2026)
 
 ### 25.1 Objetivo y alcance
 
@@ -1633,7 +1633,7 @@ Mejorar el SEO técnico y de contenido al máximo dentro de las reglas del proye
 
 | Condición | Resultado | Estado |
 |-----------|-----------|--------|
-| Producción = HEAD de main | main `64fafc5`, despliegue `dpl_BWRtf4QCxubrKWhy6Nxeh4DSH7vU` en Ready | OK |
+| Producción = HEAD de main | main `74ae6ab`, despliegue `dpl_B9LK4t6V18bmr8LtHYVhUn899uhx` en Ready | OK |
 | `https://numination.app/` responde 200 | Responde 308 → `www.numination.app` (configuración de plataforma en Vercel) | BLOQUEO PARCIAL |
 | Chat carga sin pantalla infinita | Verificado en sesiones previas | OK |
 
@@ -1659,7 +1659,7 @@ Mejorar el SEO técnico y de contenido al máximo dentro de las reglas del proye
 | Comando package.json | `npm run seo:audit` | OK |
 | Páginas auditadas (antes) | 8 | OK |
 | Errores críticos (antes) | 5 — "github.com en página pública" | RESUELTO |
-| Páginas auditadas (después) | 15 | OK |
+| Páginas auditadas (después) | 18 | OK |
 | Errores críticos (después) | 0 | OK |
 | Títulos duplicados | 0 | OK |
 | Descripciones duplicadas | 0 | OK |
@@ -1685,6 +1685,9 @@ Mejorar el SEO técnico y de contenido al máximo dentro de las reglas del proye
 | /preguntas-frecuentes | Sí | Sí | Sí | Sí | Sí |
 | /guias/uso-chat | Sí | Sí | Sí | Sí | Sí |
 | /guias/coder | Sí | Sí | Sí | Sí | Sí |
+| /casos-uso | Sí | Sí | Sí | Sí | Sí |
+| /estudiantes | Sí | Sí | Sí | Sí | Sí |
+| /generadoras-imagen | Sí | Sí | Sí | Sí | Sí |
 | /auth/login, /chat, /coder | — | — | — | — | No (noindex) |
 | /plans | Redirige a /chat | — | — | — | No (quitado del sitemap) |
 
@@ -1704,6 +1707,9 @@ Páginas nuevas creadas:
 - `/preguntas-frecuentes` — 13 preguntas con respuestas verificadas y fecha de verificación, con JSON-LD FAQPage
 - `/guias/uso-chat` — guía paso a paso del chat con tabla de créditos y preguntas frecuentes
 - `/guias/coder` — guía paso a paso de Coder IA con creación de proyectos, editor, terminal y autocompletado
+- `/casos-uso` — 4 casos de uso reales con herramientas involucradas
+- `/estudiantes` — guía para estudiantes con pasos de inicio y tabla de créditos
+- `/generadoras-imagen` — comparativa de generadoras de imágenes con IA con criterios explícitos
 
 Datos estructurados (JSON-LD) presentes en:
 - `/` — Organization, WebSite, SoftwareApplication, Brand
@@ -1717,7 +1723,7 @@ Reglas cumplidas: ningún bloque describe algo que no aparece en la página visi
 
 | Archivo | Estado | Notas |
 |---------|--------|-------|
-| llms.txt | OK | URLs actualizadas a dominio canónico `numination.app`, incluye guías y glosario |
+| llms.txt | OK | URLs actualizadas a dominio canónico `numination.app`, incluye guías, glosario, casos de uso y generadoras de imagen |
 | llms-full.txt | OK | Contenido completo, fecha de verificación, dominio canónico |
 | brand.txt | OK | Ya usaba dominio canónico |
 | ai.txt | OK | Permite rastreo y citación |
@@ -1742,7 +1748,7 @@ Archivos creados: `docs/indexacion.md`, `docs/analitica.md`.
 ### 25.9 Bing e IndexNow (Fase 8)
 
 - `scripts/indexnow.js`: envía solo URLs canónicas indexables del sitemap, no bloquea el build, timeout 15s, fallos de red solo generan avisos
-- IndexNow aceptó las 15 URLs (HTTP 200) en el build de producción
+- IndexNow aceptó las 18 URLs (HTTP 200) en el build de producción
 - Verificación de Bing: PENDIENTE DE DATOS
 
 ### 25.10 Presencia externa (Fase 9)
@@ -1758,8 +1764,8 @@ Archivos creados: `docs/indexacion.md`, `docs/analitica.md`.
 | npm ci | OK (sesión previa) |
 | npm run check:types | OK (0 errores) |
 | npm run test | OK (224 pruebas, 0 fallos) |
-| npm run build | OK (53 páginas, IndexNow HTTP 200) |
-| npm run seo:audit | OK (15 páginas, 0 errores críticos) |
+| npm run build | OK (56 páginas, IndexNow HTTP 200) |
+| npm run seo:audit | OK (18 páginas, 0 errores críticos) |
 | Lighthouse | No ejecutado (pendiente) |
 | Datos estructurados válidos | OK (verificado por seo:audit) |
 
@@ -1767,7 +1773,7 @@ Archivos creados: `docs/indexacion.md`, `docs/analitica.md`.
 
 | Despliegue | URL | Estado | Commit |
 |------------|-----|--------|--------|
-| dpl_BWRtf4QCxubrKWhy6Nxeh4DSH7vU | https://numinationchat-d6wtq2pka-trivorensupport-7695s-projects.vercel.app | Ready | 64fafc5 |
+| dpl_B9LK4t6V18bmr8LtHYVhUn899uhx | https://numinationchat-d009qu96m-trivorensupport-7695s-projects.vercel.app | Ready | 74ae6ab |
 | Alias | https://www.numination.app | Activo | — |
 | Alias | https://numination.app | DNS no resuelve | Pendiente configuración Vercel |
 
@@ -1776,7 +1782,7 @@ Archivos creados: `docs/indexacion.md`, `docs/analitica.md`.
 | Archivo | Estado |
 |---------|--------|
 | VERGA.md | OK (esta sección) |
-| CAMBIOS.md | OK (sección SEO masivo agregada) |
+| CAMBIOS.md | OK (sección SEO masivo expandido agregada) |
 | docs/seo-auditoria.json | OK |
 | docs/indexacion.md | OK |
 | docs/analitica.md | OK |
@@ -1795,9 +1801,10 @@ Archivos creados: `docs/indexacion.md`, `docs/analitica.md`.
 
 ### 25.15 Referencia del commit (actualizada)
 
-- **Último commit en main (HEAD)**: `64fafc5` ("feat: SEO masivo - landing con contenido citable, guías de uso, glosario, preguntas frecuentes, llms actualizados y sitemap expandido")
-- **Despliegue de producción**: `dpl_BWRtf4QCxubrKWhy6Nxeh4DSH7vU` (Ready, commit `64fafc5`)
-- **URL del despliegue**: https://numinationchat-d6wtq2pka-trivorensupport-7695s-projects.vercel.app
+- **Último commit en main (HEAD)**: `74ae6ab` ("feat: SEO - páginas casos de uso, estudiantes y generadoras de imágenes; sitemap y llms expandidos")
+- **Despliegue de producción**: `dpl_B9LK4t6V18bmr8LtHYVhUn899uhx` (Ready, commit `74ae6ab`)
+- **URL del despliegue**: https://numinationchat-d009qu96m-trivorensupport-7695s-projects.vercel.app
 - **Alias de producción**: https://www.numination.app
 - **URL de producción**: https://numination.app (DNS no resuelve, pendiente configuración de dominio en Vercel)
-- **Fecha y hora**: 15 de noviembre de 2026, despliegue final `dpl_BWRtf4QCxubrKWhy6Nxeh4DSH7vU`
+- **Fecha y hora**: 15 de noviembre de 2026, despliegue final `dpl_B9LK4t6V18bmr8LtHYVhUn899uhx`
+

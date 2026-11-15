@@ -1635,7 +1635,7 @@ Alcance honesto: se dejó el sitio técnicamente impecable, con contenido útil 
 
 | Condición | Resultado | Estado |
 |-----------|-----------|--------|
-| Producción = HEAD de main | main `ed075dd`, despliegue `dpl_3CBQ31hVWmJYHZPYPdjpaHQkL61y` en Ready | OK |
+| Producción = HEAD de main | main `4864308`, despliegue `dpl_3cQJcQjaTajFi9CdPYrf372bps8c` en Ready | OK |
 | `https://numination.app/` responde 200 | Responde 308 → `www.numination.app` (configuración de plataforma en Vercel) | BLOQUEO PARCIAL |
 | Chat carga sin pantalla infinita | Verificado en sesiones previas | OK |
 
@@ -1756,7 +1756,7 @@ Archivos creados: `docs/indexacion.md`, `docs/analitica.md`.
 
 | Despliegue | URL | Estado | Commit |
 |------------|-----|--------|--------|
-| dpl_3CBQ31hVWmJYHZPYPdjpaHQkL61y | https://numinationchat-p574nnhtw-trivorensupport-7695s-projects.vercel.app | Ready | ed075dd |
+| dpl_3cQJcQjaTajFi9CdPYrf372bps8c | https://numinationchat-6qxmqy274-trivorensupport-7695s-projects.vercel.app | Ready | 4864308 |
 | Alias | https://www.numination.app | Activo | — |
 | Alias | https://numination.app | DNS no resuelve | Pendiente configuración Vercel |
 
@@ -1786,7 +1786,7 @@ Archivos creados: `docs/indexacion.md`, `docs/analitica.md`.
 ### 25.15 Referencia del commit (actualizada)
 
 - **Último commit en main (HEAD)**: `ed075dd` ("docs: agregar SEGURIDAD-PRUEBAS.md, docs de indexación, analítica, AEO y presencia externa")
-- **Despliegue de producción**: `dpl_3CBQ31hVWmJYHZPYPdjpaHQkL61y` (Ready, commit `ed075dd`)
+- **Despliegue de producción**: `dpl_3cQJcQjaTajFi9CdPYrf372bps8c` (Ready, commit `4864308`)
 - **URL del despliegue**: https://numinationchat-p574nnhtw-trivorensupport-7695s-projects.vercel.app
 - **Alias de producción**: https://www.numination.app
 - **URL de producción**: https://numination.app (DNS no resuelve, pendiente configuración de dominio en Vercel)

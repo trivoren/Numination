@@ -1633,7 +1633,7 @@ Mejorar el SEO técnico y de contenido al máximo dentro de las reglas del proye
 
 | Condición | Resultado | Estado |
 |-----------|-----------|--------|
-| Producción = HEAD de main | main `82724d8`, despliegue `dpl_8AZVNWEjQHiqdFcwZ4JMLryuMeFT` en Ready | OK |
+| Producción = HEAD de main | main `f760227`, despliegue `dpl_6RuNPJPitK5CXwxGxWt9JzH7QRcc` en Ready | OK |
 | `https://numination.app/` responde 200 | Responde 308 → `www.numination.app` (configuración de plataforma en Vercel) | BLOQUEO PARCIAL |
 | Chat carga sin pantalla infinita | Verificado en sesiones previas | OK |
 
@@ -1778,7 +1778,7 @@ Archivos creados: `docs/indexacion.md`, `docs/analitica.md`.
 
 | Despliegue | URL | Estado | Commit |
 |------------|-----|--------|--------|
-| dpl_8AZVNWEjQHiqdFcwZ4JMLryuMeFT | https://numinationchat-o00nvbjup-trivorensupport-7695s-projects.vercel.app | Ready | 82724d8 |
+| dpl_6RuNPJPitK5CXwxGxWt9JzH7QRcc | https://numinationchat-37299mqfm-trivorensupport-7695s-projects.vercel.app | Ready | f760227 |
 | Alias | https://www.numination.app | Activo | — |
 | Alias | https://numination.app | DNS no resuelve | Pendiente configuración Vercel |
 
@@ -1806,10 +1806,10 @@ Archivos creados: `docs/indexacion.md`, `docs/analitica.md`.
 
 ### 25.15 Referencia del commit (actualizada)
 
-- **Último commit en main (HEAD)**: `82724d8` ("feat: SEO - página de conectores OAuth; sitemap y llms expandidos")
-- **Despliegue de producción**: `dpl_8AZVNWEjQHiqdFcwZ4JMLryuMeFT` (Ready, commit `82724d8`)
-- **URL del despliegue**: https://numinationchat-o00nvbjup-trivorensupport-7695s-projects.vercel.app
+- **Último commit en main (HEAD)**: `f760227` ("docs: actualizar VERGA.md y CAMBIOS.md con 22 páginas auditadas y despliegue 82724d8")
+- **Despliegue de producción**: `dpl_6RuNPJPitK5CXwxGxWt9JzH7QRcc` (Ready, commit `f760227`)
+- **URL del despliegue**: https://numinationchat-37299mqfm-trivorensupport-7695s-projects.vercel.app
 - **Alias de producción**: https://www.numination.app
 - **URL de producción**: https://numination.app (DNS no resuelve, pendiente configuración de dominio en Vercel)
-- **Fecha y hora**: 15 de noviembre de 2026, despliegue final `dpl_8AZVNWEjQHiqdFcwZ4JMLryuMeFT`
+- **Fecha y hora**: 15 de noviembre de 2026, despliegue final `dpl_6RuNPJPitK5CXwxGxWt9JzH7QRcc`
 

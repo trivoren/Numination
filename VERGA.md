@@ -1635,7 +1635,7 @@ Alcance honesto: se dejó el sitio técnicamente impecable, con contenido útil 
 
 | Condición | Resultado | Estado |
 |-----------|-----------|--------|
-| Producción = HEAD de main | main `4864308`, despliegue `dpl_3cQJcQjaTajFi9CdPYrf372bps8c` en Ready | OK |
+| Producción = HEAD de main | main `ce02e90`, despliegue `dpl_GVk6cAUND4GA2Bqt1d5xUjLQQQ6x` en Ready | OK |
 | `https://numination.app/` responde 200 | Responde 308 → `www.numination.app` (configuración de plataforma en Vercel) | BLOQUEO PARCIAL |
 | Chat carga sin pantalla infinita | Verificado en sesiones previas | OK |
 
@@ -1756,7 +1756,7 @@ Archivos creados: `docs/indexacion.md`, `docs/analitica.md`.
 
 | Despliegue | URL | Estado | Commit |
 |------------|-----|--------|--------|
-| dpl_3cQJcQjaTajFi9CdPYrf372bps8c | https://numinationchat-6qxmqy274-trivorensupport-7695s-projects.vercel.app | Ready | 4864308 |
+| dpl_GVk6cAUND4GA2Bqt1d5xUjLQQQ6x | https://numinationchat-nr9qu8den-trivorensupport-7695s-projects.vercel.app | Ready | ce02e90 |
 | Alias | https://www.numination.app | Activo | — |
 | Alias | https://numination.app | DNS no resuelve | Pendiente configuración Vercel |
 
@@ -1786,10 +1786,10 @@ Archivos creados: `docs/indexacion.md`, `docs/analitica.md`.
 ### 25.15 Referencia del commit (actualizada)
 
 - **Último commit en main (HEAD)**: `ed075dd` ("docs: agregar SEGURIDAD-PRUEBAS.md, docs de indexación, analítica, AEO y presencia externa")
-- **Despliegue de producción**: `dpl_3cQJcQjaTajFi9CdPYrf372bps8c` (Ready, commit `4864308`)
+- **Despliegue de producción**: `dpl_GVk6cAUND4GA2Bqt1d5xUjLQQQ6x` (Ready, commit `ce02e90`)
 - **URL del despliegue**: https://numinationchat-p574nnhtw-trivorensupport-7695s-projects.vercel.app
 - **Alias de producción**: https://www.numination.app
 - **URL de producción**: https://numination.app (DNS no resuelve, pendiente configuración de dominio en Vercel)
-- **Fecha y hora**: 15 de noviembre de 2026
+- **Fecha y hora**: 15 de noviembre de 2026, despliegue final `dpl_GVk6cAUND4GA2Bqt1d5xUjLQQQ6x`
 
 

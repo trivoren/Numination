@@ -77,6 +77,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.5,
     },
     {
+      url: `${BASE_URL}/novedades`,
+      lastModified: lastModifiedDeArchivo("novedades/page.tsx"),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
+      url: `${BASE_URL}/recursos`,
+      lastModified: lastModifiedDeArchivo("recursos/page.tsx"),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
+      url: `${BASE_URL}/prensa`,
+      lastModified: lastModifiedDeArchivo("prensa/page.tsx"),
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
+    {
       url: `${BASE_URL}/status`,
       lastModified: lastModifiedDeArchivo("status/page.tsx"),
       changeFrequency: "daily",

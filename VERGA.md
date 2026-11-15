@@ -1633,7 +1633,7 @@ Mejorar el SEO técnico y de contenido al máximo dentro de las reglas del proye
 
 | Condición | Resultado | Estado |
 |-----------|-----------|--------|
-| Producción = HEAD de main | main `6f9e28c`, despliegue `dpl_AZmh23qD4wvheSyfaCwWgyNFes1S` en Ready | OK |
+| Producción = HEAD de main | main `82724d8`, despliegue `dpl_8AZVNWEjQHiqdFcwZ4JMLryuMeFT` en Ready | OK |
 | `https://numination.app/` responde 200 | Responde 308 → `www.numination.app` (configuración de plataforma en Vercel) | BLOQUEO PARCIAL |
 | Chat carga sin pantalla infinita | Verificado en sesiones previas | OK |
 
@@ -1659,7 +1659,7 @@ Mejorar el SEO técnico y de contenido al máximo dentro de las reglas del proye
 | Comando package.json | `npm run seo:audit` | OK |
 | Páginas auditadas (antes) | 8 | OK |
 | Errores críticos (antes) | 5 — "github.com en página pública" | RESUELTO |
-| Páginas auditadas (después) | 21 | OK |
+| Páginas auditadas (después) | 22 | OK |
 | Errores críticos (después) | 0 | OK |
 | Títulos duplicados | 0 | OK |
 | Descripciones duplicadas | 0 | OK |
@@ -1691,6 +1691,7 @@ Mejorar el SEO técnico y de contenido al máximo dentro de las reglas del proye
 | /creditos | Sí | Sí | Sí | Sí | Sí |
 | /api-documentacion | Sí | Sí | Sí | Sí | Sí |
 | /sobre-nosotros | Sí | Sí | Sí | Sí | Sí |
+| /conectores | Sí | Sí | Sí | Sí | Sí |
 | /auth/login, /chat, /coder | — | — | — | — | No (noindex) |
 | /plans | Redirige a /chat | — | — | — | No (quitado del sitemap) |
 
@@ -1713,6 +1714,7 @@ Páginas nuevas creadas:
 - `/creditos` — sistema de créditos con costo por acción y plan gratuito
 - `/api-documentacion` — referencia técnica de endpoints, autenticación y límites
 - `/sobre-nosotros` — información sobre la empresa, aclaración de marca y contacto
+- `/conectores` — catálogo de conectores OAuth (Google Workspace, Microsoft 365, GitHub, Notion, Figma, Vercel, Supabase, Linear)
 
 Datos estructurados (JSON-LD) presentes en:
 - `/` — Organization, WebSite, SoftwareApplication, Brand
@@ -1776,7 +1778,7 @@ Archivos creados: `docs/indexacion.md`, `docs/analitica.md`.
 
 | Despliegue | URL | Estado | Commit |
 |------------|-----|--------|--------|
-| dpl_AZmh23qD4wvheSyfaCwWgyNFes1S | https://numinationchat-ezjzgs0qc-trivorensupport-7695s-projects.vercel.app | Ready | 6f9e28c |
+| dpl_8AZVNWEjQHiqdFcwZ4JMLryuMeFT | https://numinationchat-o00nvbjup-trivorensupport-7695s-projects.vercel.app | Ready | 82724d8 |
 | Alias | https://www.numination.app | Activo | — |
 | Alias | https://numination.app | DNS no resuelve | Pendiente configuración Vercel |
 
@@ -1804,10 +1806,10 @@ Archivos creados: `docs/indexacion.md`, `docs/analitica.md`.
 
 ### 25.15 Referencia del commit (actualizada)
 
-- **Último commit en main (HEAD)**: `6f9e28c` ("docs: actualizar VERGA.md y CAMBIOS.md con 21 páginas auditadas y despliegue fdf9da2")
-- **Despliegue de producción**: `dpl_AZmh23qD4wvheSyfaCwWgyNFes1S` (Ready, commit `6f9e28c`)
-- **URL del despliegue**: https://numinationchat-ezjzgs0qc-trivorensupport-7695s-projects.vercel.app
+- **Último commit en main (HEAD)**: `82724d8` ("feat: SEO - página de conectores OAuth; sitemap y llms expandidos")
+- **Despliegue de producción**: `dpl_8AZVNWEjQHiqdFcwZ4JMLryuMeFT` (Ready, commit `82724d8`)
+- **URL del despliegue**: https://numinationchat-o00nvbjup-trivorensupport-7695s-projects.vercel.app
 - **Alias de producción**: https://www.numination.app
 - **URL de producción**: https://numination.app (DNS no resuelve, pendiente configuración de dominio en Vercel)
-- **Fecha y hora**: 15 de noviembre de 2026, despliegue final `dpl_AZmh23qD4wvheSyfaCwWgyNFes1S`
+- **Fecha y hora**: 15 de noviembre de 2026, despliegue final `dpl_8AZVNWEjQHiqdFcwZ4JMLryuMeFT`
 

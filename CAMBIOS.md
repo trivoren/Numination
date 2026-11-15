@@ -177,7 +177,7 @@ Resultados:
 
 ### Resumen (máximo 15 líneas)
 
-Se configuró el dominio canónico (`numination.app`), se eliminaron enlaces a GitHub de páginas públicas, se corrigieron canonicales y H1, se reescribió la landing con contenido citable y tabla comparativa honesta, se crearon las páginas `/novedades`, `/recursos`, `/prensa`, `/glosario`, `/preguntas-frecuentes`, `/guias/uso-chat`, `/guias/coder`, `/casos-uso`, `/estudiantes` y `/generadoras-imagen`, se actualizaron `sitemap.ts`, `llms.txt` y `llms-full.txt`, y se creó el script de auditoría SEO (`scripts/seo-audit.mjs`). Todos los valores pendientes de usuario (Search Console, GA4, nombre legal, perfiles, correo) quedan en `null` en `lib/sitio.ts`.
+Se configuró el dominio canónico (`numination.app`), se eliminaron enlaces a GitHub de páginas públicas, se corrigieron canonicales y H1, se reescribió la landing con contenido citable y tabla comparativa honesta, se crearon las páginas `/novedades`, `/recursos`, `/prensa`, `/glosario`, `/preguntas-frecuentes`, `/guias/uso-chat`, `/guias/coder`, `/casos-uso`, `/estudiantes`, `/generadoras-imagen`, `/creditos`, `/api-documentacion`, `/sobre-nosotros` y `/conectores`, se actualizaron `sitemap.ts`, `llms.txt` y `llms-full.txt`, y se creó el script de auditoría SEO (`scripts/seo-audit.mjs`). Todos los valores pendientes de usuario (Search Console, GA4, nombre legal, perfiles, correo) quedan en `null` en `lib/sitio.ts`.
 
 ### Auditoría inicial (Fase 0)
 
@@ -186,7 +186,7 @@ Se configuró el dominio canónico (`numination.app`), se eliminaron enlaces a G
 - Páginas auditadas (antes): 8
 - Errores críticos (antes): 5 — todos "github.com en página pública" en 5 páginas
 - Tres problemas más frecuentes (antes): github.com en página pública (5)
-- Páginas auditadas (después): 18
+- Páginas auditadas (después): 22
 - Errores críticos (después): 0
 - Títulos duplicados: 0
 - Descripciones duplicadas: 0
@@ -233,12 +233,15 @@ Se configuró el dominio canónico (`numination.app`), se eliminaron enlaces a G
 | Crear /sobre-nosotros | app/sobre-nosotros/page.tsx | fdf9da2 | COMPLETADO |
 | URLs llms.txt y llms-full.txt con nuevas páginas | public/llms.txt, public/llms-full.txt | fdf9da2 | COMPLETADO |
 | Expandir sitemap con créditos, API documentación y sobre nosotros | app/sitemap.ts | fdf9da2 | COMPLETADO |
+| Crear /conectores | app/conectores/page.tsx | 82724d8 | COMPLETADO |
+| URLs llms.txt y llms-full.txt con conectores | public/llms.txt, public/llms-full.txt | 82724d8 | COMPLETADO |
+| Expandir sitemap con conectores | app/sitemap.ts | 82724d8 | COMPLETADO |
 
 ### Documentación creada
 
 | Archivo | Contenido | Estado |
 |---------|-----------|--------|
-| docs/seo-auditoria.json | Resultado de auditoría automatizada (18 páginas, 0 errores) | CREADO |
+| docs/seo-auditoria.json | Resultado de auditoría automatizada (22 páginas, 0 errores) | CREADO |
 | docs/indexacion.md | Pasos para Search Console y Bing | CREADO |
 | docs/analitica.md | Configuración GA4 y eventos | CREADO |
 | docs/aeo-muestra.md | 20 preguntas para seguimiento AEO | CREADO |
@@ -255,6 +258,7 @@ Se configuró el dominio canónico (`numination.app`), se eliminaron enlaces a G
 | 64fafc5 | feat: SEO masivo - landing con contenido citable, guías de uso, glosario, preguntas frecuentes, llms actualizados y sitemap expandido |
 | 74ae6ab | feat: SEO - páginas casos de uso, estudiantes y generadoras de imágenes; sitemap y llms expandidos |
 | fdf9da2 | feat: SEO - páginas créditos, API documentación y sobre nosotros; sitemap y llms expandidos |
+| 82724d8 | feat: SEO - página de conectores OAuth; sitemap y llms expandidos |
 
 ### Decisiones pendientes (SEO/GEO/AEO)
 

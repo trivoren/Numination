@@ -186,7 +186,7 @@ Se configuró el dominio canónico (`numination.app`), se eliminaron enlaces a G
 - Páginas auditadas (antes): 8
 - Errores críticos (antes): 5 — todos "github.com en página pública" en 5 páginas
 - Tres problemas más frecuentes (antes): github.com en página pública (5)
-- Páginas auditadas (después): 26
+- Páginas auditadas (después): 30
 - Errores críticos (después): 0
 - Títulos duplicados: 0
 - Descripciones duplicadas: 0
@@ -242,6 +242,12 @@ Se configuró el dominio canónico (`numination.app`), se eliminaron enlaces a G
 | Crear /guias/estudio-con-ia | app/guias/estudio-con-ia/page.tsx | a88100d | COMPLETADO |
 | URLs llms.txt y llms-full.txt con nuevas páginas | public/llms.txt, public/llms-full.txt | a88100d | COMPLETADO |
 | Expandir sitemap con documentación y guías | app/sitemap.ts | a88100d | COMPLETADO |
+| Crear /guias/reportar-bugs | app/guias/reportar-bugs/page.tsx | fb2d3fa | COMPLETADO |
+| Crear /guias/privacidad-datos | app/guias/privacidad-datos/page.tsx | fb2d3fa | COMPLETADO |
+| Crear /guias/recargar-creditos | app/guias/recargar-creditos/page.tsx | fb2d3fa | COMPLETADO |
+| Crear /guias/integrar-conectores | app/guias/integrar-conectores/page.tsx | fb2d3fa | COMPLETADO |
+| URLs llms.txt y llms-full.txt con nuevas páginas | public/llms.txt, public/llms-full.txt | fb2d3fa | COMPLETADO |
+| Expandir sitemap con guías adicionales | app/sitemap.ts | fb2d3fa | COMPLETADO |
 
 ### Documentación creada
 
@@ -265,6 +271,7 @@ Se configuró el dominio canónico (`numination.app`), se eliminaron enlaces a G
 | 74ae6ab | feat: SEO - páginas casos de uso, estudiantes y generadoras de imágenes; sitemap y llms expandidos |
 | fdf9da2 | feat: SEO - páginas créditos, API documentación y sobre nosotros; sitemap y llms expandidos |
 | 82724d8 | feat: SEO - página de conectores OAuth; sitemap y llms expandidos |
+| fb2d3fa | feat: SEO - guías de reportar bugs, privacidad, recarga de créditos e integrar conectores; sitemap y llms expandidos |
 | a88100d | feat: SEO - páginas de autenticación, coder, guías de debug y estudio con IA; sitemap y llms expandidos |
 
 ### Decisiones pendientes (SEO/GEO/AEO)

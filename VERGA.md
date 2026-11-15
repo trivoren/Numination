@@ -1633,7 +1633,7 @@ Mejorar el SEO técnico y de contenido al máximo dentro de las reglas del proye
 
 | Condición | Resultado | Estado |
 |-----------|-----------|--------|
-| Producción = HEAD de main | main `355e19f`, despliegue `dpl_CLCgtfM851icbHujBQuwT5ZUj17A` en Ready | OK |
+| Producción = HEAD de main | main `fb2d3fa`, despliegue `dpl_FEwND6Px27F9eXJBgHETcHAmUq3P` en Ready | OK |
 | `https://numination.app/` responde 200 | Responde 308 → `www.numination.app` (configuración de plataforma en Vercel) | BLOQUEO PARCIAL |
 | Chat carga sin pantalla infinita | Verificado en sesiones previas | OK |
 
@@ -1659,7 +1659,7 @@ Mejorar el SEO técnico y de contenido al máximo dentro de las reglas del proye
 | Comando package.json | `npm run seo:audit` | OK |
 | Páginas auditadas (antes) | 8 | OK |
 | Errores críticos (antes) | 5 — "github.com en página pública" | RESUELTO |
-| Páginas auditadas (después) | 26 | OK |
+| Páginas auditadas (después) | 30 | OK |
 | Errores críticos (después) | 0 | OK |
 | Títulos duplicados | 0 | OK |
 | Descripciones duplicadas | 0 | OK |
@@ -1696,6 +1696,10 @@ Mejorar el SEO técnico y de contenido al máximo dentro de las reglas del proye
 | /documentacion/coder | Sí | Sí | Sí | Sí | Sí |
 | /guias/debug | Sí | Sí | Sí | Sí | Sí |
 | /guias/estudio-con-ia | Sí | Sí | Sí | Sí | Sí |
+| /guias/reportar-bugs | Sí | Sí | Sí | Sí | Sí |
+| /guias/privacidad-datos | Sí | Sí | Sí | Sí | Sí |
+| /guias/recargar-creditos | Sí | Sí | Sí | Sí | Sí |
+| /guias/integrar-conectores | Sí | Sí | Sí | Sí | Sí |
 | /auth/login, /chat, /coder | — | — | — | — | No (noindex) |
 | /plans | Redirige a /chat | — | — | — | No (quitado del sitemap) |
 
@@ -1723,6 +1727,10 @@ Páginas nuevas creadas:
 - `/documentacion/coder` — cómo usar Coder IA: crear proyectos, editar archivos, terminal integrada
 - `/guias/debug` — cómo depurar código con Numination: chat, editor y terminal
 - `/guias/estudio-con-ia` — cómo los estudiantes pueden usar Numination para estudiar
+- `/guias/reportar-bugs` — cómo reportar errores y fallos en Numination
+- `/guias/privacidad-datos` — cómo Numination protege los datos del usuario
+- `/guias/recargar-creditos` — cómo recargar créditos en Numination
+- `/guias/integrar-conectores` — cómo conectar servicios externos con OAuth
 
 Datos estructurados (JSON-LD) presentes en:
 - `/` — Organization, WebSite, SoftwareApplication, Brand
@@ -1786,7 +1794,7 @@ Archivos creados: `docs/indexacion.md`, `docs/analitica.md`.
 
 | Despliegue | URL | Estado | Commit |
 |------------|-----|--------|--------|
-| dpl_CLCgtfM851icbHujBQuwT5ZUj17A | https://numinationchat-ctv0od869-trivorensupport-7695s-projects.vercel.app | Ready | 355e19f |
+| dpl_FEwND6Px27F9eXJBgHETcHAmUq3P | https://numinationchat-cs85eg6ay-trivorensupport-7695s-projects.vercel.app | Ready | fb2d3fa |
 | Alias | https://www.numination.app | Activo | — |
 | Alias | https://numination.app | DNS no resuelve | Pendiente configuración Vercel |
 
@@ -1814,10 +1822,10 @@ Archivos creados: `docs/indexacion.md`, `docs/analitica.md`.
 
 ### 25.15 Referencia del commit (actualizada)
 
-- **Último commit en main (HEAD)**: `355e19f` ("docs: actualizar VERGA.md y CAMBIOS.md con 26 páginas auditadas y despliegue a88100d")
-- **Despliegue de producción**: `dpl_CLCgtfM851icbHujBQuwT5ZUj17A` (Ready, commit `355e19f`)
-- **URL del despliegue**: https://numinationchat-ctv0od869-trivorensupport-7695s-projects.vercel.app
+- **Último commit en main (HEAD)**: `fb2d3fa` ("feat: SEO - guías de reportar bugs, privacidad, recarga de créditos e integrar conectores; sitemap y llms expandidos")
+- **Despliegue de producción**: `dpl_FEwND6Px27F9eXJBgHETcHAmUq3P` (Ready, commit `fb2d3fa`)
+- **URL del despliegue**: https://numinationchat-cs85eg6ay-trivorensupport-7695s-projects.vercel.app
 - **Alias de producción**: https://www.numination.app
 - **URL de producción**: https://numination.app (DNS no resuelve, pendiente configuración de dominio en Vercel)
-- **Fecha y hora**: 15 de noviembre de 2026, despliegue final `dpl_CLCgtfM851icbHujBQuwT5ZUj17A`
+- **Fecha y hora**: 15 de noviembre de 2026, despliegue final `dpl_FEwND6Px27F9eXJBgHETcHAmUq3P`
 

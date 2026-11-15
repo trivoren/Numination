@@ -1633,7 +1633,7 @@ Mejorar el SEO técnico y de contenido al máximo dentro de las reglas del proye
 
 | Condición | Resultado | Estado |
 |-----------|-----------|--------|
-| Producción = HEAD de main | main `da52f3b`, despliegue `dpl_DRko4mfXmq9njzfmMRLfJSdCT96C` en Ready | OK |
+| Producción = HEAD de main | main `fdf9da2`, despliegue `dpl_AJuXbpfKC37eGXCh1S4jB4CsKSub` en Ready | OK |
 | `https://numination.app/` responde 200 | Responde 308 → `www.numination.app` (configuración de plataforma en Vercel) | BLOQUEO PARCIAL |
 | Chat carga sin pantalla infinita | Verificado en sesiones previas | OK |
 
@@ -1659,7 +1659,7 @@ Mejorar el SEO técnico y de contenido al máximo dentro de las reglas del proye
 | Comando package.json | `npm run seo:audit` | OK |
 | Páginas auditadas (antes) | 8 | OK |
 | Errores críticos (antes) | 5 — "github.com en página pública" | RESUELTO |
-| Páginas auditadas (después) | 18 | OK |
+| Páginas auditadas (después) | 21 | OK |
 | Errores críticos (después) | 0 | OK |
 | Títulos duplicados | 0 | OK |
 | Descripciones duplicadas | 0 | OK |
@@ -1688,6 +1688,9 @@ Mejorar el SEO técnico y de contenido al máximo dentro de las reglas del proye
 | /casos-uso | Sí | Sí | Sí | Sí | Sí |
 | /estudiantes | Sí | Sí | Sí | Sí | Sí |
 | /generadoras-imagen | Sí | Sí | Sí | Sí | Sí |
+| /creditos | Sí | Sí | Sí | Sí | Sí |
+| /api-documentacion | Sí | Sí | Sí | Sí | Sí |
+| /sobre-nosotros | Sí | Sí | Sí | Sí | Sí |
 | /auth/login, /chat, /coder | — | — | — | — | No (noindex) |
 | /plans | Redirige a /chat | — | — | — | No (quitado del sitemap) |
 
@@ -1707,9 +1710,9 @@ Páginas nuevas creadas:
 - `/preguntas-frecuentes` — 13 preguntas con respuestas verificadas y fecha de verificación, con JSON-LD FAQPage
 - `/guias/uso-chat` — guía paso a paso del chat con tabla de créditos y preguntas frecuentes
 - `/guias/coder` — guía paso a paso de Coder IA con creación de proyectos, editor, terminal y autocompletado
-- `/casos-uso` — 4 casos de uso reales con herramientas involucradas
-- `/estudiantes` — guía para estudiantes con pasos de inicio y tabla de créditos
-- `/generadoras-imagen` — comparativa de generadoras de imágenes con IA con criterios explícitos
+- `/creditos` — sistema de créditos con costo por acción y plan gratuito
+- `/api-documentacion` — referencia técnica de endpoints, autenticación y límites
+- `/sobre-nosotros` — información sobre la empresa, aclaración de marca y contacto
 
 Datos estructurados (JSON-LD) presentes en:
 - `/` — Organization, WebSite, SoftwareApplication, Brand
@@ -1773,7 +1776,7 @@ Archivos creados: `docs/indexacion.md`, `docs/analitica.md`.
 
 | Despliegue | URL | Estado | Commit |
 |------------|-----|--------|--------|
-| dpl_DRko4mfXmq9njzfmMRLfJSdCT96C | https://numinationchat-1i8tj8k5i-trivorensupport-7695s-projects.vercel.app | Ready | da52f3b |
+| dpl_AJuXbpfKC37eGXCh1S4jB4CsKSub | https://numinationchat-ecqxdah1y-trivorensupport-7695s-projects.vercel.app | Ready | fdf9da2 |
 | Alias | https://www.numination.app | Activo | — |
 | Alias | https://numination.app | DNS no resuelve | Pendiente configuración Vercel |
 
@@ -1801,10 +1804,10 @@ Archivos creados: `docs/indexacion.md`, `docs/analitica.md`.
 
 ### 25.15 Referencia del commit (actualizada)
 
-- **Último commit en main (HEAD)**: `da52f3b` ("docs: actualizar VERGA.md y CAMBIOS.md con sesión SEO expandido, 18 páginas auditadas y 0 errores críticos")
-- **Despliegue de producción**: `dpl_DRko4mfXmq9njzfmMRLfJSdCT96C` (Ready, commit `da52f3b`)
-- **URL del despliegue**: https://numinationchat-1i8tj8k5i-trivorensupport-7695s-projects.vercel.app
+- **Último commit en main (HEAD)**: `fdf9da2` ("feat: SEO - páginas créditos, API documentación y sobre nosotros; sitemap y llms expandidos")
+- **Despliegue de producción**: `dpl_AJuXbpfKC37eGXCh1S4jB4CsKSub` (Ready, commit `fdf9da2`)
+- **URL del despliegue**: https://numinationchat-ecqxdah1y-trivorensupport-7695s-projects.vercel.app
 - **Alias de producción**: https://www.numination.app
 - **URL de producción**: https://numination.app (DNS no resuelve, pendiente configuración de dominio en Vercel)
-- **Fecha y hora**: 15 de noviembre de 2026, despliegue final `dpl_DRko4mfXmq9njzfmMRLfJSdCT96C`
+- **Fecha y hora**: 15 de noviembre de 2026, despliegue final `dpl_AJuXbpfKC37eGXCh1S4jB4CsKSub`
 

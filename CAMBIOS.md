@@ -228,6 +228,11 @@ Se configuró el dominio canónico (`numination.app`), se eliminaron enlaces a G
 | Crear /generadoras-imagen | app/generadoras-imagen/page.tsx | 74ae6ab | COMPLETADO |
 | URLs llms.txt y llms-full.txt con nuevas páginas | public/llms.txt, public/llms-full.txt | 74ae6ab | COMPLETADO |
 | Expandir sitemap con casos de uso, estudiantes y generadoras de imagen | app/sitemap.ts | 74ae6ab | COMPLETADO |
+| Crear /creditos | app/creditos/page.tsx | fdf9da2 | COMPLETADO |
+| Crear /api-documentacion | app/api-documentacion/page.tsx | fdf9da2 | COMPLETADO |
+| Crear /sobre-nosotros | app/sobre-nosotros/page.tsx | fdf9da2 | COMPLETADO |
+| URLs llms.txt y llms-full.txt con nuevas páginas | public/llms.txt, public/llms-full.txt | fdf9da2 | COMPLETADO |
+| Expandir sitemap con créditos, API documentación y sobre nosotros | app/sitemap.ts | fdf9da2 | COMPLETADO |
 
 ### Documentación creada
 
@@ -249,6 +254,7 @@ Se configuró el dominio canónico (`numination.app`), se eliminaron enlaces a G
 | ed075dd | docs: agregar SEGURIDAD-PRUEBAS.md, docs de indexación, analítica, AEO y presencia externa |
 | 64fafc5 | feat: SEO masivo - landing con contenido citable, guías de uso, glosario, preguntas frecuentes, llms actualizados y sitemap expandido |
 | 74ae6ab | feat: SEO - páginas casos de uso, estudiantes y generadoras de imágenes; sitemap y llms expandidos |
+| fdf9da2 | feat: SEO - páginas créditos, API documentación y sobre nosotros; sitemap y llms expandidos |
 
 ### Decisiones pendientes (SEO/GEO/AEO)
 

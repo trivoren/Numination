@@ -24,7 +24,8 @@
     "audit:coder": "node scripts/_audit-wiring.mjs",
     "test:unit": "node --test \"tests/*.test.js\"",
     "test:watch": "node --test --watch \"tests/*.test.js\"",
-    "indexnow": "node scripts/indexnow.js"
+    "indexnow": "node scripts/indexnow.js",
+    "seo:audit": "node scripts/seo-audit.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.31.0",

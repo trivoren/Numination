@@ -28,9 +28,7 @@ export function DownloadButton({ className = "" }: { className?: string }) {
     };
   }, []);
 
-  const href =
-    info?.download_url ??
-    "https://github.com/kraqinc/Numination/releases/latest";
+  const href = info?.download_url ?? "/chat";
 
   return (
     <a

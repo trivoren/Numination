@@ -69,9 +69,8 @@ export default function QueEsNuminationPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdFaq).replace(/</g, "\\u003c") }}
       />
-      <h1 className="sr-only">{PAGE_TITLE}</h1>
+      <h1 className="text-3xl font-bold mb-8">{PAGE_TITLE}</h1>
       <section className="max-w-4xl mx-auto px-4 py-12">
-        <h2 className="text-3xl font-bold mb-8">{PAGE_TITLE}</h2>
         <p className="text-lg mb-8">{PAGE_DESCRIPTION}</p>
 
         <section className="mb-12">

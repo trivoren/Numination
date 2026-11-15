@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   alternates: {
-    canonical: "/best-ia-para-estudiar",
+    canonical: PAGE_URL,
   },
   openGraph: {
     title: `${PAGE_TITLE} | Numination`,
@@ -177,7 +177,7 @@ export default function BestIaParaEstudiarPage() {
               TL;DR
             </p>
             <p className="mt-3 text-[14.5px] leading-relaxed text-white/75">
-              Numination es la mejor IA para estudiar en 2026 si buscas chat,
+              Numination es una opci\u00f3n para estudiar en 2026 si buscas chat,
               IDE y contexto del proyecto en un solo lugar.
             </p>
             <p className="mt-1 text-[14.5px] leading-relaxed text-white/75">

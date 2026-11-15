@@ -2,7 +2,6 @@ import Link from "next/link";
 import Image from "next/image";
 
 const LOGIN_URL = "/auth/login";
-const GITHUB_URL = "https://github.com/kraqinc/Numination";
 
 export function Footer() {
   return (
@@ -97,16 +96,6 @@ export function Footer() {
                   className="text-[13.5px] text-white/60 transition-colors hover:text-white"
                 >
                   Numination vs ChatGPT
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={GITHUB_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[13.5px] text-white/60 transition-colors hover:text-white"
-                >
-                  GitHub
                 </Link>
               </li>
               <li>

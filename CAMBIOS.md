@@ -118,7 +118,7 @@ Todas las rutas críticas responden correctamente.
 | 6dc9d25 | fix: redirecciones 308 de subdominios a rutas de numination.app | trivoren <trivorensupport@gmail.com> |
 | 6f53cbd | fix: quitar emoji de alerta en chat.html (regla sin emojis en produccion) | trivoren <trivorensupport@gmail.com> |
 
-## 10. Verificación de producción (despliegue dpl_DmSE1DcuSqMCsRJuNBQJww2LVvD2)
+## 10. Verificación de producción (despliegue dpl_677nbzBLpYuP6RKBXXjfhyNzHa5E)
 
 | URL | Código | Nota |
 |-----|--------|------|

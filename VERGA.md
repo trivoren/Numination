@@ -1596,8 +1596,8 @@ El commit en producción `0e6139f` usa el autor `trivoren <trivorensupport@gmail
 
 - **Último commit en main (HEAD)**: 6f53cbd ("fix: quitar emoji de alerta en chat.html (regla sin emojis en produccion)") [VERIFICADO]
 - **Proyecto de Vercel**: numination.chat (prj_dY7n1bQKdVzGT9vNNA1F9UVWwLQa) [VERIFICADO]
-- **Despliegue de producción**: dpl_DmSE1DcuSqMCsRJuNBQJww2LVvD2 (Ready, commit 6f53cbd) [VERIFICADO]
-- **URL del despliegue**: https://numinationchat-h4069ks76-trivorensupport-7695s-projects.vercel.app [VERIFICADO]
+- **Despliegue de producción**: dpl_677nbzBLpYuP6RKBXXjfhyNzHa5E (Ready, commit 406f03e) [VERIFICADO]
+- **URL del despliegue**: https://numinationchat-m0t05hd80-trivorensupport-7695s-projects.vercel.app [VERIFICADO]
 - **Alias de producción**: https://www.numination.app [VERIFICADO]
 - **URL de producción**: https://numination.app (alias en Vercel, DNS no resuelve desde esta sesión — pendiente de configuración de dominio/registrador) [VERIFICADO]
 - **URL del chat**: https://www.numination.app/chat [VERIFICADO]

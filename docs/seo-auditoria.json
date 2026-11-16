@@ -1,7 +1,7 @@
 {
-  "fecha": "2026-11-15T18:50:48.366Z",
+  "fecha": "2026-11-16T14:56:26.511Z",
   "origen": "https://www.numination.app",
-  "urlsAudited": 11,
+  "urlsAudited": 30,
   "erroresCriticosTotales": 0,
   "titulosDuplicados": [],
   "descripcionesDuplicadas": [],
@@ -15,10 +15,10 @@
         "https://www.numination.app/"
       ],
       "saltosRedirect": 1,
-      "titulo": "La IA para quienes resuelven problemas | Numination",
-      "longitudTitulo": 51,
-      "descripcion": "Convierte preguntas, ideas y problemas en software que funciona. Numination reúne chat, código y contexto real en un solo workspace con IA. Empieza gratis.",
-      "longitudDescripcion": 155,
+      "titulo": "Numination: workspace de IA para desarrollar software",
+      "longitudTitulo": 53,
+      "descripcion": "Numination es un workspace de desarrollo con inteligencia artificial que reúne chat, código y contexto de proyecto en un solo entorno. Chat IA con Numi-OT.01, Coder IA integrado y sistema de créditos. Empieza gratis.",
+      "longitudDescripcion": 216,
       "canonical": "https://numination.app",
       "canonicales": [
         "https://numination.app"
@@ -33,7 +33,9 @@
       "enlacesInternos": 11,
       "enlacesRotos": 0,
       "erroresCriticos": [],
-      "advertencias": []
+      "advertencias": [
+        "descripción 216 caracteres (rango 120-160)"
+      ]
     },
     {
       "url": "https://numination.app/que-es-numination",
@@ -144,7 +146,7 @@
       "jsonLdBloques": 1,
       "tieneGithub": false,
       "emojis": 0,
-      "enlacesInternos": 25,
+      "enlacesInternos": 29,
       "enlacesRotos": 0,
       "erroresCriticos": [],
       "advertencias": [
@@ -298,6 +300,552 @@
       "advertencias": [
         "descripción 175 caracteres (rango 120-160)"
       ]
+    },
+    {
+      "url": "https://numination.app/glosario",
+      "httpFinal": 200,
+      "redirectChain": [
+        "https://numination.app/glosario",
+        "https://www.numination.app/glosario"
+      ],
+      "saltosRedirect": 1,
+      "titulo": "Glosario de términos de Numination | Numination",
+      "longitudTitulo": 47,
+      "descripcion": "Definiciones de los términos clave de Numination: Numi-OT.01, Coder IA, workspace, créditos, contexto de proyecto y más. Glosario para usuarios y desarrolladores.",
+      "longitudDescripcion": 162,
+      "canonical": "https://numination.app/glosario",
+      "canonicales": [
+        "https://numination.app/glosario"
+      ],
+      "lang": "es",
+      "h1Count": 1,
+      "imagenesSinAlt": [],
+      "jsonLdValido": true,
+      "jsonLdBloques": 1,
+      "tieneGithub": false,
+      "emojis": 0,
+      "enlacesInternos": 0,
+      "enlacesRotos": 0,
+      "erroresCriticos": [],
+      "advertencias": [
+        "descripción 162 caracteres (rango 120-160)"
+      ]
+    },
+    {
+      "url": "https://numination.app/preguntas-frecuentes",
+      "httpFinal": 200,
+      "redirectChain": [
+        "https://numination.app/preguntas-frecuentes",
+        "https://www.numination.app/preguntas-frecuentes"
+      ],
+      "saltosRedirect": 1,
+      "titulo": "Preguntas frecuentes sobre Numination | Numination",
+      "longitudTitulo": 50,
+      "descripcion": "Respuestas a las preguntas más comunes sobre Numination: qué es, para quién es, precios, créditos, Coder IA, privacidad y relación con otras herramientas de IA.",
+      "longitudDescripcion": 160,
+      "canonical": "https://numination.app/preguntas-frecuentes",
+      "canonicales": [
+        "https://numination.app/preguntas-frecuentes"
+      ],
+      "lang": "es",
+      "h1Count": 1,
+      "imagenesSinAlt": [],
+      "jsonLdValido": true,
+      "jsonLdBloques": 2,
+      "tieneGithub": false,
+      "emojis": 0,
+      "enlacesInternos": 0,
+      "enlacesRotos": 0,
+      "erroresCriticos": [],
+      "advertencias": []
+    },
+    {
+      "url": "https://numination.app/guias/uso-chat",
+      "httpFinal": 200,
+      "redirectChain": [
+        "https://numination.app/guias/uso-chat",
+        "https://www.numination.app/guias/uso-chat"
+      ],
+      "saltosRedirect": 1,
+      "titulo": "Guía de uso del chat de Numination | Numination",
+      "longitudTitulo": 47,
+      "descripcion": "Aprende a usar el chat de Numination: cómo iniciar una conversación, enviar mensajes, gestionar sesiones y entender el consumo de créditos. Guía paso a paso para nuevos usuarios.",
+      "longitudDescripcion": 178,
+      "canonical": "https://numination.app/guias/uso-chat",
+      "canonicales": [
+        "https://numination.app/guias/uso-chat"
+      ],
+      "lang": "es",
+      "h1Count": 1,
+      "imagenesSinAlt": [],
+      "jsonLdValido": true,
+      "jsonLdBloques": 1,
+      "tieneGithub": false,
+      "emojis": 0,
+      "enlacesInternos": 1,
+      "enlacesRotos": 0,
+      "erroresCriticos": [],
+      "advertencias": [
+        "descripción 178 caracteres (rango 120-160)"
+      ]
+    },
+    {
+      "url": "https://numination.app/guias/coder",
+      "httpFinal": 200,
+      "redirectChain": [
+        "https://numination.app/guias/coder",
+        "https://www.numination.app/guias/coder"
+      ],
+      "saltosRedirect": 1,
+      "titulo": "Guía de uso de Coder IA de Numination | Numination",
+      "longitudTitulo": 50,
+      "descripcion": "Aprende a usar Coder IA, el IDE web integrado de Numination con terminal, file tree y autocompletado inteligente. Guía paso a paso para programar en un solo entorno.",
+      "longitudDescripcion": 165,
+      "canonical": "https://numination.app/guias/coder",
+      "canonicales": [
+        "https://numination.app/guias/coder"
+      ],
+      "lang": "es",
+      "h1Count": 1,
+      "imagenesSinAlt": [],
+      "jsonLdValido": true,
+      "jsonLdBloques": 1,
+      "tieneGithub": false,
+      "emojis": 0,
+      "enlacesInternos": 1,
+      "enlacesRotos": 0,
+      "erroresCriticos": [],
+      "advertencias": [
+        "descripción 165 caracteres (rango 120-160)"
+      ]
+    },
+    {
+      "url": "https://numination.app/casos-uso",
+      "httpFinal": 200,
+      "redirectChain": [
+        "https://numination.app/casos-uso",
+        "https://www.numination.app/casos-uso"
+      ],
+      "saltosRedirect": 1,
+      "titulo": "Casos de uso de Numination | Numination",
+      "longitudTitulo": 39,
+      "descripcion": "Ejemplos reales de cómo usar Numination: programar, estudiar, depurar código, generar imágenes y gestionar proyectos en un solo workspace de IA.",
+      "longitudDescripcion": 144,
+      "canonical": "https://numination.app/casos-uso",
+      "canonicales": [
+        "https://numination.app/casos-uso"
+      ],
+      "lang": "es",
+      "h1Count": 1,
+      "imagenesSinAlt": [],
+      "jsonLdValido": true,
+      "jsonLdBloques": 1,
+      "tieneGithub": false,
+      "emojis": 0,
+      "enlacesInternos": 2,
+      "enlacesRotos": 0,
+      "erroresCriticos": [],
+      "advertencias": []
+    },
+    {
+      "url": "https://numination.app/estudiantes",
+      "httpFinal": 200,
+      "redirectChain": [
+        "https://numination.app/estudiantes",
+        "https://www.numination.app/estudiantes"
+      ],
+      "saltosRedirect": 1,
+      "titulo": "Numination para estudiantes | Numination",
+      "longitudTitulo": 40,
+      "descripcion": "Cómo los estudiantes pueden usar Numination: chat con IA, Coder integrado para programar, sistema de créditos y contexto de proyecto en un solo entorno.",
+      "longitudDescripcion": 152,
+      "canonical": "https://numination.app/estudiantes",
+      "canonicales": [
+        "https://numination.app/estudiantes"
+      ],
+      "lang": "es",
+      "h1Count": 1,
+      "imagenesSinAlt": [],
+      "jsonLdValido": true,
+      "jsonLdBloques": 1,
+      "tieneGithub": false,
+      "emojis": 0,
+      "enlacesInternos": 1,
+      "enlacesRotos": 0,
+      "erroresCriticos": [],
+      "advertencias": []
+    },
+    {
+      "url": "https://numination.app/generadoras-imagen",
+      "httpFinal": 200,
+      "redirectChain": [
+        "https://numination.app/generadoras-imagen",
+        "https://www.numination.app/generadoras-imagen"
+      ],
+      "saltosRedirect": 1,
+      "titulo": "Generadoras de IA para imágenes en 2026 | Numination",
+      "longitudTitulo": 52,
+      "descripcion": "Comparativa de generadoras de imágenes con IA en 2026: criterios, precios aproximados y para qué sirve cada una. Contenido verificable y sin superlativos sin fundamento.",
+      "longitudDescripcion": 169,
+      "canonical": "https://numination.app/generadoras-imagen",
+      "canonicales": [
+        "https://numination.app/generadoras-imagen"
+      ],
+      "lang": "es",
+      "h1Count": 1,
+      "imagenesSinAlt": [],
+      "jsonLdValido": true,
+      "jsonLdBloques": 1,
+      "tieneGithub": false,
+      "emojis": 0,
+      "enlacesInternos": 1,
+      "enlacesRotos": 0,
+      "erroresCriticos": [],
+      "advertencias": [
+        "descripción 169 caracteres (rango 120-160)"
+      ]
+    },
+    {
+      "url": "https://numination.app/creditos",
+      "httpFinal": 200,
+      "redirectChain": [
+        "https://numination.app/creditos",
+        "https://www.numination.app/creditos"
+      ],
+      "saltosRedirect": 1,
+      "titulo": "Sistema de créditos de Numination | Numination",
+      "longitudTitulo": 46,
+      "descripcion": "Cómo funciona el sistema de créditos de Numination: cuánto cuesta cada acción, plan gratuito, recargas y cómo gestionar tu saldo.",
+      "longitudDescripcion": 129,
+      "canonical": "https://numination.app/creditos",
+      "canonicales": [
+        "https://numination.app/creditos"
+      ],
+      "lang": "es",
+      "h1Count": 1,
+      "imagenesSinAlt": [],
+      "jsonLdValido": true,
+      "jsonLdBloques": 1,
+      "tieneGithub": false,
+      "emojis": 0,
+      "enlacesInternos": 2,
+      "enlacesRotos": 0,
+      "erroresCriticos": [],
+      "advertencias": []
+    },
+    {
+      "url": "https://numination.app/api-documentacion",
+      "httpFinal": 200,
+      "redirectChain": [
+        "https://numination.app/api-documentacion",
+        "https://www.numination.app/api-documentacion"
+      ],
+      "saltosRedirect": 1,
+      "titulo": "Documentación de la API de Numination | Numination",
+      "longitudTitulo": 50,
+      "descripcion": "Referencia técnica de la API pública de Numination: endpoints, autenticación y ejemplos de uso para desarrolladores.",
+      "longitudDescripcion": 116,
+      "canonical": "https://numination.app/api-documentacion",
+      "canonicales": [
+        "https://numination.app/api-documentacion"
+      ],
+      "lang": "es",
+      "h1Count": 1,
+      "imagenesSinAlt": [],
+      "jsonLdValido": true,
+      "jsonLdBloques": 1,
+      "tieneGithub": false,
+      "emojis": 0,
+      "enlacesInternos": 2,
+      "enlacesRotos": 0,
+      "erroresCriticos": [],
+      "advertencias": [
+        "descripción 116 caracteres (rango 120-160)"
+      ]
+    },
+    {
+      "url": "https://numination.app/sobre-nosotros",
+      "httpFinal": 200,
+      "redirectChain": [
+        "https://numination.app/sobre-nosotros",
+        "https://www.numination.app/sobre-nosotros"
+      ],
+      "saltosRedirect": 1,
+      "titulo": "Sobre Numination AI | Numination",
+      "longitudTitulo": 32,
+      "descripcion": "Información sobre Numination AI: empresa de software de inteligencia artificial, workspace de desarrollo, equipo, aclaración de marca y datos verificables.",
+      "longitudDescripcion": 155,
+      "canonical": "https://numination.app/sobre-nosotros",
+      "canonicales": [
+        "https://numination.app/sobre-nosotros"
+      ],
+      "lang": "es",
+      "h1Count": 1,
+      "imagenesSinAlt": [],
+      "jsonLdValido": true,
+      "jsonLdBloques": 1,
+      "tieneGithub": false,
+      "emojis": 0,
+      "enlacesInternos": 0,
+      "enlacesRotos": 0,
+      "erroresCriticos": [],
+      "advertencias": []
+    },
+    {
+      "url": "https://numination.app/conectores",
+      "httpFinal": 200,
+      "redirectChain": [
+        "https://numination.app/conectores",
+        "https://www.numination.app/conectores"
+      ],
+      "saltosRedirect": 1,
+      "titulo": "Conectores de Numination | Numination",
+      "longitudTitulo": 37,
+      "descripcion": "Conectores OAuth disponibles en Numination: Google Workspace, Microsoft 365, GitHub, Notion, Figma, Vercel, Supabase y Linear. Los permisos y tokens se gestionan en el servidor.",
+      "longitudDescripcion": 177,
+      "canonical": "https://numination.app/conectores",
+      "canonicales": [
+        "https://numination.app/conectores"
+      ],
+      "lang": "es",
+      "h1Count": 1,
+      "imagenesSinAlt": [],
+      "jsonLdValido": true,
+      "jsonLdBloques": 1,
+      "tieneGithub": false,
+      "emojis": 0,
+      "enlacesInternos": 1,
+      "enlacesRotos": 0,
+      "erroresCriticos": [],
+      "advertencias": [
+        "descripción 177 caracteres (rango 120-160)"
+      ]
+    },
+    {
+      "url": "https://numination.app/documentacion/autenticacion",
+      "httpFinal": 200,
+      "redirectChain": [
+        "https://numination.app/documentacion/autenticacion",
+        "https://www.numination.app/documentacion/autenticacion"
+      ],
+      "saltosRedirect": 1,
+      "titulo": "Documentación de autenticación de Numination | Numination",
+      "longitudTitulo": 57,
+      "descripcion": "Cómo funciona el inicio de sesión en Numination: credenciales, OAuth con Google y GitHub, gestión de sesiones y recuperación de contraseña.",
+      "longitudDescripcion": 139,
+      "canonical": "https://numination.app/documentacion/autenticacion",
+      "canonicales": [
+        "https://numination.app/documentacion/autenticacion"
+      ],
+      "lang": "es",
+      "h1Count": 1,
+      "imagenesSinAlt": [],
+      "jsonLdValido": true,
+      "jsonLdBloques": 1,
+      "tieneGithub": false,
+      "emojis": 0,
+      "enlacesInternos": 1,
+      "enlacesRotos": 0,
+      "erroresCriticos": [],
+      "advertencias": []
+    },
+    {
+      "url": "https://numination.app/documentacion/coder",
+      "httpFinal": 200,
+      "redirectChain": [
+        "https://numination.app/documentacion/coder",
+        "https://www.numination.app/documentacion/coder"
+      ],
+      "saltosRedirect": 1,
+      "titulo": "Documentación de Coder IA de Numination | Numination",
+      "longitudTitulo": 52,
+      "descripcion": "Cómo usar Coder IA, el IDE web integrado de Numination: crear proyectos, editar archivos, usar la terminal y el autocompletado inteligente.",
+      "longitudDescripcion": 139,
+      "canonical": "https://numination.app/documentacion/coder",
+      "canonicales": [
+        "https://numination.app/documentacion/coder"
+      ],
+      "lang": "es",
+      "h1Count": 1,
+      "imagenesSinAlt": [],
+      "jsonLdValido": true,
+      "jsonLdBloques": 1,
+      "tieneGithub": false,
+      "emojis": 0,
+      "enlacesInternos": 2,
+      "enlacesRotos": 0,
+      "erroresCriticos": [],
+      "advertencias": []
+    },
+    {
+      "url": "https://numination.app/guias/debug",
+      "httpFinal": 200,
+      "redirectChain": [
+        "https://numination.app/guias/debug",
+        "https://www.numination.app/guias/debug"
+      ],
+      "saltosRedirect": 1,
+      "titulo": "Guía de depuración de código con Numination | Numination",
+      "longitudTitulo": 56,
+      "descripcion": "Cómo depurar código con Numination: usar el chat para entender errores, el Coder para editar archivos y la terminal para ejecutar comandos en un solo entorno.",
+      "longitudDescripcion": 158,
+      "canonical": "https://numination.app/guias/debug",
+      "canonicales": [
+        "https://numination.app/guias/debug"
+      ],
+      "lang": "es",
+      "h1Count": 1,
+      "imagenesSinAlt": [],
+      "jsonLdValido": true,
+      "jsonLdBloques": 1,
+      "tieneGithub": false,
+      "emojis": 0,
+      "enlacesInternos": 2,
+      "enlacesRotos": 0,
+      "erroresCriticos": [],
+      "advertencias": []
+    },
+    {
+      "url": "https://numination.app/guias/estudio-con-ia",
+      "httpFinal": 200,
+      "redirectChain": [
+        "https://numination.app/guias/estudio-con-ia",
+        "https://www.numination.app/guias/estudio-con-ia"
+      ],
+      "saltosRedirect": 1,
+      "titulo": "Guía de estudio con IA para estudiantes | Numination",
+      "longitudTitulo": 52,
+      "descripcion": "Cómo los estudiantes pueden usar Numination para estudiar: explicar conceptos, escribir código, resolver dudas y gestionar créditos en un solo entorno.",
+      "longitudDescripcion": 151,
+      "canonical": "https://numination.app/guias/estudio-con-ia",
+      "canonicales": [
+        "https://numination.app/guias/estudio-con-ia"
+      ],
+      "lang": "es",
+      "h1Count": 1,
+      "imagenesSinAlt": [],
+      "jsonLdValido": true,
+      "jsonLdBloques": 1,
+      "tieneGithub": false,
+      "emojis": 0,
+      "enlacesInternos": 2,
+      "enlacesRotos": 0,
+      "erroresCriticos": [],
+      "advertencias": []
+    },
+    {
+      "url": "https://numination.app/guias/reportar-bugs",
+      "httpFinal": 200,
+      "redirectChain": [
+        "https://numination.app/guias/reportar-bugs",
+        "https://www.numination.app/guias/reportar-bugs"
+      ],
+      "saltosRedirect": 1,
+      "titulo": "Cómo reportar un error o bug en Numination | Numination",
+      "longitudTitulo": 55,
+      "descripcion": "Guía paso a paso para reportar errores, fallos o comportamientos inesperados en Numination: qué información incluir y cómo contactar al soporte.",
+      "longitudDescripcion": 144,
+      "canonical": "https://numination.app/guias/reportar-bugs",
+      "canonicales": [
+        "https://numination.app/guias/reportar-bugs"
+      ],
+      "lang": "es",
+      "h1Count": 1,
+      "imagenesSinAlt": [],
+      "jsonLdValido": true,
+      "jsonLdBloques": 1,
+      "tieneGithub": false,
+      "emojis": 0,
+      "enlacesInternos": 2,
+      "enlacesRotos": 0,
+      "erroresCriticos": [],
+      "advertencias": []
+    },
+    {
+      "url": "https://numination.app/guias/privacidad-datos",
+      "httpFinal": 200,
+      "redirectChain": [
+        "https://numination.app/guias/privacidad-datos",
+        "https://www.numination.app/guias/privacidad-datos"
+      ],
+      "saltosRedirect": 1,
+      "titulo": "Cómo Numination protege tus datos | Numination",
+      "longitudTitulo": 46,
+      "descripcion": "Guía sobre privacidad y uso de datos en Numination: qué información se recopila, cómo se guarda y cómo gestionar tu cuenta.",
+      "longitudDescripcion": 123,
+      "canonical": "https://numination.app/guias/privacidad-datos",
+      "canonicales": [
+        "https://numination.app/guias/privacidad-datos"
+      ],
+      "lang": "es",
+      "h1Count": 1,
+      "imagenesSinAlt": [],
+      "jsonLdValido": true,
+      "jsonLdBloques": 1,
+      "tieneGithub": false,
+      "emojis": 0,
+      "enlacesInternos": 2,
+      "enlacesRotos": 0,
+      "erroresCriticos": [],
+      "advertencias": []
+    },
+    {
+      "url": "https://numination.app/guias/recargar-creditos",
+      "httpFinal": 200,
+      "redirectChain": [
+        "https://numination.app/guias/recargar-creditos",
+        "https://www.numination.app/guias/recargar-creditos"
+      ],
+      "saltosRedirect": 1,
+      "titulo": "Cómo recargar créditos en Numination | Numination",
+      "longitudTitulo": 49,
+      "descripcion": "Guía paso a paso para recargar créditos en Numination: precios, métodos de pago y cómo gestionar tu saldo.",
+      "longitudDescripcion": 106,
+      "canonical": "https://numination.app/guias/recargar-creditos",
+      "canonicales": [
+        "https://numination.app/guias/recargar-creditos"
+      ],
+      "lang": "es",
+      "h1Count": 1,
+      "imagenesSinAlt": [],
+      "jsonLdValido": true,
+      "jsonLdBloques": 1,
+      "tieneGithub": false,
+      "emojis": 0,
+      "enlacesInternos": 1,
+      "enlacesRotos": 0,
+      "erroresCriticos": [],
+      "advertencias": [
+        "descripción 106 caracteres (rango 120-160)"
+      ]
+    },
+    {
+      "url": "https://numination.app/guias/integrar-conectores",
+      "httpFinal": 200,
+      "redirectChain": [
+        "https://numination.app/guias/integrar-conectores",
+        "https://www.numination.app/guias/integrar-conectores"
+      ],
+      "saltosRedirect": 1,
+      "titulo": "Cómo conectar servicios externos en Numination | Numination",
+      "longitudTitulo": 59,
+      "descripcion": "Guía para usar los conectores OAuth de Numination: Google Workspace, Microsoft 365, GitHub, Notion, Figma, Vercel, Supabase y Linear.",
+      "longitudDescripcion": 133,
+      "canonical": "https://numination.app/guias/integrar-conectores",
+      "canonicales": [
+        "https://numination.app/guias/integrar-conectores"
+      ],
+      "lang": "es",
+      "h1Count": 1,
+      "imagenesSinAlt": [],
+      "jsonLdValido": true,
+      "jsonLdBloques": 1,
+      "tieneGithub": false,
+      "emojis": 0,
+      "enlacesInternos": 1,
+      "enlacesRotos": 0,
+      "erroresCriticos": [],
+      "advertencias": []
     },
     {
       "url": "https://numination.app/status",

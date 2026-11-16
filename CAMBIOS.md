@@ -289,4 +289,79 @@ Se configuró el dominio canónico (`numination.app`), se eliminaron enlaces a G
 - Lighthouse no ejecutado (pendiente).
 - Datos estructurados no validados con la herramienta de Google (pendiente de permiso del usuario).
 
+## 16. Sesión de refinamiento SEO técnico y despliegue (16 de noviembre de 2026)
+
+### Resumen
+Se consolidó la única fuente de verdad de dominio en lib/sitio.ts (dominioCanonico, nombreComercial, idAnalitica, idVerificacionSearchConsole, idVerificacionBing, preciosConfirmados), se leyeron canonicales/og:url/autores/datos estructurados de SITIO en app/layout.tsx, robots.ts y sitemap.ts usaron el dominio canónico, se quitó el redirect www→apex de next.config.ts para evitar bucle con el redirect de plataforma (apex→www), se añadió noindex nofollow a chat.html/coder.html/404.html y se dejó de bloquear /login en robots.ts, se creó lib/identidad.ts y se limpió brand.txt, se quitaron bloques Offer/price mientras preciosConfirmados=false, se eliminó legalName "Trivoren" y sameAs no confirmados, y no hay github.com en páginas públicas.
+
+### Tareas T2 a T10 — estado, cambios y salidas reales
+
+**T2 — Dominio canónico único en lib/sitio.ts: OK (código).**
+- Cambios: lib/sitio.ts (dominioCanonico, nombreComercial, idAnalitica, idVerificacionSearchConsole, idVerificacionBing, función rutaCanonica); app/layout.tsx (metadataBase, canonical, og:url, authors, datos estructurados condicionales sin legalName/sameAs/email porque son null); app/robots.ts y app/sitemap.ts (BASE_URL = SITIO.dominioCanonico); canonicales de 18 páginas públicas vía rutaCanonica.
+- Salida `npm run check:types`: pasa (tsc --noEmit, 0 errores).
+- Nota T2.2 (redirects): se comprobó que `https://numination.app/` responde 308 → `www.numination.app` (redirect de plataforma), no 200, por lo que por regla de la tarea este paso queda PENDIENTE DE USUARIO. Se QUITÓ el redirect www→apex de next.config.ts para evitar bucle con el redirect de plataforma (apex→www).
+
+**T3 — noindex en páginas de aplicación: OK.**
+- Cambios: public/chat.html, public/coder.html, public/404.html con `<meta name="robots" content="noindex, nofollow">`; login.html, reset-password.html, verify-email.html, admin.html ya lo tenían; app/robots.ts ya no bloquea /login (se quitó de PRIVATE_PATHS).
+- Verificación en producción: /chat → 200 con noindex; /auth/login → 200 con noindex, nofollow; /404 con noindex, nofollow.
+
+**T4 — Pruebas con números reales: OK.**
+- `npm run check:types`: pasa (tsc --noEmit, sin errores).
+- `npm run test`: 224 pruebas, 56 suites, 224 pasan, 0 fallan.
+- `npm run build`: pasa, 30 páginas generadas, IndexNow aceptado (HTTP 200).
+
+**T5 — Auditoría SEO: OK (contra producción real).**
+- `node scripts/seo-audit.mjs https://numination.app`: 30 URLs en sitemap.xml, 30 páginas auditadas, 0 errores críticos totales, 0 títulos duplicados, 0 descripciones duplicadas. Escritura de docs/seo-auditoria.json con origen https://numination.app.
+- Nota: antes del despliegue numination.app no resolvía DNS; tras confirmar que resuelve, se auditó el host real.
+
+**T6 — Datos estructurados: OK.**
+- legalName, sameAs, email, github.com no aparecen en páginas públicas (nombreLegal, perfilesOficiales, correoContacto son null).
+- Ningún bloque Offer/price (preciosConfirmados=false).
+- JSON-LD válido (sin errores reportados por seo-audit).
+
+**T7 — Archivos de identidad para motores de respuesta: OK.**
+- Creado lib/identidad.ts como única fuente de verdad (nombre, eslogan, descripciones, capacidades reales implementadas, públicos, páginas, fecha de actualización).
+- public/brand.txt limpiado (quitado fundador "Trivoren" y redes sociales no confirmadas).
+- llms.txt, llms-full.txt, brand.txt, ai.txt, humans.txt sirven 200; app/llms.txt/route.ts activa.
+
+**T8 — Precios y páginas de planes: OK.**
+- preciosConfirmados = false en lib/sitio.ts.
+- Página de planes (app/plans/page.tsx) redirige a /chat?view=plans y no muestra precios.
+- Bloques Offer/price quitados de best-ia-para-estudiar y numination-vs-chatgpt.
+- Verificación Select-String: sin cifras de precio en el HTML de planes.
+
+**T9 — Despliegue y verificación: OK.**
+- Commits y push: 6344019, b47e35e, 2e44537, fd9c5d2 (git push origin main OK).
+- `npx vercel --prod`: despliegue dpl_G4VAyJyNmHFWPfECky5NrUyrn3MX, target production, Ready, commit fd9c5d2 = HEAD de main.
+- `npx vercel inspect`: Ready y commit correcto.
+- `node scripts/seo-audit.mjs https://numination.app`: 30 páginas, 0 errores críticos (ver T5).
+- Rutas críticas en producción: / (www) 200, /chat 200, /auth/login 200, /api/health 200. Sin rollback necesario.
+
+**T10 — Documentación mínima: OK.**
+- VERGA.md actualizada (despliegue, commit HEAD, dominio canónico, rutas noindex, archivos de identidad, estado de precios).
+- CAMBIOS.md actualizada (esta sección).
+- docs/seo-auditoria.json con datos del script (solo datos, sin HTML).
+
+### Commits realizados (esta sesión, en orden)
+
+| Commit | Mensaje |
+|--------|---------|
+| 6344019 | feat(T2/T8): dominio canónico único en lib/sitio.ts y canonicales de página vía rutaCanonica; quitado legalName/sameAs no confirmados y bloques Offer/price mientras preciosConfirmados sea false |
+| b47e35e | feat(T3): noindex nofollow en chat.html, coder.html y 404.html; robots.ts deja de bloquear /login |
+| 2e44537 | feat(T7): lib/identidad.ts como única fuente de verdad GEO/AEO; brand.txt sin datos no confirmados |
+| fd9c5d2 | fix(T2): quitar redirect www->apex de next.config para evitar bucle con el redirect de plataforma (apex->www) |
+
+### Decisiones pendientes para el usuario (sección 14 del prompt original)
+
+1. Hacer que `numination.app` (apex) resuelva DNS y apunte a Vercel; en el panel de Vercel (Settings → Domains) asignar `numination.app` como dominio primario y `www.numination.app` como redirección 308 hacia él (actualmente la plataforma redirige apex→www).
+2. Verificar la propiedad en Google Search Console, enviar el sitemap y revisar la cobertura.
+3. Crear la propiedad de Google Analytics 4, entregar el ID (G-XXXXXXX) y confirmar la política de privacidad antes de activarlo.
+4. Registrar el sitio en Bing Webmaster Tools.
+5. Entregar nombre legal, perfiles oficiales confirmados, correo público y fuente de los precios.
+6. Decidir la política de bots de entrenamiento (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot).
+7. Decidir cuándo se eliminan los subdominios chat, coder, docs y status.
+8. Revisar la lista de contenido y decidir qué páginas se fusionan o eliminan.
+9. Decidir el orden de fallback de la IA, estado de anuncios recompensados, panel de profesores y rotación de la clave service_role.
+10. Probar el chat en el navegador con una cuenta de prueba que no se guarde en el repositorio.
+
 

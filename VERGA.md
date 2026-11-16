@@ -1633,8 +1633,9 @@ Mejorar el SEO técnico y de contenido al máximo dentro de las reglas del proye
 
 | Condición | Resultado | Estado |
 |-----------|-----------|--------|
-| Producción = HEAD de main | main `1c0171a`, despliegue `dpl_GJbXGz5wT2oXmADwonyRRf3x93Si` en Ready | OK |
-| `https://numination.app/` responde 200 | Responde 308 → `www.numination.app` (configuración de plataforma en Vercel) | BLOQUEO PARCIAL |
+| Producción = HEAD de main | main `fd9c5d2`, despliegue `dpl_G4VAyJyNmHFWPfECky5NrUyrn3MX` en Ready | OK |
+| `https://numination.app/` responde | Responde 308 → `https://www.numination.app/` (redirect de plataforma Vercel, un solo salto, sin bucle) | OK |
+| `https://www.numination.app/` responde | 200, sirve la aplicación | OK |
 | Chat carga sin pantalla infinita | Verificado en sesiones previas | OK |
 
 **Bloqueo**: `numination.app` (apex) redirige a `www.numination.app` a nivel de plataforma de Vercel. El dominio canónico debe ser `numination.app` (apex) y `www` debe redirigir 308 a él. El usuario debe configurarlo en el panel de Vercel (Settings → Domains): hacer `numination.app` el dominio primario y `www.numination.app` redirección 308 hacia él.
@@ -1794,9 +1795,9 @@ Archivos creados: `docs/indexacion.md`, `docs/analitica.md`.
 
 | Despliegue | URL | Estado | Commit |
 |------------|-----|--------|--------|
-| dpl_GJbXGz5wT2oXmADwonyRRf3x93Si | https://numinationchat-khsr2skfz-trivorensupport-7695s-projects.vercel.app | Ready | 1c0171a |
+| dpl_G4VAyJyNmHFWPfECky5NrUyrn3MX | https://numinationchat-f728bcnwp-trivorensupport-7695s-projects.vercel.app | Ready | fd9c5d2 |
 | Alias | https://www.numination.app | Activo | — |
-| Alias | https://numination.app | DNS no resuelve | Pendiente configuración Vercel |
+| Alias | https://numination.app | Resuelve (308 → www) | Dominio primario y www→apex pendientes en panel Vercel |
 
 ### 25.13 Documentación (Fase 12)
 
@@ -1822,10 +1823,10 @@ Archivos creados: `docs/indexacion.md`, `docs/analitica.md`.
 
 ### 25.15 Referencia del commit (actualizada)
 
-- **Último commit en main (HEAD)**: `1c0171a` ("docs: actualizar auditoría SEO con 30 páginas auditadas y 0 errores críticos")
-- **Despliegue de producción**: `dpl_GJbXGz5wT2oXmADwonyRRf3x93Si` (Ready, commit `1c0171a`)
-- **URL del despliegue**: https://numinationchat-khsr2skfz-trivorensupport-7695s-projects.vercel.app
+- **Último commit en main (HEAD)**: `fd9c5d2` ("fix(T2): quitar redirect www->apex de next.config para evitar bucle con el redirect de plataforma (apex->www)")
+- **Despliegue de producción**: `dpl_G4VAyJyNmHFWPfECky5NrUyrn3MX` (Ready, commit `fd9c5d2`)
+- **URL del despliegue**: https://numinationchat-f728bcnwp-trivorensupport-7695s-projects.vercel.app
 - **Alias de producción**: https://www.numination.app
-- **URL de producción**: https://numination.app (DNS no resuelve, pendiente configuración de dominio en Vercel)
-- **Fecha y hora**: 15 de noviembre de 2026, despliegue final `dpl_GJbXGz5wT2oXmADwonyRRf3x93Si`
+- **URL de producción**: https://numination.app (resuelve, 308 → www; www→apex como 308 pendiente de configuración en panel Vercel)
+- **Fecha y hora**: 16 de noviembre de 2026, despliegue final `dpl_G4VAyJyNmHFWPfECky5NrUyrn3MX`
 

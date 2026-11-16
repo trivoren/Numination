@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { rutaCanonica } from "@/lib/sitio";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
-const PAGE_URL = "https://numination.app/best-ia-para-estudiar";
+const PAGE_URL = rutaCanonica("/best-ia-para-estudiar");
 const PAGE_TITLE = "Las mejores IAs para estudiar en 2026";
 const PAGE_DESCRIPTION =
   "Comparativa de IAs para estudiar en 2026: Numination, ChatGPT, Claude, Gemini y Perplexity. Precio, características e ideal para cada estudiante.";
@@ -128,12 +129,6 @@ const jsonLd = {
           applicationCategory: "EducationalApplication",
           operatingSystem: "Web",
           description: `${tool.features} Ideal para: ${tool.bestFor}`,
-          offers: {
-            "@type": "Offer",
-            price: "0",
-            priceCurrency: "USD",
-            description: tool.price,
-          },
         },
       })),
     },

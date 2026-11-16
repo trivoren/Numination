@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { rutaCanonica } from "@/lib/sitio";
 
 const PAGE_TITLE = "¿Qué es Numination AI?";
 const PAGE_DESCRIPTION = "Numination es una plataforma de IA y workspace para desarrollo, no un campamento educativo. Descubre nuestras herramientas de IA, Coder integrado y sistema de créditos.";
@@ -26,7 +27,7 @@ const jsonLdFaq = {
   "@graph": [
     {
       "@type": "FAQPage",
-      "@id": "https://numination.app/que-es-numination#faq",
+      "@id": rutaCanonica("/que-es-numination#faq"),
       mainEntity: faqs.map((faq) => ({
         "@type": "Question",
         name: faq.question,
@@ -43,12 +44,12 @@ export const metadata: Metadata = {
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   alternates: {
-    canonical: "https://numination.app/que-es-numination",
+    canonical: rutaCanonica("/que-es-numination"),
   },
   openGraph: {
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
-    url: "https://numination.app/que-es-numination",
+    url: rutaCanonica("/que-es-numination"),
     siteName: "Numination",
     images: [
       { url: "/og-image.png", width: 1200, height: 630, alt: "Numination IA" }

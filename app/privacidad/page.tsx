@@ -1,18 +1,19 @@
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { rutaCanonica } from "@/lib/sitio";
 
 export const metadata = {
   title: "Política de Privacidad — Numination AI",
   description:
     "Información sobre el tratamiento de datos personales, chats, proyectos, archivos y servicios externos en Numination AI.",
   alternates: {
-    canonical: "https://numination.app/privacidad",
+    canonical: rutaCanonica("/privacidad"),
   },
   openGraph: {
     title: "Política de Privacidad — Numination AI",
     description:
       "Información sobre el tratamiento de datos personales, chats, proyectos, archivos y servicios externos en Numination AI.",
-    url: "https://numination.app/privacidad",
+    url: rutaCanonica("/privacidad"),
     siteName: "Numination",
     images: [
       {

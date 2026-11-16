@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
 import { statSync } from "node:fs";
 import { join } from "node:path";
+import { SITIO } from "@/lib/sitio";
 
-const BASE_URL = "https://numination.app";
+const BASE_URL = SITIO.dominioCanonico;
 const APP_DIR = join(process.cwd(), "app");
 
 /**

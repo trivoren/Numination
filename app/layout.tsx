@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope } from "next/font/google";
+import { SITIO, rutaCanonica } from "@/lib/sitio";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -8,13 +9,12 @@ const manrope = Manrope({
   display: "swap",
 });
 
-const SITE_URL = "https://numination.app";
 const SITE_TITLE = "Numination | IA para desarrollo y programación";
 const SITE_DESCRIPTION =
   "Numination es un workspace de desarrollo con IA diseñado para construir, depurar y entender software. Un solo entorno, contexto real y cero fricción.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  metadataBase: new URL(SITIO.dominioCanonico),
   title: {
     default: SITE_TITLE,
     template: "%s | Numination",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     "Desarrollo de software",
     "Numination",
   ],
-  authors: [{ name: "Trivoren", url: SITE_URL }],
+  authors: [{ name: SITIO.nombreComercial, url: SITIO.dominioCanonico }],
   creator: "Numination",
   alternates: {
     canonical: "/",
@@ -35,17 +35,17 @@ export const metadata: Metadata = {
   openGraph: {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    url: SITE_URL,
+    url: SITIO.dominioCanonico,
     siteName: "Numination",
     images: [
       {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
+        url: SITIO.ogImagenUrl,
+        width: SITIO.ogImagenAncho,
+        height: SITIO.ogImagenAlto,
         alt: "Numination IA",
       },
     ],
-    locale: "es_CO",
+    locale: SITIO.idioma,
     type: "website",
   },
   twitter: {
@@ -92,45 +92,46 @@ const ORGANIZATION_JSON_LD = {
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://numination.app/#organization",
-      name: "Numination AI",
-      legalName: "Trivoren",
-      url: "https://numination.app",
-      description: "Plataforma de IA y workspace para desarrollo",
+      "@id": `${SITIO.dominioCanonico}/#organization`,
+      name: SITIO.nombreComercial,
+      ...(SITIO.nombreLegal ? { legalName: SITIO.nombreLegal } : {}),
+      url: SITIO.dominioCanonico,
+      description: SITIO.descripcion,
       logo: {
         "@type": "ImageObject",
-        url: "https://numination.app/logo.png",
-        width: 512,
-        height: 512,
+        url: SITIO.logoUrl,
+        width: SITIO.logoAncho,
+        height: SITIO.logoAlto,
       },
-      sameAs: [
-        "https://x.com/numination",
-        "https://linkedin.com/company/numination",
-      ],
+      ...(SITIO.perfilesOficiales.length > 0
+        ? { sameAs: SITIO.perfilesOficiales }
+        : {}),
     },
     {
       "@type": "WebSite",
-      name: "Numination AI",
-      url: "https://numination.app",
-      description: "Plataforma de IA y workspace para desarrollo",
+      name: SITIO.nombreComercial,
+      url: SITIO.dominioCanonico,
+      description: SITIO.descripcion,
       publisher: {
-        "@id": "https://numination.app/#organization",
+        "@id": `${SITIO.dominioCanonico}/#organization`,
       },
     },
     {
       "@type": "SoftwareApplication",
-      "@id": "https://numination.app/#software",
+      "@id": `${SITIO.dominioCanonico}/#software`,
       name: "Numination",
       description: "Workspace de IA para desarrollo de software con Chat y Coder",
-      url: "https://numination.app",
+      url: SITIO.dominioCanonico,
       operatingSystem: "Web",
       applicationCategory: "DeveloperApplication",
-      aggregator: "https://numination.app/#organization",
+      aggregator: {
+        "@id": `${SITIO.dominioCanonico}/#organization`,
+      },
     },
     {
       "@type": "Brand",
       name: "Numination",
-      description: "Plataforma de IA y workspace para desarrollo",
+      description: SITIO.descripcion,
     },
   ],
 };

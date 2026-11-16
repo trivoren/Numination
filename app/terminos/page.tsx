@@ -1,18 +1,19 @@
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { rutaCanonica } from "@/lib/sitio";
 
 export const metadata = {
   title: "Términos y Condiciones — Numination AI",
   description:
     "Condiciones de acceso y uso de Numination AI, su workspace, herramientas de IA y funciones relacionadas.",
   alternates: {
-    canonical: "https://numination.app/terminos",
+    canonical: rutaCanonica("/terminos"),
   },
   openGraph: {
     title: "Términos y Condiciones — Numination AI",
     description:
       "Condiciones de acceso y uso de Numination AI, su workspace, herramientas de IA y funciones relacionadas.",
-    url: "https://numination.app/terminos",
+    url: rutaCanonica("/terminos"),
     siteName: "Numination",
     images: [
       {

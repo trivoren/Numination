@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { rutaCanonica } from "@/lib/sitio";
 
 const PAGE_TITLE = "Novedades y cambios de Numination";
 const PAGE_DESCRIPTION =
@@ -9,12 +10,12 @@ export const metadata: Metadata = {
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   alternates: {
-    canonical: "https://numination.app/novedades",
+    canonical: rutaCanonica("/novedades"),
   },
   openGraph: {
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
-    url: "https://numination.app/novedades",
+    url: rutaCanonica("/novedades"),
     siteName: "Numination",
     images: [
       {

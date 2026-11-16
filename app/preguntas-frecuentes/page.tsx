@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { rutaCanonica } from "@/lib/sitio";
 
 const PAGE_TITLE = "Preguntas frecuentes sobre Numination";
 const PAGE_DESCRIPTION =
@@ -8,12 +9,12 @@ export const metadata: Metadata = {
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   alternates: {
-    canonical: "https://numination.app/preguntas-frecuentes",
+    canonical: rutaCanonica("/preguntas-frecuentes"),
   },
   openGraph: {
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
-    url: "https://numination.app/preguntas-frecuentes",
+    url: rutaCanonica("/preguntas-frecuentes"),
     siteName: "Numination",
     images: [
       {
@@ -112,7 +113,7 @@ const jsonLdFaq = {
   "@graph": [
     {
       "@type": "FAQPage",
-      "@id": "https://numination.app/preguntas-frecuentes#faq",
+      "@id": rutaCanonica("/preguntas-frecuentes#faq"),
       mainEntity: faqs.map((faq) => ({
         "@type": "Question",
         name: faq.question,

@@ -8,6 +8,12 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/:path*",
+        has: [{ type: "host", value: "www.numination.app" }],
+        destination: "https://numination.app/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
         has: [{ type: "host", value: "chat.numination.app" }],
         destination: "https://numination.app/chat/:path*",
         permanent: true,

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
+import { SITIO } from "@/lib/sitio";
 
-const BASE_URL = "https://numination.app";
+const BASE_URL = SITIO.dominioCanonico;
 
 /**
  * Robots del host canónico.
@@ -67,7 +68,7 @@ const PUBLIC_PATHS = [
   "/sobre-nosotros",
   "/conectores",
 ];
-const PRIVATE_PATHS = ["/api/", "/admin/", "/settings/", "/login"];
+const PRIVATE_PATHS = ["/api/", "/admin/", "/settings/"];
 
 export default function robots(): MetadataRoute.Robots {
   return {

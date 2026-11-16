@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { rutaCanonica } from "@/lib/sitio";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
-const PAGE_URL = "https://numination.app/numination-vs-chatgpt";
+const PAGE_URL = rutaCanonica("/numination-vs-chatgpt");
 const PAGE_TITLE = "Numination vs ChatGPT: ¿cuál elegir en 2026?";
 const PAGE_DESCRIPTION =
   "Comparativa directa entre Numination y ChatGPT: contexto, IDE integrado, sistema de créditos y precio. Descubre cuál conviene para programar y estudiar.";
@@ -92,34 +93,28 @@ const jsonLd = {
         "@type": "WebPage",
         "@id": PAGE_URL,
       },
-      image: "https://numination.app/og-image.png",
+      image: rutaCanonica("/og-image.png"),
       datePublished: "2026-11-03",
       dateModified: "2026-11-03",
       inLanguage: "es",
       author: {
         "@type": "Organization",
         name: "Numination",
-        url: "https://numination.app",
+        url: rutaCanonica("/"),
       },
       publisher: {
-        "@id": "https://numination.app/#organization",
+        "@id": rutaCanonica("/#organization"),
       },
     },
     {
       "@type": "SoftwareApplication",
-      "@id": "https://numination.app/#software",
+      "@id": rutaCanonica("/#software"),
       name: "Numination",
-      url: "https://numination.app",
+      url: rutaCanonica("/"),
       applicationCategory: "DeveloperApplication",
       operatingSystem: "Web",
       description:
         "Workspace de desarrollo con IA que reúne Chat IA, Coder IA, terminal y contexto del proyecto.",
-      offers: {
-        "@type": "Offer",
-        price: "0",
-        priceCurrency: "USD",
-        description: "Plan gratuito con créditos y recargas opcionales.",
-      },
     },
     {
       "@type": "SoftwareApplication",
@@ -130,12 +125,6 @@ const jsonLd = {
       operatingSystem: "Web",
       description:
         "Asistente conversacional de OpenAI para consultas generales, redacción y estudio puntual.",
-      offers: {
-        "@type": "Offer",
-        price: "0",
-        priceCurrency: "USD",
-        description: "Plan gratuito y plan Plus desde aproximadamente $20/mes.",
-      },
     },
   ],
 };

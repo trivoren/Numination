@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { rutaCanonica } from "@/lib/sitio";
 
 const PAGE_TITLE = "Generadoras de IA para imágenes en 2026";
 const PAGE_DESCRIPTION =
@@ -9,12 +10,12 @@ export const metadata: Metadata = {
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   alternates: {
-    canonical: "https://numination.app/generadoras-imagen",
+    canonical: rutaCanonica("/generadoras-imagen"),
   },
   openGraph: {
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
-    url: "https://numination.app/generadoras-imagen",
+    url: rutaCanonica("/generadoras-imagen"),
     siteName: "Numination",
     images: [
       {

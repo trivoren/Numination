@@ -5,18 +5,18 @@ export async function GET() {
 > Workspace de inteligencia artificial para desarrollo de software. Reúne Chat y Coder con contexto de proyectos en un mismo entorno.
 
 ## Producto
-- [Sitio principal](https://www.numination.app/)
-- [Chat](https://www.numination.app/chat)
-- [Coder](https://www.numination.app/coder)
-- [Planes y créditos](https://www.numination.app/chat?view=plans)
-- [Conectores](https://www.numination.app/chat?view=connectors)
+- [Sitio principal](https://numination.app/)
+- [Chat](https://numination.app/chat)
+- [Coder](https://numination.app/coder)
+- [Planes y créditos](https://numination.app/chat?view=plans)
+- [Conectores](https://numination.app/chat?view=connectors)
 
 ## Recursos
-- [Documentación](https://docs.numination.app/)
-- [Estado del servicio](https://status.numination.app/)
-- [Privacidad](https://www.numination.app/privacidad)
-- [Términos](https://www.numination.app/terminos)
-- [Sitemap](https://www.numination.app/sitemap.xml)
+- [Documentación](https://numination.app/docs/)
+- [Estado del servicio](https://numination.app/status/)
+- [Privacidad](https://numination.app/privacidad)
+- [Términos](https://numination.app/terminos)
+- [Sitemap](https://numination.app/sitemap.xml)
 
 Numination no ofrece módulos independientes de Lesson, Grades ni Classroom. La información de disponibilidad de proveedores, planes y funciones debe consultarse en la aplicación y su documentación oficial.
 `;

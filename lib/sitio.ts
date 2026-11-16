@@ -13,8 +13,14 @@ export const SITIO = {
   /** Dominio canónico del sitio (sin www, sin barra final salvo consistencia). */
   url: "https://numination.app",
 
+  /** Dominio canónico del sitio (única fuente de verdad para canonicales y og:url). */
+  dominioCanonico: "https://numination.app",
+
   /** Nombre comercial de la marca. */
   nombre: "Numination AI",
+
+  /** Nombre comercial de la marca (alias público para datos estructurados y metadatos). */
+  nombreComercial: "Numination AI",
 
   /** Nombre legal de la empresa. PENDIENTE DE DATOS del usuario. */
   nombreLegal: null,
@@ -45,11 +51,23 @@ export const SITIO = {
   /** Identificador de medición de Google Analytics 4 (G-XXXXXXX). PENDIENTE DE DATOS. */
   analyticsId: null,
 
+  /** Identificador de analítica (alias de analyticsId). PENDIENTE DE DATOS. */
+  idAnalitica: null,
+
+  /** ¿Están confirmados y publicados los precios de los planes? PENDIENTE DE DATOS del usuario. */
+  preciosConfirmados: false,
+
   /** Código de verificación de Google Search Console (meta tag). PENDIENTE DE DATOS. */
   searchConsoleVerification: null,
 
+  /** Identificador de verificación de Search Console (alias de searchConsoleVerification). PENDIENTE DE DATOS. */
+  idVerificacionSearchConsole: null,
+
   /** Código de verificación de Bing Webmaster Tools (opcional). PENDIENTE DE DATOS. */
   bingVerification: null,
+
+  /** Identificador de verificación de Bing (alias de bingVerification). PENDIENTE DE DATOS. */
+  idVerificacionBing: null,
 
   /** Fecha de última actualización del contenido de identidad. */
   fechaUltimaActualizacion: "15 de noviembre de 2026",
@@ -104,5 +122,14 @@ export const SITIO = {
   /** Zona horaria de referencia. */
   zonaHoraria: "America/Bogota",
 };
+
+/**
+ * Construye una URL canónica absoluta a partir de una ruta interna.
+ * Todas las páginas públicas deben usar esta función (o SITIO.dominioCanonico)
+ * en lugar de escribir el dominio directamente.
+ */
+export function rutaCanonica(path: string): string {
+  return `${SITIO.dominioCanonico}${path}`;
+}
 
 export type SitioConfig = typeof SITIO;

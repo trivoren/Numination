@@ -1,19 +1,20 @@
 import fs from "node:fs/promises";
 import Link from "next/link";
 import path from "node:path";
+import { rutaCanonica } from "@/lib/sitio";
 
 export const metadata = {
   title: "Documentación — Numination",
   description:
     "Documentación técnica de Numination: arquitectura, API, seguridad, infraestructura y desarrollo.",
   alternates: {
-    canonical: "https://numination.app/docs",
+    canonical: rutaCanonica("/docs"),
   },
   openGraph: {
     title: "Documentación — Numination",
     description:
       "Documentación técnica de Numination: arquitectura, API, seguridad, infraestructura y desarrollo.",
-    url: "https://numination.app/docs",
+    url: rutaCanonica("/docs"),
     siteName: "Numination",
     images: [
       {

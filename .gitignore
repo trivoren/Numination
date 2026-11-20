@@ -6,6 +6,9 @@ node_modules
 # Archivos generados por TypeScript
 tsconfig.tsbuildinfo
 
+# Caché local de Playwright MCP
+.playwright-mcp/
+
 # Secretos locales y vínculo del proyecto Vercel
 .env
 .env.*

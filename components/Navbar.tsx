@@ -14,7 +14,7 @@ const links = [
   { label: "Preguntas", href: "#faq" },
 ];
 
-const LOGIN_URL = "/auth/login";
+const LOGIN_URL = "/login";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);

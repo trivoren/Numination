@@ -213,7 +213,7 @@ export default function ProfileClient() {
 
   async function logout() {
     await db.auth.signOut();
-    window.location.assign("/auth/login");
+    window.location.assign("/login");
   }
 
   if (!profile && !error) {

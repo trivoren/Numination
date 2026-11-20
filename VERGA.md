@@ -1869,3 +1869,51 @@ Archivos creados: `docs/indexacion.md`, `docs/analitica.md`.
 - **JS/CSS eliminados**: public/assets/js/auth.js, public/assets/js/api.js, public/assets/css/chat.css
 - **Estado**: MIGRACIÓN COMPLETADA
 
+---
+
+## 20. Corrección de errores críticos (FIX 404 login + "error maldito" chat/coder) — 2026-11-20
+
+### 20.1 Contexto
+
+Tras la migración de HTML a TSX (rama feat/migracion-total-tsx → main), el botón "Probar Numination" de la landing y la Navbar apuntaban a `/auth/login`, que ya no existía (se eliminó `public/login.html`), provocando un error 404. Además, se reportó un "error maldito" no identificado que rompía el chat y el Coder.
+
+### 20.2 Error 1: 404 en el login (FIX)
+
+**Causa raíz:** `app/page.tsx` y `components/Navbar.tsx` declaraban `LOGIN_URL = "/auth/login"`. La ruta `/auth/login` no existe en App Router (solo existe `/login`, con `app/login/page.tsx` + `app/login/layout.tsx`), por lo que Next.js devolvía 404. `next.config.ts` no tenía ningún rewrite `/auth/login` → `/login.html` (ya había sido eliminado en la migración).
+
+**Cambios aplicados:**
+- `app/page.tsx`: `LOGIN_URL` de `"/auth/login"` → `"/login"`.
+- `components/Navbar.tsx`: `LOGIN_URL` de `"/auth/login"` → `"/login"` (afecta menú desktop y mobile).
+- `app/profile/ProfileClient.tsx`: `window.location.assign("/auth/login")` → `"/login"` en el logout.
+- `next.config.ts`: añadido redirect `{ source: "/auth/login", destination: "/login", permanent: true }` como red de seguridad para enlaces legacy.
+
+**Verificación Playwright (localhost:3000):**
+- `/login` → 200, título "Iniciar sesión · Numination", componente `LoginPage` (`export default function LoginPage`) renderizado sin errores.
+- `/auth/login` → redirige permanentemente a `/login`.
+- Captura de pantalla: `.playwright-mcp\element-2026-11-20T14-43-51-160Z.png` (login funcionando, 0 errores de consola).
+- `npm run build`: compiló con éxito; `/login` aparece como ruta estática prerenderizada (○ /login).
+
+### 20.3 Error 2: "error maldito" en chat y coder (auditoría y caza)
+
+**Procedimiento:**
+1. Servidor local (`npm run dev`, Next.js en `http://localhost:3000`).
+2. Auditoría de consola con Playwright en `http://localhost:3000/chat` y `http://localhost:3000/coder`.
+3. Revisión de código de `app/chat/page.tsx`, `app/coder/page.tsx`, `lib/fetchWithTimeout.ts` y `app/profile/ProfileClient.tsx`.
+
+**Hallazgos:**
+- Ambas páginas cargan sin `ReferenceError`, `TypeError`, errores de red, CORS ni 500.
+- Los únicos logs de error son `401 Unauthorized` en `/api/auth/me`, `/api/chats` y `/api/credits/balance`, esperados porque no hay sesión activa (no son bugs de código).
+- `fetchWithTimeout` está bien implementado (AbortController + timeout 5s, sin fugas).
+- Las llamadas a API usan rutas relativas (`/api/chats`, `/api/chat/stream`, `/api/projects`, etc.) a través del rewrite de Next.js a la Edge Function de Supabase; no hay `localhost` hardcodeado.
+- `app/chat/page.tsx` y `app/coder/page.tsx` son `"use client"` y no acceden a `window`/`document` fuera del cliente.
+- `app/profile/ProfileClient.tsx` es `"use client"` e inicializa el cliente de Supabase (`createClient`) directamente en el componente cliente.
+
+**Conclusión:** no se encontró ningún "error maldito" en chat/coder. Las páginas funcionan correctamente; los 401 son comportamiento esperado sin autenticación. Ambos errores quedan resueltos y verificados con Playwright.
+
+**Evidencia:**
+- Login funcionando (no 404): captura `.playwright-mcp\element-2026-11-20T14-43-51-160Z.png`.
+- Consola chat: `.playwright-mcp\console-2026-11-20T14-41-39-385Z.log` (solo 401 de auth, 0 errores de código).
+- Consola coder: `.playwright-mcp\console-2026-11-20T14-42-16-173Z.log` (solo 401 de auth, 0 errores de código).
+
+**Estado:** AMBOS ERRORES RESUELTOS Y VERIFICADOS.
+

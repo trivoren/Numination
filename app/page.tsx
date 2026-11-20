@@ -16,7 +16,7 @@ import { FAQ } from "@/components/FAQ";
 import { FinalCTA } from "@/components/FinalCTA";
 import { Footer } from "@/components/Footer";
 
-const LOGIN_URL = "/auth/login";
+const LOGIN_URL = "/login";
 
 const PAGE_TITLE = "Numination: workspace de IA para desarrollar software";
 const PAGE_DESCRIPTION =

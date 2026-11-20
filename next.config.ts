@@ -30,14 +30,16 @@ const nextConfig: NextConfig = {
         destination: "https://numination.app/status/:path*",
         permanent: true,
       },
+      // Rutas legacy .html -> nuevas rutas TSX (308)
+      { source: "/chat.html", destination: "/chat", permanent: true },
+      { source: "/coder.html", destination: "/coder", permanent: true },
+      { source: "/auth/login.html", destination: "/login", permanent: true },
+      { source: "/login.html", destination: "/login", permanent: true },
     ];
   },
 
   async rewrites() {
     return [
-      { source: "/chat", destination: "/chat.html" },
-      { source: "/coder", destination: "/coder.html" },
-      { source: "/auth/login", destination: "/login.html" },
       {
         source: "/api/:path*",
         destination:

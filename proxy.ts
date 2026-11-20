@@ -18,7 +18,6 @@ const SERVICES: Record<string, Service> = {
 const ROOT_HOSTS = new Set(["localhost", "numination.app"]);
 
 const ROOT_ROUTES: Array<{ prefix: string; service: Service }> = [
-  { prefix: "/coder", service: "coder" },
   { prefix: "/docs", service: "docs" },
   { prefix: "/status", service: "status" },
 ];

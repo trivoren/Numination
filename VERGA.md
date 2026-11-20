@@ -1830,3 +1830,29 @@ Archivos creados: `docs/indexacion.md`, `docs/analitica.md`.
 - **URL de producción**: https://numination.app (resuelve, 308 → www; www→apex como 308 pendiente de configuración en panel Vercel)
 - **Fecha y hora**: 16 de noviembre de 2026, despliegue final `dpl_G4VAyJyNmHFWPfECky5NrUyrn3MX`
 
+---
+
+## 26. Migración Total a TSX - Línea Base
+
+| Campo | Valor |
+|-------|-------|
+| Fecha | 20 de noviembre de 2026 |
+| Rama | feat/migracion-total-tsx |
+| Commit base (HEAD) | 57b6b7964c05c1c76f6448804d5609b1f35299e8 |
+| Build `npm run build` | OK (compila sin errores TypeScript, IndexNow HTTP 200) |
+| Tests `npm run test` | No ejecutados aún en esta sesión |
+| check:types `npm run lint` | No ejecutado aún en esta sesión |
+| Rutas legacy a migrar | /chat (public/chat.html), /coder (public/coder.html), /auth/login (public/login.html) |
+| JS legacy a eliminar | public/assets/js/auth.js, api.js, chat.js y relacionados |
+| Estado | EN PROGRESO |
+
+| Fase | Objetivo | Archivos principales | Estado QA | Errores |
+|------|----------|----------------------|-----------|---------|
+| Fase 0 | Preparación y línea base | VERGA.md, rama feat/migracion-total-tsx | OK - build verde | 0 |
+| Fase 1 | Migración del login | app/login/layout.tsx, app/login/page.tsx | Completado | Playwright OK - /login renderizado, formulario centrado, fondo oscuro, botón azul, iconos OAuth | 0 errores (tras corregir path SVG Github) |
+| Fase 2 | Layout y sidebar del chat | app/chat/layout.tsx | Completado | Playwright OK - 1440x900, sidebar 280px no aplastado, área derecha vacía, 0 errores | 0 errores |
+| Fase 3 | Área principal del chat | app/chat/page.tsx | Completado | Playwright OK - estado vacío renderizado, input fijo inferior, streaming SSE, 0 errores | 0 errores |
+| Fase 4 | Coder IDE | app/coder/page.tsx | Completado | Playwright OK - 0 errores consola, compila y renderiza. /coder requiere sesion (redirige a /login sin auth). | 0 errores |
+| Fase 5 | Ruteo y eliminación de HTMLs | next.config.ts, purga de public/ | En progreso | - | - |
+| Fase 6 | QA final y despliegue | build, start, Playwright, push | Pendiente | - | - |
+

@@ -11,9 +11,12 @@ import {
   Search,
   ChevronDown,
   Plus,
+  CreditCard,
 } from "lucide-react";
+import Image from "next/image";
 import { fetchWithTimeout } from "@/lib/fetchWithTimeout";
 import { useChat } from "./ChatContext";
+import BrandLogo from "./BrandLogo";
 
 function initialsOf(name?: string | null): string {
   if (!name) return "?";
@@ -31,17 +34,40 @@ function relativeDate(iso?: string | null): string {
 
   if (diffDays === 0) return "Hoy";
   if (diffDays === 1) return "Ayer";
-  if (diffDays === 2) return "Ayer";
   const dias = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
   return dias[d.getDay()] || "";
+}
+
+function AvatarInitial({ name, size = 32 }: { name?: string | null; size?: number }) {
+  const initial = name ? initialsOf(name) : "N";
+  return (
+    <div
+      className={`w-${Math.floor(size / 4)} h-${Math.floor(size / 4)} rounded-full flex items-center justify-center shrink-0 text-[#ffffff] font-medium shadow-sm`}
+      style={{
+        width: size,
+        height: size,
+        fontSize: Math.round(size * 0.45),
+        background:
+          "linear-gradient(135deg, #8b5cf6 0%, #2563eb 60%, #1e293b 100%)",
+      }}
+    >
+      {initial}
+    </div>
+  );
 }
 
 export default function Sidebar() {
   const router = useRouter();
   const pathname = usePathname();
   const {
-    user, credits, chats, chatsLoading, chatsError,
-    creditsLoading, creditsError, userLoading,
+    user,
+    credits,
+    chats,
+    chatsLoading,
+    chatsError,
+    creditsLoading,
+    creditsError,
+    userLoading,
     refetchChats,
   } = useChat();
   const [searchQuery, setSearchQuery] = useState("");
@@ -75,42 +101,25 @@ export default function Sidebar() {
     router.push(`/chat/${id}`);
   };
 
-  const isChatActive = (id: string) =>
-    pathname === `/chat/${id}` || pathname === `/chat`;
+  const isChatActive = (id: string) => pathname === `/chat/${id}`;
 
   const filteredChats = chats.filter((c) =>
     c.title?.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
   return (
-    <aside className="w-[280px] h-full flex flex-col border-r border-gray-200 bg-white text-gray-900">
+    <aside className="w-[260px] h-full flex flex-col border-r border-gray-200 bg-white text-gray-900">
       {/* Header: Logo + Nuevo chat */}
       <div className="p-5 border-b border-gray-200 flex-shrink-0">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#1e293b] to-[#8b5cf6] flex items-center justify-center text-white font-bold text-lg shadow-sm">
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M12 2L2 7l10 5 10-5-10-5z" />
-              <path d="M2 17l10 5 10-5" />
-              <circle cx="12" cy="12" r="1" />
-            </svg>
-          </div>
+          <BrandLogo size={40} />
           <span className="text-sm font-bold text-gray-900 leading-none">Numination.</span>
         </div>
 
         <button
           type="button"
           onClick={handleNewChat}
-          className="w-full flex items-center justify-center gap-2 rounded-full bg-[#1e293b] px-4 py-3 text-white font-medium text-sm shadow-sm hover:bg-[#0f172a] transition-all active:scale-95"
+          className="w-full flex items-center justify-center gap-2 rounded-full bg-[#1e293b] px-4 py-2.5 text-[#ffffff] font-medium text-sm shadow-sm hover:bg-[#0f172a] transition-colors active:scale-95"
         >
           <Plus className="w-4 h-4" /> Nuevo chat
         </button>
@@ -120,34 +129,34 @@ export default function Sidebar() {
       <nav className="flex-1 overflow-y-auto px-4 py-3 space-y-1">
         <div className="px-2 mb-1">
           <span className="px-2 text-[10px] uppercase tracking-wider text-gray-400 font-medium">
-            Navegación
+            NAVEGACIÓN
           </span>
         </div>
         <div className="space-y-0.5">
           <a
             href="/proyectos"
-            className="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-colors"
+            className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-colors"
           >
             <Folder className="w-4 h-4 shrink-0" />
             <span>Proyectos</span>
           </a>
           <a
             href="/artefactos"
-            className="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-colors"
+            className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-colors"
           >
             <FileText className="w-4 h-4 shrink-0" />
             <span>Artefactos</span>
           </a>
           <a
             href="/conectores"
-            className="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-colors"
+            className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-colors"
           >
             <Link className="w-4 h-4 shrink-0" />
             <span>Conectores</span>
           </a>
           <a
             href="/notificaciones"
-            className="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-colors"
+            className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-colors"
           >
             <Bell className="w-4 h-4 shrink-0" />
             <span>Notificaciones</span>
@@ -159,12 +168,12 @@ export default function Sidebar() {
       <div className="px-4 py-3 border-b border-gray-200 flex-shrink-0">
         <a
           href="/creditos"
-          className="flex items-center justify-between rounded-xl bg-gray-50 px-3 py-2 text-sm font-medium text-gray-800 hover:bg-gray-100 transition-colors group"
+          className="flex items-center justify-between rounded-lg bg-gray-50 px-3 py-2 text-sm font-medium text-gray-800 hover:bg-gray-100 transition-colors group"
         >
           <span className="flex items-center gap-2 text-gray-600">
-            Créditos
+            <CreditCard className="w-4 h-4 shrink-0" /> Créditos
           </span>
-          <span className="inline-flex items-center rounded-full bg-[#8b5cf6]/10 px-2 py-0.5 text-[11px] font-bold text-[#8b5cf6]">
+          <span className="inline-flex items-center rounded-full bg-purple-100 px-2 py-0.5 text-[11px] font-bold text-purple-700">
             {creditsLoading ? (
               <span className="animate-pulse">—</span>
             ) : creditsError ? (
@@ -189,11 +198,11 @@ export default function Sidebar() {
               placeholder="Buscar chats…"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-3 py-1.5 rounded-lg bg-gray-50 border border-gray-200 text-xs text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+              className="w-full pl-9 pr-3 py-1.5 rounded-lg bg-gray-50 border border-gray-200 text-xs text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-gray-300"
             />
           </div>
           <select
-            className="pl-2 pr-8 py-1.5 rounded-lg bg-white border border-gray-200 text-xs text-gray-600 focus:outline-none focus:border-blue-500 appearance-none cursor-pointer"
+            className="pl-2 pr-8 py-1.5 rounded-lg bg-white border border-gray-200 text-xs text-gray-600 focus:outline-none focus:border-gray-300 appearance-none cursor-pointer"
             onChange={() => {}}
           >
             <option>Recientes</option>
@@ -209,17 +218,18 @@ export default function Sidebar() {
           </div>
         ) : chatsError ? (
           <div className="px-4 py-4 text-center">
+            <p className="text-xs text-red-600 mb-2">Error cargando conversaciones</p>
             <button
               type="button"
               onClick={refetchChats}
-              className="text-xs text-blue-600 underline underline-offset-2 hover:text-blue-800"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-red-200 bg-red-50 text-xs text-red-700 font-medium hover:bg-red-100 transition-colors"
             >
-              Reintentar
+              <ArrowIcon className="w-3 h-3" /> Reintentar
             </button>
           </div>
         ) : filteredChats.length === 0 ? (
           <div className="px-4 py-4 text-center text-xs text-gray-400">
-            No hay chats
+            No hay conversaciones recientes
           </div>
         ) : (
           <div className="space-y-1">
@@ -228,9 +238,9 @@ export default function Sidebar() {
                 key={chat.id}
                 type="button"
                 onClick={() => handleSelectChat(chat.id)}
-                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-left transition-all ${
+                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-left transition-colors ${
                   isChatActive(chat.id)
-                    ? "bg-[#1e293b]/5 border border-[#1e293b]/20 text-gray-900"
+                    ? "bg-purple-50 text-gray-900"
                     : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
                 }`}
               >
@@ -239,6 +249,7 @@ export default function Sidebar() {
                 <span className="text-[11px] text-gray-400 shrink-0 whitespace-nowrap">
                   {relativeDate(chat.updated_at)}
                 </span>
+                <span className="ml-auto text-[10px] text-gray-300">›</span>
               </button>
             ))}
           </div>
@@ -249,22 +260,46 @@ export default function Sidebar() {
       <div className="px-4 py-4 border-t border-gray-200 bg-white flex-shrink-0">
         <button
           type="button"
-          className="w-full flex items-center gap-3 rounded-xl bg-gray-50 px-3 py-2 hover:bg-gray-100 transition-colors group"
+          className="w-full flex items-center gap-3 rounded-lg bg-transparent px-3 py-2 hover:bg-gray-50 transition-colors group"
         >
-          <div className="w-8 h-8 rounded-full bg-[#1e293b] flex items-center justify-center text-white font-medium text-sm shrink-0">
-            {user && user.name ? initialsOf(user.name) : "N"}
+          <div className="relative shrink-0">
+            {userLoading ? (
+              <AvatarInitial name={null} size={32} />
+            ) : (
+              <AvatarInitial name={user?.name ?? null} size={32} />
+            )}
           </div>
           <div className="min-w-0 flex-1">
             <div className="text-sm font-semibold text-gray-900 truncate group-hover:text-gray-900">
-              {userLoading ? "Cargando…" : user?.name || "Usuario"}
+              {userLoading ? "Cargando…" : user?.name || "Trivoren"}
             </div>
             <div className="text-[11px] text-gray-500 truncate">
-              {user?.email || ""}
+              {user?.email || "trivoren@gmail.com"}
             </div>
           </div>
           <ChevronDown className="w-4 h-4 text-gray-400 shrink-0 group-hover:text-gray-600" />
         </button>
       </div>
     </aside>
+  );
+}
+
+function ArrowIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="12"
+      height="12"
+      viewBox="0 0 12 12"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M9 3l-3 3 3 3" />
+    </svg>
   );
 }

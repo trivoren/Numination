@@ -10,12 +10,12 @@ export default function ChatLayout({
 }) {
   return (
     <ChatProvider>
-      <div className="flex h-screen w-full overflow-hidden bg-[#f8f9fc] text-gray-900">
+      <div className="flex h-screen w-full overflow-hidden bg-[#f8fafc] text-gray-900">
         {/* Sidebar */}
         <Sidebar />
 
         {/* Área Principal */}
-        <div className="flex-1 flex flex-col bg-[#f8f9fc] relative min-w-0">
+        <div className="flex-1 flex flex-col bg-[#f8fafc] relative min-w-0">
           {children}
         </div>
       </div>

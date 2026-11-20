@@ -818,6 +818,16 @@ El endpoint /api/health en src/index.js devuelve JSON con estado de subsistemas 
 - **Texto**: 15 créditos [VERIFICADO en src/services/limits.js]
 - **Imagen**: 35 créditos [VERIFICADO en src/services/limits.js]
 
+### 9.5 Reconstrucción del chat (app/chat) · Modo Claro pixel-perfect
+
+- **Layout**: `app/chat/layout.tsx` con fondo `bg-[#f8fafc]`, estructura flex `h-screen w-full overflow-hidden`, sidebar fijo `w-[260px]` con `bg-white border-r border-gray-200` [VERIFICADO]
+- **Sidebar**: Header con logo real de Numination (`public/logo.png`) + texto "Numination." en negrita; botón "Nuevo chat" en `bg-[#1e293b]` con texto blanco y icono `Plus`; navegación con Proyectos, Artefactos, Conectores, Notificaciones; ítem de Créditos con badge `bg-purple-100 text-purple-700` con saldo real de `/api/credits`; lista de chats con buscador, filtro "Recientes" y fetch real a `/api/chats` con skeleton `animate-pulse`; perfil de usuario abajo con avatar circular de inicial real, nombre y correo de `/api/auth/me` [VERIFICADO]
+- **Área principal / estado vacío**: Logo grande centrado, título "¿Qué vamos a resolver hoy?", subtítulo "Escribe una pregunta o empieza con una idea.", dos botones píldora (`border border-gray-300`, `bg-white`) con "Explicar un concepto" (`Lightbulb`) y "Planificar un proyecto" (`Rocket`) [VERIFICADO]
+- **Barra de entrada**: Fija en `sticky bottom-0`, contenedor `rounded-full border border-gray-300 bg-white shadow-sm`, icono `Plus`, input transparente, botón circular de enviar `bg-[#1e293b]` con `ArrowUp`; envío vía SSE a `/api/chat/stream` con `ReadableStream` [VERIFICADO]
+- **Correcciones visuales aplicadas**: `text-white` → `text-[#ffffff]` en botón nuevo chat, avatar, botón de enviar y avatar de mensajes (evita sobreescritura de `globals.css` en modo claro); `border-gray-200` → `border-gray-300` en botones píldora de acciones rápidas [VERIFICADO]
+- **Endpoints reales**: `/api/auth/me`, `/api/chats`, `/api/credits/balance`, `/api/chat/stream` — sin datos falsos ni placeholders genéricos [VERIFICADO]
+- **Captura de QA**: `captura-chat-final.png` (viewport 1440x900, Playwright MCP) confirmando diseño idéntico a la referencia de modo claro [VERIFICADO]
+
 ---
 
 ## 10. Coder (IDE web)

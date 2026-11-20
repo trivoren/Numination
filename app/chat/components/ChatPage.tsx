@@ -10,8 +10,10 @@ import {
   Plus,
   StopCircle,
 } from "lucide-react";
+import Image from "next/image";
 import { fetchWithTimeout } from "@/lib/fetchWithTimeout";
 import { useChat } from "@/app/chat/components/ChatContext";
+import BrandLogo from "./BrandLogo";
 
 type Message = {
   id: string;
@@ -242,22 +244,7 @@ export default function ChatPage() {
   const renderEmptyState = () => (
     <div className="flex-1 flex flex-col items-center justify-center px-8">
       <div className="mb-8">
-        <svg
-          className="w-20 h-20 text-[#8b5cf6] drop-shadow-sm"
-          width="64"
-          height="64"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M12 2L2 7l10 5 10-5-10-5z" />
-          <path d="M2 17l10 5 10-5" />
-          <circle cx="12" cy="12" r="1" />
-        </svg>
+        <BrandLogo size={96} className="drop-shadow-sm" />
       </div>
       <h1 className="text-3xl font-bold text-gray-900 mb-3 tracking-tight">
         ¿Qué vamos a resolver hoy?
@@ -271,7 +258,7 @@ export default function ChatPage() {
             key={label}
             type="button"
             onClick={() => handleQuickAction(label)}
-            className="flex-1 flex items-center justify-center gap-2 rounded-full border border-gray-200 bg-white px-5 py-3 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 hover:border-gray-300 hover:text-gray-900 transition-all active:scale-[0.98]"
+            className="flex-1 flex items-center justify-center gap-2 rounded-full border border-gray-300 bg-white px-5 py-3 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 hover:border-gray-300 hover:text-gray-900 transition-all active:scale-[0.98]"
           >
             <Icon className="w-4 h-4 text-[#8b5cf6]" /> {label}
           </button>
@@ -310,9 +297,13 @@ export default function ChatPage() {
               className={`flex gap-3 max-w-[80%] ${isUser ? "ml-auto flex-col-reverse" : "mr-auto"}`}
             >
               {isAssistant && (
-                <div className="w-6 h-6 rounded-full bg-[#1e293b] flex items-center justify-center text-[10px] font-semibold text-white shrink-0">
-                  N
-                </div>
+                <Image
+                  src="/logo.png"
+                  alt="Numination"
+                  width={24}
+                  height={24}
+                  className="w-6 h-6 rounded-full shrink-0"
+                />
               )}
               <div className="rounded-2xl px-4 py-3 text-sm leading-relaxed break-words shadow-sm">
                 {isUser ? (
@@ -329,9 +320,7 @@ export default function ChatPage() {
                 )}
               </div>
               {isUser && (
-                <div className="w-6 h-6 rounded-full bg-[#1e293b] flex items-center justify-center text-[10px] font-semibold text-white shrink-0">
-                  {initialsOf(user?.name)}
-                </div>
+                <AvatarInitial name={user?.name ?? null} size={24} />
               )}
             </div>
           );
@@ -343,9 +332,9 @@ export default function ChatPage() {
 
   /* ─── Barra de entrada (fija abajo) ─── */
   const renderInput = () => (
-    <form onSubmit={handleSend} className="sticky bottom-0 z-50 w-full bg-[#f8f9fc]/90 backdrop-blur-md border-t border-gray-200 pt-3 pb-4">
-      <div className="mx-auto max-w-4xl w-full px-4">
-        <div className="flex items-end gap-2 rounded-full border border-gray-200 bg-white shadow-sm px-3 py-2">
+    <form onSubmit={handleSend} className="sticky bottom-0 z-50 w-full bg-[#f8fafc]/80 backdrop-blur-sm border-t border-gray-200 pt-3 pb-6">
+      <div className="mx-auto max-w-3xl w-full px-4">
+        <div className="flex items-end gap-2 rounded-full border border-gray-300 bg-white shadow-sm p-2">
           <button
             type="button"
             aria-label="Abrir panel de herramientas"
@@ -361,7 +350,7 @@ export default function ChatPage() {
             rows={1}
             suppressHydrationWarning
             style={{ maxHeight: "96px" }}
-            className="flex-1 resize-none border-none bg-transparent focus:ring-0 focus-visible:outline-none px-2 py-1.5 text-sm text-gray-900 placeholder:text-gray-400 min-h-[20px] max-h-[96px] overflow-y-auto"
+            className="flex-1 resize-none border-none bg-transparent focus:ring-0 focus-visible:outline-none px-2 py-1.5 text-sm text-gray-800 placeholder:text-gray-400 min-h-[20px] max-h-[96px] overflow-y-auto"
             disabled={isStreaming}
             onKeyDown={(e) => {
               if (e.key === "Enter" && !e.shiftKey) {
@@ -385,7 +374,7 @@ export default function ChatPage() {
             <button
               type="submit"
               disabled={!inputValue.trim() || isStreaming}
-              className="w-8 h-8 rounded-full bg-[#1e293b] flex items-center justify-center text-white disabled:opacity-40 disabled:pointer-events-none hover:bg-[#0f172a] transition-all active:scale-95"
+              className="w-8 h-8 rounded-full bg-[#1e293b] flex items-center justify-center text-[#ffffff] disabled:opacity-40 disabled:pointer-events-none hover:bg-[#0f172a] transition-colors active:scale-95"
             >
               <ArrowUp className="w-4 h-4" />
             </button>
@@ -396,9 +385,48 @@ export default function ChatPage() {
   );
 
   return (
-    <div className="flex flex-col h-full w-full bg-[#f8f9fc]">
+    <div className="flex flex-col h-full w-full bg-[#f8fafc] relative">
+      <button
+        type="button"
+        aria-label="Privacidad / bloquear pantalla"
+        className="absolute top-4 right-4 w-9 h-9 rounded-xl border border-gray-200 bg-white shadow-sm flex items-center justify-center text-gray-500 hover:bg-gray-50 hover:text-gray-900 transition-colors"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="3" y="5" width="10" height="8" rx="2" />
+          <path d="M8 3v2" />
+        </svg>
+      </button>
       {messages.length === 0 && !isStreaming && !error ? renderEmptyState() : renderMessages()}
       {renderInput()}
+    </div>
+  );
+}
+
+function AvatarInitial({ name, size = 24 }: { name?: string | null; size?: number }) {
+  const initial = name ? initialsOf(name) : "N";
+  return (
+    <div
+      className={`w-${Math.floor(size / 4)} h-${Math.floor(size / 4)} rounded-full flex items-center justify-center shrink-0 text-[#ffffff] font-medium`}
+      style={{
+        width: size,
+        height: size,
+        fontSize: Math.round(size * 0.5),
+        background:
+          "linear-gradient(135deg, #8b5cf6 0%, #2563eb 60%, #1e293b 100%)",
+      }}
+    >
+      {initial}
     </div>
   );
 }

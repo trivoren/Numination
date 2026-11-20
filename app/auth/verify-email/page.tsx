@@ -2,12 +2,14 @@
 
 export const dynamic = "force-dynamic";
 
-import { Suspense, useCallback, useState } from "react";
+import { Suspense, useCallback, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { CheckCircle2, Lock, Mail, Zap } from "lucide-react";
 import { fetchWithTimeout } from "@/lib/fetchWithTimeout";
 import { createClient } from "@/app/lib/supabase/client";
+import HeroArt from "@/components/auth/HeroArt";
+import PremiumSkeleton from "@/components/auth/PremiumSkeleton";
 
 /**
  * Contenido de la pantalla. Se aísla dentro de <Suspense> porque
@@ -24,6 +26,24 @@ function VerifyEmailContent() {
   const [verifyMessage, setVerifyMessage] = useState("");
   const [resendMessage, setResendMessage] = useState("");
   const [resendLoading, setResendLoading] = useState(false);
+  const [isSessionChecking, setIsSessionChecking] = useState(true);
+
+  /* ------------------------------------------------------------ */
+  /* Verificar sesión de Supabase al montar                       */
+  /* ------------------------------------------------------------ */
+  useEffect(() => {
+    const checkSession = async () => {
+      try {
+        const supabase = createClient();
+        await supabase.auth.getSession();
+      } catch {
+        /* Sesión no disponible, se ignora */
+      } finally {
+        setIsSessionChecking(false);
+      }
+    };
+    checkSession();
+  }, []);
 
   /* ------------------------------------------------------------ */
   /* Verificar si el correo ya fue confirmado                     */
@@ -102,14 +122,26 @@ function VerifyEmailContent() {
     window.open("https://mail.google.com", "_blank");
   };
 
+  // Mientras se verifica la sesión, mostrar esqueleto premium en lugar del formulario
+  if (isSessionChecking) {
+    return (
+      <main className="min-h-screen w-full flex bg-[#f8fafc] overflow-hidden">
+        <section className="w-full md:w-1/2 flex flex-col justify-center items-center p-4 md:p-8 overflow-y-auto">
+          <PremiumSkeleton />
+        </section>
+        <section className="hidden md:flex md:w-1/2 relative bg-[#f3e8ff] overflow-hidden items-center justify-center">
+          <HeroArt className="max-h-[85vh] w-auto" />
+        </section>
+      </main>
+    );
+  }
+
   return (
-    <main className="flex min-h-screen w-full flex-col bg-white lg:h-screen lg:flex-row lg:overflow-hidden">
+    <main className="min-h-screen w-full flex bg-[#f8fafc] overflow-hidden">
       {/* Lado izquierdo: formulario de verificación */}
-      <section
-        className="relative flex w-full flex-1 items-center justify-center overflow-hidden px-4 py-8 lg:bg-[#f8f7fa] lg:px-12 lg:py-0"
-      >
-        <div className="relative w-full max-w-[548px]">
-          <div className="rounded-3xl bg-white p-8 lg:p-10 shadow-xl border border-[#f4f0fd]">
+      <section className="w-full md:w-1/2 flex flex-col justify-center items-center p-4 md:p-8 overflow-y-auto">
+        <div className="relative w-full max-w-md">
+          <div className="rounded-3xl bg-white p-8 md:p-10 shadow-xl border border-[#f4f0fd]">
             <div className="text-center">
               {/* Icono superior: sobre en círculo lila */}
               <div className="inline-flex items-center justify-center h-14 w-14 rounded-full bg-[#f3e8ff] mb-6">
@@ -210,103 +242,9 @@ function VerifyEmailContent() {
         </div>
       </section>
 
-      {/* Lado derecho: panel héroe (solo escritorio) */}
-      <section
-        className="relative hidden overflow-hidden lg:flex lg:h-screen lg:min-h-[700px] lg:w-[55%] lg:flex-col"
-        style={{
-          background:
-            "radial-gradient(120% 110% at 12% 0%, #f7f3ff 0%, #fcfbff 36%, #f1ebff 66%, #e8dfff 100%)",
-        }}
-      >
-        {/* Decoración de fondo (misma que login) */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute -right-32 -top-32 h-[26rem] w-[26rem] rounded-full bg-[#c9b8ff]/35 blur-3xl" />
-          <div className="absolute -right-20 top-[3%] h-[24rem] w-[24rem] rounded-full border border-[rgba(255,255,255,0.45)]" />
-          <div className="absolute -right-4 top-[12%] h-[16rem] w-[16rem] rounded-full border border-[rgba(255,255,255,0.35)]" />
-          <div
-            className="absolute -bottom-[40%] -left-[24%] h-[74%] w-[86%] -rotate-[16deg] rounded-[48%] opacity-70 blur-[6px]"
-            style={{
-              background:
-                "radial-gradient(closest-side, #7a5bf7 0%, #8f75ff 58%, rgba(143,117,255,0) 100%)",
-            }}
-          />
-          <div
-            className="absolute -bottom-[24%] left-[14%] h-[34%] w-[50%] -rotate-[12deg] rounded-[50%] opacity-60 blur-2xl"
-            style={{
-              background:
-                "radial-gradient(closest-side, #b7a4ff 0%, rgba(183,164,255,0) 100%)",
-            }}
-          />
-          <div className="absolute left-[8%] top-[8%] h-[68%] w-[118%] rotate-[-10deg] rounded-[50%] border-t border-[rgba(255,255,255,0.5)]" />
-          <div className="absolute left-[2%] top-[3%] h-[80%] w-[126%] rotate-[8deg] rounded-[50%] border-t border-[rgba(255,255,255,0.3)]" />
-        </div>
-
-        {/* Logo */}
-        <div className="relative z-30 px-[4.4vw] pt-9 xl:pt-10">
-          <a
-            href="/"
-            className="inline-flex items-center gap-2.5 rounded-xl outline-none focus-visible:ring-4 focus-visible:ring-[#5f3fee]/20"
-            aria-label="Ir al inicio de Numination"
-          >
-            <img
-              src="/assets/img/auth/numination-mark.png"
-              alt=""
-              width={291}
-              height={320}
-              className="h-10 w-auto xl:h-11"
-            />
-            <span className="text-[24px] font-extrabold tracking-[-0.035em] text-[#15161d] xl:text-[27px]">
-              Numination.
-            </span>
-          </a>
-        </div>
-
-        {/* Contenido héroe */}
-        <div className="relative z-20 mt-10 max-w-[640px] pl-[6.3vw] pr-8 flex flex-col">
-          <h1 className="text-4xl font-bold text-gray-900 leading-tight">
-            Un paso más para empezar.
-          </h1>
-          <p className="mt-4 text-lg text-gray-600 leading-relaxed">
-            Revisa tu bandeja de entrada y activa tu cuenta en segundos.
-          </p>
-
-          {/* Tarjetas flotantes (simulación) */}
-          <div className="mt-10 flex flex-col gap-4">
-            <div className="flex items-center gap-3 rounded-2xl border border-[rgba(255,255,255,0.6)] bg-[rgba(255,255,255,0.75)] px-6 py-4 shadow-xl backdrop-blur-md">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f3e8ff] shrink-0">
-                <CheckCircle2 className="h-5 w-5 text-[#7c5cff]" strokeWidth={1.8} aria-hidden="true" />
-              </div>
-              <div className="min-w-0">
-                <p className="text-sm font-medium text-gray-900">Verificación enviada</p>
-                <p className="text-xs text-gray-500">Email enviado con éxito</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-3 rounded-2xl border border-[rgba(255,255,255,0.6)] bg-[rgba(255,255,255,0.75)] px-6 py-4 shadow-xl backdrop-blur-md">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f3e8ff] shrink-0">
-                <Lock className="h-5 w-5 text-[#7c5cff]" strokeWidth={1.6} aria-hidden="true" />
-              </div>
-              <div className="min-w-0">
-                <p className="text-sm font-medium text-gray-900">Acceso seguro</p>
-                <p className="text-xs text-gray-500">Tu cuenta protegida</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Badge inferior */}
-        <div className="mt-auto mx-auto w-full max-w-[340px] px-6 pb-12 lg:absolute lg:bottom-[8vh] lg:left-[3.3vw] lg:mx-0 lg:pb-0">
-          <div className="flex items-center gap-3 rounded-[22px] border border-[rgba(255,255,255,0.12)] bg-[#232b53]/85 px-6 py-4 text-[#ffffff] shadow-[0_24px_60px_-24px_rgba(22,27,60,0.75)] backdrop-blur-xl">
-            <Zap className="h-6 w-6 shrink-0 text-[#ffffff]" strokeWidth={2} />
-            <div className="min-w-0">
-              <p className="text-sm font-bold leading-tight tracking-[-0.01em]">
-                Tu espacio de aprendizaje con IA.
-              </p>
-              <p className="mt-0.5 text-xs text-[rgba(255,255,255,0.85)] font-medium">
-                Rápido. Seguro. Personalizado.
-              </p>
-            </div>
-          </div>
-        </div>
+      {/* Lado derecho: panel del robot (solo escritorio) */}
+      <section className="hidden md:flex md:w-1/2 relative bg-[#f3e8ff] overflow-hidden items-center justify-center">
+        <HeroArt className="max-h-[85vh] w-auto" />
       </section>
     </main>
   );
@@ -316,8 +254,8 @@ export default function VerifyEmailPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center bg-[#f8f7fa]">
-          <p className="text-gray-500">Cargando…</p>
+        <div className="min-h-screen flex items-center justify-center bg-[#f8fafc]">
+          <PremiumSkeleton />
         </div>
       }
     >

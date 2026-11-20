@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
@@ -16,6 +16,7 @@ import {
 import { fetchWithTimeout } from "@/lib/fetchWithTimeout";
 import { createClient } from "@/app/lib/supabase/client";
 import HeroArt from "@/components/auth/HeroArt";
+import PremiumSkeleton from "@/components/auth/PremiumSkeleton";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -74,6 +75,22 @@ export default function AuthRegisterPage() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
+  const [isSessionChecking, setIsSessionChecking] = useState(true);
+
+  // Verificar sesión de Supabase al montar para mostrar esqueleto mientras tanto
+  useEffect(() => {
+    const checkSession = async () => {
+      try {
+        const supabase = createClient();
+        await supabase.auth.getSession();
+      } catch {
+        /* Sesión no disponible, se ignora */
+      } finally {
+        setIsSessionChecking(false);
+      }
+    };
+    checkSession();
+  }, []);
 
   const handleSubmit = useCallback(
     async (event: FormEvent<HTMLFormElement>) => {
@@ -140,14 +157,28 @@ export default function AuthRegisterPage() {
     [email, password, confirmPassword, router]
   );
 
+  // Mientras se verifica la sesión, mostrar esqueleto premium en lugar del formulario
+  if (isSessionChecking) {
+    return (
+      <main className="min-h-screen w-full flex bg-[#f8fafc] overflow-hidden">
+        <section className="w-full md:w-1/2 flex flex-col justify-center items-center p-4 md:p-8 overflow-y-auto">
+          <PremiumSkeleton />
+        </section>
+        <section className="hidden md:flex md:w-1/2 relative bg-[#f3e8ff] overflow-hidden items-center justify-center">
+          <HeroArt className="max-h-[85vh] w-auto" />
+        </section>
+      </main>
+    );
+  }
+
   return (
-    <main className="flex min-h-screen w-full flex-col bg-white lg:h-screen lg:flex-row lg:overflow-hidden">
+    <main className="min-h-screen w-full flex bg-[#f8fafc] overflow-hidden">
       {/* ---------------------------------------------------------------- */}
-      {/* Formulario de registro                                             */}
+      {/* Formulario de registro                                           */}
       {/* ---------------------------------------------------------------- */}
-      <section className="relative flex w-full flex-1 items-center justify-center overflow-hidden px-4 py-8 sm:px-6 lg:bg-white lg:px-10 lg:py-12">
-        <div className="relative w-full max-w-[548px]">
-          <div className="rounded-[30px] bg-white p-6 sm:p-9 lg:border lg:border-[#e2e4ee] lg:px-10 lg:pb-12 lg:pt-14 lg:shadow-xl">
+      <section className="w-full md:w-1/2 flex flex-col justify-center items-center p-4 md:p-8 overflow-y-auto">
+        <div className="relative w-full max-w-md">
+          <div className="rounded-3xl bg-white p-8 md:p-10 shadow-xl">
             <div className="text-center">
               <h2 className="text-[30px] font-bold tracking-[-0.04em] text-[#101116] sm:text-[32px]">
                 Create your account
@@ -337,130 +368,13 @@ export default function AuthRegisterPage() {
       </section>
 
       {/* ---------------------------------------------------------------- */}
-      {/* Héroe: solo escritorio                                             */}
+      {/* Panel del Robot (solo escritorio)                                */}
       {/* ---------------------------------------------------------------- */}
-      <section
-        className="relative hidden overflow-hidden lg:flex lg:h-screen lg:min-h-[700px] lg:w-[55%] lg:flex-col"
-        style={{
-          background:
-            "radial-gradient(120% 110% at 12% 0%, #f7f3ff 0%, #fcfbff 36%, #f1ebff 66%, #e8dfff 100%)",
-        }}
-      >
-        {/* Decoración de fondo */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute -right-32 -top-32 h-[26rem] w-[26rem] rounded-full bg-[#c9b8ff]/35 blur-3xl" />
-          <div className="absolute -right-20 top-[3%] h-[24rem] w-[24rem] rounded-full border border-[rgba(255,255,255,0.45)]" />
-          <div className="absolute -right-4 top-[12%] h-[16rem] w-[16rem] rounded-full border border-[rgba(255,255,255,0.35)]" />
-          <div
-            className="absolute -bottom-[40%] -left-[24%] h-[74%] w-[86%] -rotate-[16deg] rounded-[48%] opacity-70 blur-[6px]"
-            style={{
-              background:
-                "radial-gradient(closest-side, #7a5bf7 0%, #8f75ff 58%, rgba(143,117,255,0) 100%)",
-            }}
-          />
-          <div
-            className="absolute -bottom-[24%] left-[14%] h-[34%] w-[50%] -rotate-[12deg] rounded-[50%] opacity-60 blur-2xl"
-            style={{
-              background:
-                "radial-gradient(closest-side, #b7a4ff 0%, rgba(183,164,255,0) 100%)",
-            }}
-          />
-          <div className="absolute left-[8%] top-[8%] h-[68%] w-[118%] rotate-[-10deg] rounded-[50%] border-t border-[rgba(255,255,255,0.5)]" />
-          <div className="absolute left-[2%] top-[3%] h-[80%] w-[126%] rotate-[8deg] rounded-[50%] border-t border-[rgba(255,255,255,0.3)]" />
-        </div>
-
-        {/* Logo */}
-        <div className="relative z-30 px-[4.4vw] pt-9 xl:pt-10">
-          <a
-            href="/"
-            className="inline-flex items-center gap-2.5 rounded-xl outline-none focus-visible:ring-4 focus-visible:ring-[#5f3fee]/20"
-            aria-label="Ir al inicio de Numination"
-          >
-            <img
-              src="/assets/img/auth/numination-mark.png"
-              alt=""
-              width={291}
-              height={320}
-              className="h-10 w-auto xl:h-11"
-            />
-            <span className="text-[24px] font-extrabold tracking-[-0.035em] text-[#15161d] xl:text-[27px]">
-              Numination.
-            </span>
-          </a>
-        </div>
-
-        {/* Titular */}
-        <div className="relative z-20 mt-[10vh] max-w-[640px] pl-[6.3vw] pr-8">
-          <h1 className="text-[clamp(2.9rem,4.55vw,4.85rem)] font-extrabold leading-[1.01] tracking-[-0.045em] text-[#0c0d12]">
-            Welcome to
-            <br />
-            <span className="text-[#302d86]">Numination.</span>
-          </h1>
-          <p className="mt-6 max-w-[380px] text-[clamp(1.05rem,1.55vw,1.6rem)] font-medium leading-[1.5] text-[#5b5e78]">
-            Your ideas. Your intelligence.
-            <br />
-            Your possibilities.
-          </p>
-        </div>
-
-        {/* Robot */}
-        <HeroArt className="pointer-events-none absolute bottom-0 right-[-14%] z-10 w-[80%] max-w-[700px] xl:right-[-12%]" />
-
-        {/* Tarjeta glass superior */}
-        <div className="absolute right-[2%] top-[20%] z-20 w-[clamp(150px,15vw,215px)] rotate-[7deg] rounded-[26px] border border-[rgba(255,255,255,0.72)] bg-[rgba(255,255,255,0.42)] px-4 py-8 shadow-[0_20px_50px_-24px_rgba(76,55,168,0.45)] backdrop-blur-md xl:px-5 xl:py-9">
-          <div className="flex items-center gap-4">
-            <Sparkles
-              className="h-10 w-10 shrink-0 text-[#8f74f7] drop-shadow-[0_8px_16px_rgba(124,77,255,0.4)]"
-              strokeWidth={2.2}
-            />
-            <span className="flex flex-1 flex-col gap-2">
-              <span className="h-[7px] w-full rounded-full bg-[#7a60e8]/25" />
-              <span className="h-[7px] w-2/3 rounded-full bg-[#7a60e8]/20" />
-            </span>
-          </div>
-        </div>
-
-        {/* Tarjeta glass intermedia */}
-        <div className="absolute left-[22%] top-[56%] z-20 hidden w-[clamp(140px,14vw,198px)] -rotate-[11deg] items-center justify-center rounded-[24px] border border-[rgba(255,255,255,0.72)] bg-[rgba(255,255,255,0.42)] px-6 py-10 shadow-[0_20px_50px_-24px_rgba(76,55,168,0.4)] backdrop-blur-md xl:flex">
-          <Code2Icon className="h-10 w-10 text-[#8b74f8]" strokeWidth={1.8} aria-hidden="true" />
-        </div>
-
-        {/* Tarjeta glass tenue inferior derecha */}
-        <div className="absolute right-[-6%] top-[70%] z-0 h-24 w-32 rotate-[14deg] rounded-[22px] border border-[rgba(255,255,255,0.4)] bg-[rgba(255,255,255,0.22)] shadow-[0_16px_40px_-26px_rgba(76,55,168,0.35)] backdrop-blur-sm" />
-
-        {/* Insignia inferior */}
-        <div className="absolute bottom-[8vh] left-[3.3vw] z-30 flex w-[clamp(280px,21.2vw,322px)] items-center gap-4 rounded-[22px] border border-[rgba(255,255,255,0.12)] bg-[#232b53]/85 px-6 py-5 text-[#ffffff] shadow-[0_24px_60px_-24px_rgba(22,27,60,0.75)] backdrop-blur-xl xl:px-7">
-          <Zap className="h-7 w-7 shrink-0 fill-white text-[#ffffff]" strokeWidth={2} />
-          <div className="min-w-0">
-            <p className="text-[19px] font-bold leading-tight tracking-[-0.01em]">
-              AI without limits.
-            </p>
-            <p className="mt-0.5 text-[15px] font-medium text-[rgba(255,255,255,0.82)]">
-              Create. Think. Build.
-            </p>
-          </div>
-        </div>
+      <section className="hidden md:flex md:w-1/2 relative bg-[#f3e8ff] overflow-hidden items-center justify-center">
+        <HeroArt className="max-h-[85vh] w-auto" />
       </section>
     </main>
   );
 }
 
-function Code2Icon({ className, strokeWidth, ariaHidden }: { className?: string; strokeWidth?: number; ariaHidden?: boolean }) {
-  return (
-    <svg
-      className={className}
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={strokeWidth ?? 1.8}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden={ariaHidden ?? true}
-    >
-      <polyline points="16 18 22 12 16 6" />
-      <polyline points="8 6 2 12 8 18" />
-    </svg>
-  );
-}
+

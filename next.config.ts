@@ -35,8 +35,6 @@ const nextConfig: NextConfig = {
       { source: "/coder.html", destination: "/coder", permanent: true },
       { source: "/auth/login.html", destination: "/login", permanent: true },
       { source: "/login.html", destination: "/login", permanent: true },
-      // Ruta legacy sin extensión: /auth/login -> /login (evita 404 tras la migración a TSX)
-      { source: "/auth/login", destination: "/login", permanent: true },
     ];
   },
 

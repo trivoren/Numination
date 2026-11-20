@@ -2,6 +2,7 @@
 
 import { useCallback, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
@@ -300,12 +301,12 @@ export default function LoginScreen() {
 
             <p className="mt-9 text-center text-[14.5px] font-medium text-[#6f7387] sm:mt-10 sm:text-[15px]">
               Don&apos;t have an account?{" "}
-              <a
-                href="/auth/login"
+              <Link
+                href="/auth/register"
                 className="font-extrabold text-[#17181d] underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-[#302d86]"
               >
                 Sign up
-              </a>
+              </Link>
             </p>
           </div>
         </div>

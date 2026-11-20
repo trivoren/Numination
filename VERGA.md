@@ -434,9 +434,18 @@ export default nextConfig;
 - No hay rewrites, redirects, crons ni regiones definidas [VERIFICADO]
 - Headers de seguridad aplicados a todas las rutas [VERIFICADO]
 
-### 3.5 Middleware
+### 3.5 Middleware y Proxy (actualizado 2026-11-20)
 
-No existe middleware.ts ni middleware.js en la raíz del proyecto [VERIFICADO]. La autenticación se maneja dentro del servidor Express (src/index.js) y del Edge Function de Supabase (supabase/functions/api/_shared/auth.ts) [INFERIDO].
+| Archivo | Propósito | Estado |
+|---------|-----------|--------|
+| `proxy.ts` | Middleware unificado: proxy de subdominios + refresco de sesión Supabase via `@supabase/ssr` | [VERIFICADO] |
+| `lib/supabase/client.ts` | Cliente de Supabase para navegador (createBrowserClient) con proxy `/supabase-auth` | [VERIFICADO] |
+| `lib/supabase/server.ts` | Cliente de Supabase para servidor (createServerClient) con cookies de next/headers | [VERIFICADO] |
+| `lib/supabase/middleware.ts` | Utilidad de sesión Supabase para middlewares y Route Handlers | [VERIFICADO] |
+| `next.config.ts` | Rewrites: `/supabase-auth/:path*` → Supabase, `/api/:path*` → Edge Function de Supabase | [VERIFICADO] |
+| `npm run build` | Compilación exitosa, TypeScript limpio, 77 rutas generadas | [VERIFICADO] |
+
+Nota: `middleware.ts` en la raíz fue eliminado para evitar conflicto con `proxy.ts` (Next.js no permite ambos simultáneamente). La lógica de sesión Supabase se integró en `proxy.ts`.
 
 ### 3.6 Archivos de versión de Node
 

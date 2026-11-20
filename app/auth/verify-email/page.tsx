@@ -8,8 +8,8 @@ import Link from "next/link";
 import { CheckCircle2, Lock, Mail, Zap } from "lucide-react";
 import { fetchWithTimeout } from "@/lib/fetchWithTimeout";
 import { createClient } from "@/app/lib/supabase/client";
-import HeroArt from "@/components/auth/HeroArt";
 import PremiumSkeleton from "@/components/auth/PremiumSkeleton";
+import AuthHeroPanel from "@/components/auth/AuthHeroPanel";
 
 /**
  * Contenido de la pantalla. Se aísla dentro de <Suspense> porque
@@ -130,7 +130,7 @@ function VerifyEmailContent() {
           <PremiumSkeleton />
         </section>
         <section className="hidden md:flex md:w-1/2 relative bg-[#f3e8ff] overflow-hidden items-center justify-center">
-          <HeroArt className="max-h-[85vh] w-auto" />
+          <AuthHeroPanel />
         </section>
       </main>
     );
@@ -243,9 +243,7 @@ function VerifyEmailContent() {
       </section>
 
       {/* Lado derecho: panel del robot (solo escritorio) */}
-      <section className="hidden md:flex md:w-1/2 relative bg-[#f3e8ff] overflow-hidden items-center justify-center">
-        <HeroArt className="max-h-[85vh] w-auto" />
-      </section>
+      <AuthHeroPanel />
     </main>
   );
 }

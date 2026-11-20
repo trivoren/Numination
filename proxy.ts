@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { createServerClient } from "@supabase/ssr";
 
 type Service = "chat" | "coder" | "docs" | "status";
 
@@ -62,7 +63,35 @@ function rewriteToService(
   return response;
 }
 
-export function proxy(request: NextRequest) {
+async function updateSupabaseSession(
+  request: NextRequest,
+  response: NextResponse
+): Promise<NextResponse> {
+  try {
+    const supabase = createServerClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+      {
+        cookies: {
+          getAll() {
+            return request.cookies.getAll();
+          },
+          setAll(cookiesToSet) {
+            cookiesToSet.forEach(({ name, value, options }) => {
+              response.cookies.set(name, value, options);
+            });
+          },
+        },
+      }
+    );
+    await supabase.auth.getUser();
+  } catch {
+    /* Sesión no disponible, se ignora */
+  }
+  return response;
+}
+
+export async function proxy(request: NextRequest) {
   const hostname = getRequestHost(request);
   const pathname = request.nextUrl.pathname;
 
@@ -74,7 +103,9 @@ export function proxy(request: NextRequest) {
     pathname === "/favicon.ico" ||
     pathname === "/icon.png"
   ) {
-    return NextResponse.next();
+    const response = NextResponse.next();
+    await updateSupabaseSession(request, response);
+    return response;
   }
 
   // 1. Mantener las rutas principales en el mismo dominio. Solo se redirigen
@@ -88,20 +119,28 @@ export function proxy(request: NextRequest) {
 
     if (match) {
       const remainder = pathname.slice(match.prefix.length) || "/";
-      return redirectToService(
+      const response = redirectToService(
         request,
         hostname,
         match.service,
         remainder
       );
+      await updateSupabaseSession(request, response);
+      return response;
     }
 
-    return NextResponse.next();
+    const response = NextResponse.next();
+    await updateSupabaseSession(request, response);
+    return response;
   }
 
   // 2. Identificar el servicio por hostname.
   const service = SERVICES[hostname];
-  if (!service) return NextResponse.next();
+  if (!service) {
+    const response = NextResponse.next();
+    await updateSupabaseSession(request, response);
+    return response;
+  }
 
   let destination: string | null = null;
 
@@ -147,9 +186,15 @@ export function proxy(request: NextRequest) {
       break;
   }
 
-  if (!destination) return NextResponse.next();
+  if (!destination) {
+    const response = NextResponse.next();
+    await updateSupabaseSession(request, response);
+    return response;
+  }
 
-  return rewriteToService(request, service, destination);
+  const response = rewriteToService(request, service, destination);
+  await updateSupabaseSession(request, response);
+  return response;
 }
 
 export const config = {

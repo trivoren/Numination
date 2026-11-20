@@ -4,8 +4,8 @@ import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Lock, ShieldCheck, Zap } from "lucide-react";
 import { createClient } from "@/app/lib/supabase/client";
-import HeroArt from "@/components/auth/HeroArt";
 import PremiumSkeleton from "@/components/auth/PremiumSkeleton";
+import AuthHeroPanel from "@/components/auth/AuthHeroPanel";
 
 /**
  * Pantalla de verificación de edad (/auth/verify-age).
@@ -98,7 +98,7 @@ export default function VerifyAgePage() {
           <PremiumSkeleton />
         </section>
         <section className="hidden md:flex md:w-1/2 relative bg-[#f3e8ff] overflow-hidden items-center justify-center">
-          <HeroArt className="max-h-[85vh] w-auto" />
+          <AuthHeroPanel />
         </section>
       </main>
     );
@@ -179,9 +179,7 @@ export default function VerifyAgePage() {
       </section>
 
       {/* Lado derecho: panel del robot (solo escritorio) */}
-      <section className="hidden md:flex md:w-1/2 relative bg-[#f3e8ff] overflow-hidden items-center justify-center">
-        <HeroArt className="max-h-[85vh] w-auto" />
-      </section>
+      <AuthHeroPanel />
     </main>
   );
 }

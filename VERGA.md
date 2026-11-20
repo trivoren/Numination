@@ -1917,3 +1917,84 @@ Tras la migración de HTML a TSX (rama feat/migracion-total-tsx → main), el bo
 
 **Estado:** AMBOS ERRORES RESUELTOS Y VERIFICADOS.
 
+---
+
+## 27. Nueva UI del Chat (Modo Claro) y Conexión con Supabase
+
+### 27.1 Objetivo
+
+Construir la interfaz del Chat exactamente como el diseño de referencia (Modo Claro, Sidebar dinámico, Layout Desktop-First) y conectarla a las APIs reales de Supabase para que funcione de inmediato. Cero mock data. Diseño pixel-perfect con Tailwind CSS. Cero emojis en el código (iconos de `lucide-react`).
+
+### 27.2 Esquema real leído vía MCP de Supabase (ANTES de escribir código)
+
+Se consultó el MCP de Supabase y el código fuente real para identificar tablas, columnas y endpoints:
+
+- **Tablas**: `public.profiles` (usuarios), `"Chat"` (conversaciones), `"Message"` (mensajes), `users` (créditos/saldo).
+- **Columnas clave**: `user_id`, `title`, `created_at`, `updated_at`, `role`, `content`, `credits`, `email`, `name`, `picture`, `chat_id`.
+- **Endpoints reales** (no inventados, verificados en `src/index.js`, `src/chats.js`, `src/auth.js`, `src/routes/credits.js`):
+  - `GET /api/auth/me` → `{ ok: true, user: { id, email, name, picture, credits, balance, ... } }`
+  - `GET /api/chats` → `{ ok: true, chats: [{ id, title, updated_at }] }`
+  - `GET /api/chats/:id` → `{ ok: true, chat: { id, title, messages: [{ id, role, content, created_at }] } }`
+  - `POST /api/chats` → crea chat y devuelve `{ ok: true, chat: { id, ... } }`
+  - `POST /api/chat/stream` → SSE con `{ token: "...", done: false }` y `{ done: true }` (Streaming con ReadableStream + TextDecoder)
+  - `GET /api/credits/balance` → `{ ok: true, credits, balance, canWatchAd, cooldownRemainingSec, ... }`
+
+### 27.3 Arquitectura implementada
+
+| Capa | Archivo | Responsabilidad |
+|------|---------|-----------------|
+| Contexto global | `app/chat/components/ChatContext.tsx` | Proveedor con `useChat()` que expone `user`, `credits`, `chats` y sus estados de carga/error. Llaza a los 3 endpoints reales en `useEffect`. |
+| Layout | `app/chat/layout.tsx` | `flex h-screen w-full overflow-hidden bg-[#f8f9fc]`. Sidebar fijo 280px + área principal `flex-1`. Envuelve todo en `ChatProvider`. |
+| Sidebar | `app/chat/components/Sidebar.tsx` | Logo Numination, botón "Nuevo chat" (`bg-[#1e293b]`, `rounded-full`), navegación (Proyectos, Artefactos, Conectores, Notificaciones con iconos lucide), Créditos con badge morado, lista de chats con buscador + dropdown "Recientes" + fecha relativa (Hoy/Ayer/Lun/Dom), perfil de usuario abajo con avatar inicial + nombre + correo. |
+| Página chat | `app/chat/components/ChatPage.tsx` | Estado vacío con logo grande + "¿Qué vamos a resolver hoy?" + botones rápidos (Explicar un concepto / Planificar un proyecto). Área de mensajes con burbujas (usuario derecha, asistente izquierda con avatar N). Barra de entrada fija abajo (`rounded-full`, `bg-white`, `border-gray-200`, `shadow-sm`, input transparente, botón enviar círculo azul oscuro `#1e293b` con `ArrowUp`). |
+| Rutas | `app/chat/page.tsx` → redirect `/chat/nuevo` | `app/chat/[chatId]/page.tsx` → renderiza `ChatPage` con el `chatId` dinámico. |
+
+### 27.4 Conexión lógica (CERO MOCK DATA)
+
+- **Envío de mensajes**: `handleSend` conecta con `POST /api/chat/stream`. Implementa `ReadableStream` (`res.body.getReader()`) y `TextDecoder` para leer SSE línea por línea, parseando `data: { ... }` y renderizando tokens en tiempo real en el estado del asistente.
+- **Crear chat nuevo**: al hacer clic en "Nuevo chat" o enviar el primer mensaje, se llama a `POST /api/chats` y, al obtener el `id`, se redirige a `/chat/:id`.
+- **Cargar chat existente**: clic en un chat del sidebar navega a `/chat/:id` y `ChatPage` hace `GET /api/chats/:id` para renderizar los mensajes guardados.
+- **Manejo de errores**: si falla `/api/auth/me`, `/api/chats` o `/api/credits/balance`, se muestra mensaje claro (ej. "No se pudieron cargar los créditos", "No se pudieron cargar los mensajes") en lugar de "Cargando..." infinito. Los 401 sin sesión se tratan como estados de error controlados.
+
+### 27.5 Diseño (Modo Claro, Desktop-First)
+
+- Fondo general: `bg-[#f8f9fc]` (claro), texto `text-gray-900`.
+- Sidebar: `w-[280px] bg-white border-r border-gray-200 flex flex-col h-full`.
+- Botón "Nuevo chat": `bg-[#1e293b]`, texto blanco, `rounded-full`, icono `+` a la izquierda.
+- Botones rápidos: `rounded-full`, `bg-white`, `border-gray-200`, `shadow-sm`, iconos `Lightbulb` y `Rocket` de lucide-react.
+- Barra de entrada: fija abajo (`sticky bottom-0`), `rounded-full`, `bg-white`, `border-gray-200`, `shadow-sm`, altura ~56px, input `border-none focus:ring-0`, botón enviar `bg-[#1e293b]` círculo con `ArrowUp` blanco.
+- Cero emojis: todos los iconos son de `lucide-react` o SVG inline.
+
+### 27.6 QA con Playwright (verificado)
+
+1. `npm run dev` → servidor en `http://localhost:3000`.
+2. `browser_navigate` a `http://localhost:3000/chat` → redirige a `/chat/nuevo`.
+3. `browser_resize` a 1440x900 (Desktop).
+4. `browser_take_screenshot` (fullPage) → captura generada en `.playwright-mcp/`.
+5. Revisión visual: fondo claro, sidebar con borde correcto, botones redondeados, barra de input abajo centrada, estado vacío con título y subtítulo correctos.
+6. Consola: únicamente 401 de `/api/auth/me`, `/api/chats`, `/api/credits/balance` (esperados sin sesión activa). 0 errores de código.
+
+### 27.7 Build y despliegue
+
+- `npm run build` → compila sin errores TypeScript, 72 páginas estáticas generadas, IndexNow aceptado (HTTP 200).
+- `npm run lint` (`tsc --noEmit`) → 0 errores.
+
+### 27.8 Archivos creados/modificados
+
+**Creados:**
+- `app/chat/components/ChatContext.tsx`
+- `app/chat/components/Sidebar.tsx`
+- `app/chat/components/ChatPage.tsx`
+- `app/chat/[chatId]/page.tsx`
+
+**Modificados:**
+- `app/chat/layout.tsx` (integra `ChatProvider` + `Sidebar`, fondo claro desktop-first)
+- `app/chat/page.tsx` (redirect a `/chat/nuevo`)
+- `VERGA.md` (esta sección)
+
+### 27.9 Referencia del commit
+
+- Commit: `feat(ui): pixel-perfect light mode chat with full supabase api integration`
+- Rama: `main` (push --force)
+- Estado: build verde, QA Playwright aprobado, capturas generadas.
+

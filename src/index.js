@@ -10,7 +10,12 @@ import { fileURLToPath } from 'node:url';
 import cookieParser from 'cookie-parser';
 import { GoogleGenAI } from '@google/genai';
 import Groq from 'groq-sdk';
-import OpenAI from 'openai';
+let OpenAI = null;
+try {
+  OpenAI = (await import('openai')).default;
+} catch {
+  OpenAI = null;
+}
 
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    INFRAESTRUCTURA
@@ -209,7 +214,7 @@ function geminiCooldown(entry, ms = CFG.geminiCooldownMs) {
    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
 const groq = KEYS.GROQ ? new Groq({ apiKey: KEYS.GROQ }) : null;
-const nvidia = KEYS.NV
+const nvidia = KEYS.NV && OpenAI
   ? new OpenAI({
       apiKey: KEYS.NV,
       baseURL: 'https://integrate.api.nvidia.com/v1',
@@ -1554,7 +1559,7 @@ app.post('/api/voice/tts', requireAuth, async (req, res) => {
       } catch (e) { LOG.warn('ElevenLabs fallÃ³', { error: e.message }); }
     }
 
-    if (CFG.voiceOpenAIKey) {
+    if (CFG.voiceOpenAIKey && OpenAI) {
       try {
         const openai = new OpenAI({ apiKey: CFG.voiceOpenAIKey });
         const mp3 = await openai.audio.speech.create({ model: 'tts-1', voice: voice === 'default' ? 'alloy' : voice, input: String(text).slice(0, 4000) });
@@ -1573,6 +1578,7 @@ app.post('/api/voice/stt', requireAuth, async (req, res) => {
     const { audio, mime = 'audio/webm' } = req.body || {};
     if (!audio) return res.status(400).json({ ok: false, error: 'audio requerido' });
     if (!CFG.voiceOpenAIKey) return res.status(501).json({ ok: false, error: 'Server STT no configurado.', hint: 'ConfigurÃ¡ OPENAI_API_KEY' });
+    if (!OpenAI) return res.status(501).json({ ok: false, error: 'Server STT no configurado: módulo OpenAI no disponible.' });
 
     const openai = new OpenAI({ apiKey: CFG.voiceOpenAIKey });
     const file = new File([Buffer.from(audio, 'base64')], 'audio.webm', { type: mime });

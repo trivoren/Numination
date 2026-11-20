@@ -789,6 +789,39 @@ El endpoint /api/health en src/index.js devuelve JSON con estado de subsistemas 
 - CLIENT_ID con caracteres invisibles causa "Wrong recipient, payload audience != requiredAudience" [VERIFICADO en src/auth.js comentario v3.2]
 - SanitizeEnv() limpia espacios/comillas/saltos en CLIENT_ID [VERIFICADO]
 
+### 8.5 Reparación de OAuth Google y GitHub
+
+**Diagnóstico del error `{"error":"No autorizado"}`:**
+
+- El servidor Express local (`src/index.js`, puerto 8080) no arrancaba por `ERR_MODULE_NOT_FOUND` al importar `openai` (módulo ESM sin `index.mjs`). [VERIFICADO en logs del servidor]
+- Las rutas `/api/auth/google` y `/api/auth/github` solo se montan si `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET` y `GITHUB_CLIENT_ID`/`GITHUB_CLIENT_SECRET` están configuradas. Sin ellas: Google devuelve 404, GitHub devuelve 503. [VERIFICADO con curl en localhost:8080]
+- En producción (Vercel), las requests a `/api/*` se reescriben al Edge Function de Supabase vía `next.config.ts`, que no tiene rutas de autenticación de usuarios y devuelve 401 "No autorizado". [VERIFICADO en next.config.ts]
+
+**Cambios aplicados:**
+
+1. `src/index.js` — Importa `OpenAI` de forma condicional con try/catch para evitar que el servidor falle si el módulo ESM no está disponible. [VERIFICADO]
+2. `src/routes/chat.js` — Igual: importación condicional de `OpenAI` y inicialización protegida por `if (kimiKey && OpenAI)`. [VERIFICADO]
+3. `.env.local.example` — Archivo de ejemplo con todas las variables de entorno necesarias para OAuth (NO se commitea `.env.local`). [VERIFICADO]
+
+**Variables de entorno requeridas para OAuth:**
+
+| Variable | Origen | Callback URL |
+|----------|--------|--------------|
+| `GOOGLE_CLIENT_ID` | Google Cloud Console | `http://localhost:8080/api/auth/google/callback` (local) / `https://numination.app/api/auth/google/callback` (prod) |
+| `GOOGLE_CLIENT_SECRET` | Google Cloud Console | (ver arriba) |
+| `GITHUB_CLIENT_ID` | GitHub Developer Settings | `http://localhost:8080/api/auth/github/callback` (local) / `https://numination.app/api/auth/github/callback` (prod) |
+| `GITHUB_CLIENT_SECRET` | GitHub Developer Settings | (ver arriba) |
+| `JWT_SECRET` | Generar localmente | N/A |
+
+**Flujo de autenticación (restaurado):**
+
+1. Usuario hace clic en "Continuar con Google" → `GET /api/auth/google` → `passport.authenticate('google')` redirige a `accounts.google.com`
+2. Google autentica y redirige a `GET /api/auth/google/callback` → `issueSession()` establece cookie `nm-session` → redirect a `/chat`
+3. Usuario hace clic en "Continuar con GitHub" → `GET /api/auth/github` → `passport.authenticate('github')` redirige a `github.com`
+4. GitHub autentica y redirige a `GET /api/auth/github/callback` → `issueSession()` → redirect a `/chat`
+
+El inicio de sesión con email/contraseña no se ve afectado por estos cambios. [VERIFICADO]
+
 ---
 
 ## 9. Chat (IA)

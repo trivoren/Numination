@@ -23,7 +23,12 @@ import express from 'express';
 import crypto from 'node:crypto';
 import Groq from 'groq-sdk';
 import { GoogleGenAI } from '@google/genai';
-import OpenAI from 'openai';
+let OpenAI = null;
+try {
+  OpenAI = (await import('openai')).default;
+} catch {
+  OpenAI = null;
+}
 
 import { requireAuth } from '../middleware/auth.js';
 import {
@@ -79,7 +84,7 @@ function resolveClients() {
 
   // Kimi / NVIDIA NIM (OpenAI-compatible)
   try {
-    if (kimiKey) {
+    if (kimiKey && OpenAI) {
       nvidiaClient = new OpenAI({
         apiKey: kimiKey,
         baseURL:

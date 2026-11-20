@@ -1,5 +1,7 @@
 "use client";
 
+export const dynamic = "force-dynamic";
+
 import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Lock, ShieldCheck, Zap } from "lucide-react";
@@ -16,7 +18,9 @@ export default function VerifyAgePage() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const supabase = createClient();
+  // Solo en cliente: createBrowserClient requiere las variables de entorno
+  // del navegador y no debe inicializarse durante el prerenderizado del servidor.
+  const supabase = typeof window !== "undefined" ? createClient() : null;
 
   const handleToggle = () => setIsChecked(!isChecked);
 
@@ -26,6 +30,7 @@ export default function VerifyAgePage() {
     setIsLoading(true);
 
     try {
+      if (!supabase) return;
       const { data: sessionData, error: sessionError } =
         await supabase.auth.getSession();
       if (sessionError || !sessionData.session) {
@@ -57,6 +62,7 @@ export default function VerifyAgePage() {
   const handleUnderage = async () => {
     setError("");
     try {
+      if (!supabase) return;
       await supabase.auth.signOut();
     } catch {
       {/* ignorar error de signOut */}

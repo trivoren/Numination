@@ -822,6 +822,37 @@ El endpoint /api/health en src/index.js devuelve JSON con estado de subsistemas 
 
 El inicio de sesión con email/contraseña no se ve afectado por estos cambios. [VERIFICADO]
 
+### 8.6 Ruta de callback de OAuth (Next.js)
+
+- **Archivo**: `app/auth/callback/route.ts` [VERIFICADO]
+- **Tipo**: Route Handler de Next.js App Router (sin `"use client"`) [VERIFICADO]
+- **Flujo**: Captura el parámetro `code` de la URL, usa `createServerClient` de `@supabase/ssr` para intercambiarlo por una sesión válida mediante `exchangeCodeForSession`, y redirige a `/chat` en caso de éxito o a `/auth/login?error=oauth_failed` en caso de fallo [VERIFICADO]
+- **Cookies**: Maneja correctamente las cookies de sesión mediante `NextResponse.next()` + `setAll` + propagación a la respuesta de redirect [VERIFICADO]
+- **Compilación**: TypeScript compila sin errores (`tsc --noEmit` limpio) [VERIFICADO]
+
+**Variables de entorno requeridas para el cliente de Supabase:**
+
+| Variable | Origen |
+|----------|--------|
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase → Settings → API → Project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase → Settings → API → anon public |
+
+**Redirecciones de OAuth:**
+
+| Paso | Origen | Destino |
+|------|--------|---------|
+| Inicio OAuth | Botón "Continuar con Google/GitHub" | `supabase.auth.signInWithOAuth({ provider, options: { redirectTo: origin + '/auth/callback' } })` |
+| Callback | `/auth/callback?code=...` | `exchangeCodeForSession` → set cookies → redirect `/chat` |
+| Error | Cualquier fallo de OAuth | `/auth/login?error=oauth_failed` |
+
+**Frontend actualizado:**
+
+- `components/auth/LoginScreen.tsx` — Botones Google/GitHub usan `supabase.auth.signInWithOAuth` con `redirectTo` a `/auth/callback` [VERIFICADO]
+- `app/auth/register/page.tsx` — Botones Google/GitHub usan `supabase.auth.signInWithOAuth` con `redirectTo` a `/auth/callback` [VERIFICADO]
+- `app/lib/supabase/client.ts` — Nuevo archivo con `createClient()` usando `createBrowserClient` de `@supabase/ssr` [VERIFICADO]
+
+El inicio de sesión con email/contraseña continúa usando `fetchWithTimeout("/api/auth/login", ...)` y `router.push("/chat")` sin cambios. [VERIFICADO]
+
 ---
 
 ## 9. Chat (IA)

@@ -14,6 +14,7 @@ import {
   Zap,
 } from "lucide-react";
 import { fetchWithTimeout } from "@/lib/fetchWithTimeout";
+import { createClient } from "@/app/lib/supabase/client";
 import HeroArt from "@/components/auth/HeroArt";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -288,7 +289,13 @@ export default function AuthRegisterPage() {
               <button
                 type="button"
                 onClick={() => {
-                  window.location.href = "/api/auth/google";
+                  const supabase = createClient();
+                  void supabase.auth.signInWithOAuth({
+                    provider: "google",
+                    options: {
+                      redirectTo: `${window.location.origin}/auth/callback`,
+                    },
+                  });
                 }}
                 disabled={isLoading}
                 aria-label="Continuar con Google"
@@ -300,7 +307,13 @@ export default function AuthRegisterPage() {
               <button
                 type="button"
                 onClick={() => {
-                  window.location.href = "/api/auth/github";
+                  const supabase = createClient();
+                  void supabase.auth.signInWithOAuth({
+                    provider: "github",
+                    options: {
+                      redirectTo: `${window.location.origin}/auth/callback`,
+                    },
+                  });
                 }}
                 disabled={isLoading}
                 aria-label="Continuar con GitHub"

@@ -40,6 +40,12 @@ const nextConfig: NextConfig = {
 
   async rewrites() {
     return [
+      // Proxy para Supabase Auth (oculta el dominio .supabase.co)
+      {
+        source: "/supabase-auth/:path*",
+        destination:
+          "https://whxqciwphwgzcshejpty.supabase.co/:path*",
+      },
       {
         source: "/api/:path*",
         destination:

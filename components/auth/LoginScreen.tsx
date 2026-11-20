@@ -17,8 +17,8 @@ import {
 } from "lucide-react";
 import { fetchWithTimeout } from "@/lib/fetchWithTimeout";
 import { createClient } from "@/app/lib/supabase/client";
-import HeroArt from "./HeroArt";
 import PremiumSkeleton from "./PremiumSkeleton";
+import AuthHeroPanel from "./AuthHeroPanel";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -162,7 +162,7 @@ export default function LoginScreen() {
           <PremiumSkeleton />
         </section>
         <section className="hidden md:flex md:w-1/2 relative bg-[#f3e8ff] overflow-hidden items-center justify-center">
-          <HeroArt className="max-h-[85vh] w-auto" />
+          <AuthHeroPanel />
         </section>
       </main>
     );
@@ -315,7 +315,7 @@ export default function LoginScreen() {
                   void supabase.auth.signInWithOAuth({
                     provider: "google",
                     options: {
-                      redirectTo: `${window.location.origin}/auth/callback`,
+                      redirectTo: "https://numination.app/auth/callback",
                     },
                   });
                 }}
@@ -333,7 +333,7 @@ export default function LoginScreen() {
                   void supabase.auth.signInWithOAuth({
                     provider: "github",
                     options: {
-                      redirectTo: `${window.location.origin}/auth/callback`,
+                      redirectTo: "https://numination.app/auth/callback",
                     },
                   });
                 }}
@@ -359,11 +359,9 @@ export default function LoginScreen() {
       </section>
 
       {/* ---------------------------------------------------------------- */}
-      {/* Panel del Robot (solo escritorio)                                */}
+      {/* Panel derecho Hero (solo escritorio)                               */}
       {/* ---------------------------------------------------------------- */}
-      <section className="hidden md:flex md:w-1/2 relative bg-[#f3e8ff] overflow-hidden items-center justify-center">
-        <HeroArt className="max-h-[85vh] w-auto" />
-      </section>
+      <AuthHeroPanel />
     </main>
   );
 }

@@ -1853,6 +1853,19 @@ Archivos creados: `docs/indexacion.md`, `docs/analitica.md`.
 | Fase 2 | Layout y sidebar del chat | app/chat/layout.tsx | Completado | Playwright OK - 1440x900, sidebar 280px no aplastado, área derecha vacía, 0 errores | 0 errores |
 | Fase 3 | Área principal del chat | app/chat/page.tsx | Completado | Playwright OK - estado vacío renderizado, input fijo inferior, streaming SSE, 0 errores | 0 errores |
 | Fase 4 | Coder IDE | app/coder/page.tsx | Completado | Playwright OK - 0 errores consola, compila y renderiza. /coder requiere sesion (redirige a /login sin auth). | 0 errores |
-| Fase 5 | Ruteo y eliminación de HTMLs | next.config.ts, purga de public/ | En progreso | - | - |
-| Fase 6 | QA final y despliegue | build, start, Playwright, push | Pendiente | - | - |
+| Fase 5 | Ruteo y eliminación de HTMLs | next.config.ts, purga de public/ | Completado | rewrites eliminados, redirects 308 añadidos, HTMLs y JS/CSS legacy borrados | 0 errores |
+| Fase 6 | QA final y despliegue | build, start, Playwright, push | Completado | build verde, 4 rutas 200 y 0 errores consola, screenshots generados | 0 errores |
+
+---
+
+## Referencia del commit final (migración total a TSX)
+
+- **Rama**: feat/migracion-total-tsx → main (push --force)
+- **Commit**: 9cb267a ("feat: full migration to Next.js TSX, Playwright QA, and purged legacy HTML")
+- **URL de producción**: https://numination.app (Vercel, proyecto numination.chat)
+- **Rutas verificadas (Playwright, localhost:3001)**: /, /login, /chat, /coder — todas 200, 0 errores de consola
+- **Capturas generadas**: home_desktop.png, login_desktop.png, chat_layout_desktop.png, coder_desktop.png
+- **HTMLs eliminados**: public/chat.html, public/coder.html, public/login.html
+- **JS/CSS eliminados**: public/assets/js/auth.js, public/assets/js/api.js, public/assets/css/chat.css
+- **Estado**: MIGRACIÓN COMPLETADA
 

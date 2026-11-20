@@ -456,6 +456,7 @@ La carpeta app/ contiene las páginas del dominio canónico numination.app. Cada
 | /chat | app/page.tsx + rewrite /chat → /chat.html | Servidor (redirige a HTML estático) | Página de chat (HTML estático en public/chat.html) | — |
 | /coder | rewrite /coder → /coder.html | — | IDE web (HTML estático en public/coder.html) | — |
 | /auth/login | rewrite → /login.html | — | Login (HTML estático en public/login.html) | — |
+| /auth/verify-email | app/auth/verify-email/page.tsx | Cliente | Pantalla de verificación de email (split-screen) | Tarjeta blanca, panel héroe con gradiente morado, tarjetas flotantes glass |
 | /docs | app/docs/page.tsx | Servidor | Documentación técnica | — |
 | /docs/[slug] | app/docs/[slug]/page.tsx | Servidor | Artículo de documentación individual | — |
 | /status | app/status/page.tsx | Servidor | Página de estado del sistema | StatusDashboard |
@@ -512,6 +513,16 @@ La carpeta app/ contiene las páginas del dominio canónico numination.app. Cada
 | ui/Reveal.tsx | Animación de revelado | [INFERIDO] |
 
 [VERIFICADO]: Archivos listados en components/. Propósitos de algunos inferidos por nombre.
+
+### 4.4 Pantalla de verificación de email (/auth/verify-email)
+
+- **Ruta**: /auth/verify-email [NUEVO]
+- **Archivo**: app/auth/verify-email/page.tsx [NUEVO]
+- **use client**: Sí [NUEVO]
+- **Layout**: split-screen 50/50 en escritorio, 100% formulario en móvil [NUEVO]
+- **Lado izquierdo**: fondo bg-[#f8f7fa], tarjeta blanca rounded-3xl shadow-xl, icono Mail en círculo lila, título "Check your email.", caja de correo bg-gray-100 con el email (desde ?email= o "tu correo registrado"), botón "Abrir Gmail" (bg-[#1e293b], abre https://mail.google.com en nueva pestaña), botón "Ya confirmé mi correo" (llama a /api/auth/check-verification con fallback a Supabase, redirige a /chat si verificado), enlaces "Reenviar" (/api/auth/resend-verification) y "Usar otra cuenta" (/auth/login) [NUEVO]
+- **Lado derecho**: gradiente radial morado/lavanda (igual que login), logo "Numination.", titular "Un paso más para empezar.", subtítulo, dos tarjetas flotantes glass (check "Verificación enviada / Email enviado con éxito", candado "Acceso seguro"), badge inferior oscuro con icono Zap "Tu espacio de aprendizaje con IA. Rápido. Seguro. Personalizado." [NUEVO]
+- **Consume**: /api/auth/check-verification y /api/auth/resend-verification (requieren sesión); fallback a createClient() de Supabase para getSession [INFERIDO]
 
 ### 4.5 Cómo se llama al backend
 
@@ -664,6 +675,8 @@ El endpoint /api/health en src/index.js devuelve JSON con estado de subsistemas 
 | /api/auth/login | POST | Login, establece cookie nm-session (httpOnly, sameSite=lax, 30 días) | Público |
 | /api/auth/logout | POST | Cierra sesión, borra cookie, incrementa auth_version | Requiere sesión |
 | /api/auth/me | GET | Datos del usuario autenticado | Requiere sesión |
+| /api/auth/check-verification | POST | Comprueba si el email del usuario autenticado está verificado | Requiere sesión |
+| /api/auth/resend-verification | POST | Reenvía el correo de verificación | Requiere sesión |
 | /api/auth/google | GET | Inicio de OAuth con Google | Público |
 | /api/auth/google/callback | GET | Callback de Google OAuth | Público |
 | /api/auth/github | GET | Inicio de OAuth con GitHub | Público |

@@ -14,6 +14,12 @@
       "enabled": true,
       "timeout": 60000
     },
+    "supabase": {
+      "type": "remote",
+      "url": "https://mcp.supabase.com/mcp?features=docs%2Caccount%2Cdatabase%2Cdebugging%2Cdevelopment%2Cfunctions%2Cbranching%2Cfeedback%2Cnotebooks",
+      "enabled": true,
+      "timeout": 60000
+    },
     "tavily": {
       "type": "remote",
       "url": "https://mcp.tavily.com/mcp/",

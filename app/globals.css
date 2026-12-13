@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #f7f8fc;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #eef3fb;
+  --color-surface-container: #e8eef9;
+  --color-surface-container-high: #e1e9f7;
+  --color-surface-container-highest: #d9e3f5;
+  --color-on-surface: #171b26;
+  --color-on-surface-variant: #586074;
+  --color-outline: #646c7c;
+  --color-primary: #003da3;
+  --color-primary-container: #004ac6;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #ffffff;
+  --color-primary-fixed: #e9f0ff;
+  --color-secondary-container: #7c9cff;
+
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo,
+    Consolas, "Liberation Mono", monospace;
+  --font-display-lg: var(--font-geist-sans), system-ui, sans-serif;
+  --font-headline-lg: var(--font-geist-sans), system-ui, sans-serif;
+  --font-headline-md: var(--font-geist-sans), system-ui, sans-serif;
+  --font-headline-sm: var(--font-geist-sans), system-ui, sans-serif;
+  --font-body-lg: var(--font-geist-sans), system-ui, sans-serif;
+  --font-body-md: var(--font-geist-sans), system-ui, sans-serif;
+  --font-body-sm: var(--font-geist-sans), system-ui, sans-serif;
+  --font-label-lg: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-label-md: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --text-display-lg: clamp(2.5rem, 7vw, 3.5rem);
+  --text-display-lg--line-height: 1.05;
+  --text-display-lg--font-weight: 700;
+  --text-display-lg--letter-spacing: -0.035em;
+
+  --text-headline-lg: clamp(2rem, 4.5vw, 2.5rem);
+  --text-headline-lg--line-height: 1.15;
+  --text-headline-lg--font-weight: 700;
+  --text-headline-lg--letter-spacing: -0.025em;
+
+  --text-headline-md: 1.75rem;
+  --text-headline-md--line-height: 1.25;
+  --text-headline-md--font-weight: 650;
+  --text-headline-md--letter-spacing: -0.02em;
+
+  --text-headline-sm: 1.375rem;
+  --text-headline-sm--line-height: 1.3;
+  --text-headline-sm--font-weight: 650;
+  --text-headline-sm--letter-spacing: -0.015em;
+
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.65;
+
+  --text-body-md: 1rem;
+  --text-body-md--line-height: 1.6;
+
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.55;
+
+  --text-label-lg: 0.9375rem;
+  --text-label-lg--line-height: 1.4;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: 0.8125rem;
+  --text-label-md--line-height: 1.4;
+  --text-label-md--font-weight: 600;
+  --text-label-md--letter-spacing: 0.04em;
+
+  --spacing-margin: clamp(1rem, 4vw, 1.5rem);
+  --spacing-gutter: 1.5rem;
+  --spacing-space-xs: 0.5rem;
+  --spacing-space-sm: 0.75rem;
+  --spacing-space-md: 1rem;
+  --spacing-space-lg: 1.5rem;
+  --spacing-space-xl: 3rem;
+
+  --radius-lg: 0.625rem;
+  --radius-xl: 1rem;
+  --radius-download: 1.25rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary-container);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--color-primary-fixed);
+    color: var(--color-primary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

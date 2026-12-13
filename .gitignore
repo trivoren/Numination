@@ -1,0 +1,17 @@
+﻿node_modules/
+.next/
+.vercel/
+dist/
+.env
+.env.local
+.env*.local
+*.bak
+*.bak-*
+*.before-*
+*.backup*
+*.tsbuildinfo
+app/assets/River_View_*.pdf
+supabase/.temp/
+.vercel
+.env*
+.playwright-mcp/

@@ -1,0 +1,219 @@
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  border-bottom: 1px solid var(--docs-border, #e1e5ef);
+  background: var(--docs-topbar-bg, rgba(255, 255, 255, 0.9));
+  backdrop-filter: blur(14px);
+}
+
+@supports not (backdrop-filter: blur(14px)) {
+  .topbar {
+    background: var(--docs-topbar-solid, #ffffff);
+  }
+}
+
+.topbarInner {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  width: 100%;
+  max-width: 1180px;
+  min-height: 64px;
+  margin: 0 auto;
+  padding: 12px 32px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-right: auto;
+  min-width: 0;
+  color: var(--docs-text, #171b26);
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.brand:focus-visible {
+  outline: 2px solid var(--docs-focus, #004ac6);
+  outline-offset: 3px;
+}
+
+.brandLogo {
+  width: auto;
+  height: 28px;
+  object-fit: contain;
+}
+
+.brandName {
+  font-size: 0.9375rem;
+  font-weight: 650;
+  letter-spacing: -0.012em;
+  white-space: nowrap;
+}
+
+.docsButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-height: 36px;
+  padding: 7px 14px;
+  border: 1px solid var(--docs-primary, #004ac6);
+  border-radius: 8px;
+  color: var(--docs-primary, #004ac6);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.docsButton:hover {
+  background: var(--docs-primary-soft, #e9f0ff);
+  color: var(--docs-primary-hover, #003da3);
+}
+
+.docsButton:focus-visible {
+  outline: 2px solid var(--docs-focus, #004ac6);
+  outline-offset: 2px;
+}
+
+.topbarActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* Búsqueda en móvil */
+
+.searchDisclosure {
+  position: relative;
+  min-width: 0;
+}
+
+.searchPanel {
+  display: block;
+}
+
+.searchToggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--docs-border, #e1e5ef);
+  border-radius: 10px;
+  background: var(--docs-surface, #ffffff);
+  color: var(--docs-text, #171b26);
+  cursor: pointer;
+}
+
+.searchToggle:hover {
+  border-color: var(--docs-border-strong, #cfd8e8);
+  color: var(--docs-primary, #004ac6);
+}
+
+.searchToggle:focus-visible {
+  outline: 2px solid var(--docs-focus, #004ac6);
+  outline-offset: 2px;
+}
+
+.userButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--docs-primary, #004ac6);
+  color: var(--docs-on-primary, #ffffff);
+  text-decoration: none;
+  transition: background-color 150ms ease;
+}
+
+.userButton:hover {
+  background: var(--docs-primary-hover, #003da3);
+}
+
+.userButton:focus-visible {
+  outline: 2px solid var(--docs-focus, #004ac6);
+  outline-offset: 3px;
+}
+
+@media (max-width: 820px) {
+  .topbar {
+    position: static;
+  }
+
+  .topbarInner {
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    padding: 12px 24px;
+  }
+
+  .brand {
+    flex: 1 1 auto;
+  }
+
+  .docsButton {
+    order: 2;
+  }
+
+  .topbarActions {
+    order: 3;
+    flex: 1 0 100%;
+  }
+}
+
+@media (max-width: 680px) {
+  .topbarInner {
+    padding: 12px 16px;
+  }
+
+  .docsButton {
+    display: none;
+  }
+
+  .topbarActions {
+    order: 2;
+    flex: 0 0 auto;
+    gap: 10px;
+  }
+
+  .searchToggle {
+    display: inline-flex;
+  }
+
+  .searchPanel {
+    display: none;
+  }
+
+  .searchDisclosure[data-open="true"] .searchPanel {
+    display: block;
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: min(320px, calc(100vw - 32px));
+    padding: 10px;
+    border: 1px solid var(--docs-border, #e1e5ef);
+    border-radius: 12px;
+    background: var(--docs-surface, #ffffff);
+    box-shadow: var(--docs-shadow, 0 10px 30px rgba(15, 23, 42, 0.12));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .docsButton,
+  .userButton {
+    transition: none;
+  }
+}

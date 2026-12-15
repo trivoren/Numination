@@ -13,9 +13,76 @@ const funciones = [
 ];
 
 const planes = [
-  ["Gratis", "$0", "al registrarte", "2.000 créditos de bienvenida"],
-  ["Pro", "$8.50", "USD por 30 días", "5.500 créditos"],
-  ["Ultimate", "$15", "USD por 30 días", "10.000 créditos"],
+  {
+    name: "Basic",
+    price: "$0",
+    note: "Gratis para siempre",
+    credits: "2.000 créditos",
+    features: [
+      "Chat IA",
+      "Coder básico",
+      "Generación de imágenes limitada",
+      "Numi Voice básico",
+      "Historial de conversaciones",
+      "Memoria básica",
+      "Skills básicas",
+      "Subida de archivos",
+    ],
+  },
+  {
+    name: "Pro",
+    price: "$5",
+    note: "USD / mes",
+    credits: "5.500 créditos",
+    features: [
+      "Modelos avanzados",
+      "Coder mejorado",
+      "Imágenes ampliada",
+      "Numi Voice ampliado",
+      "Skills personalizadas",
+      "Memoria ampliada",
+      "Búsqueda web",
+      "Mayor contexto",
+      "Prioridad normal",
+    ],
+  },
+  {
+    name: "Max",
+    price: "$25",
+    note: "USD / mes",
+    credits: "10.000 créditos",
+    features: [
+      "Modelos más potentes",
+      "Coder avanzado",
+      "Análisis de repositorios",
+      "Edición multi-archivo",
+      "Agentes de IA",
+      "Imágenes prioritarias",
+      "Skills avanzadas",
+      "Memoria de proyectos",
+      "Más capacidad de archivos",
+      "Procesamiento prioritario",
+    ],
+  },
+  {
+    name: "Business",
+    price: "$35",
+    note: "USD / mes",
+    credits: "20.500 créditos",
+    features: [
+      "Todo lo de Max",
+      "Espacios compartidos",
+      "Colaboración en equipo",
+      "Roles y permisos",
+      "Memoria compartida",
+      "Agentes empresariales",
+      "Archivos compartidos",
+      "Panel de consumo",
+      "Admin centralizada",
+      "Prioridad máxima",
+      "Soporte prioritario",
+    ],
+  },
 ];
 
 const preguntas = [
@@ -94,13 +161,18 @@ export function Landing() {
         <section id="planes" className={`${s.section} ${s.center}`}>
           <h2>Empieza gratis.</h2>
           <div className={s.plans}>
-            {planes.map(([n, precio, nota, creditos]) => (
-              <article key={n}>
-                <h3>{n}</h3>
+            {planes.map((plan) => (
+              <article key={plan.name}>
+                <h3>{plan.name}</h3>
                 <p>
-                  <strong>{precio}</strong> {nota}
+                  <strong>{plan.price}</strong> {plan.note}
                 </p>
-                <p>{creditos}</p>
+                <p className={s.planCredits}>{plan.credits}</p>
+                <ul className={s.planFeatures}>
+                  {plan.features.map((f) => (
+                    <li key={f}>{f}</li>
+                  ))}
+                </ul>
               </article>
             ))}
           </div>

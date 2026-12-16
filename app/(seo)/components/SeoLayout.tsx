@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { urls } from "@/app/shared/lib/urls";
 import numinationLogo from "@/app/assets/numination.webp";
-import styles from "./SeoLayout.module.css";
+import styles from "./seo.module.css";
 
 interface SeoLayoutProps {
   children: ReactNode;
@@ -37,7 +37,7 @@ export default function SeoLayout({ children, metadata, jsonLd }: SeoLayoutProps
           />
         )}
       </head>
-      <body className={styles.body}>
+      <body className={styles.pageWrapper}>
         <header className={styles.header}>
           <div className={styles.headerInner}>
             <Link className={styles.brand} href={urls.landing} aria-label="Numination">
@@ -53,16 +53,24 @@ export default function SeoLayout({ children, metadata, jsonLd }: SeoLayoutProps
               <span className={styles.brandName}>Numination</span>
             </Link>
             <nav className={styles.nav} aria-label="Navegación principal">
-              <Link className={styles.navLink} href={urls.chat}>Chat</Link>
-              <Link className={styles.navLink} href={urls.chatCoder}>Coder</Link>
-              <Link className={styles.navLink} href={urls.downloads}>Descargas</Link>
-              <Link className={styles.navLink} href={urls.docs}>Documentación</Link>
+              <Link className={styles.navLink} href={urls.chat}>
+                Funciones
+              </Link>
+              <Link className={styles.navLink} href={urls.chatCoder}>
+                Planes
+              </Link>
+              <Link className={styles.navLink} href={urls.docs}>
+                Preguntas
+              </Link>
+              <Link className={styles.navLink} href={urls.downloads}>
+                Docs
+              </Link>
             </nav>
             <Link
               className={styles.cta}
               href={`${urls.chat}/auth/register`}
             >
-              Empezar gratis
+              Entrar
             </Link>
           </div>
         </header>

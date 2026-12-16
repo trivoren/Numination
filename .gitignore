@@ -15,3 +15,6 @@ supabase/.temp/
 .vercel
 .env*
 .playwright-mcp/
+.idea/
+.gitignore
+package-lock.json

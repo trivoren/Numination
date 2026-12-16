@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import styles from "./SeoFaq.module.css";
+import styles from "./seo.module.css";
 
 interface FaqItem {
   question: string;

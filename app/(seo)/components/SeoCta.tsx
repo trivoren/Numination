@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { urls } from "@/app/shared/lib/urls";
-import styles from "./SeoCta.module.css";
+import styles from "./seo.module.css";
 
 interface SeoCtaProps {
   title?: string;
@@ -18,7 +18,7 @@ export function SeoCta({
   className,
 }: SeoCtaProps) {
   return (
-    <section className={`${styles.cta} ${className || ""}`} aria-labelledby="cta-title">
+    <section className={`${styles.ctaSection} ${className || ""}`} aria-labelledby="cta-title">
       <div className={styles.ctaInner}>
         <div className={styles.ctaContent}>
           <h2 id="cta-title" className={styles.ctaTitle}>

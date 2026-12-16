@@ -1,0 +1,102 @@
+[
+  {
+    "slug": "numination-que-es",
+    "viewport": "desktop",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/numination-que-es\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3000/numination-que-es\", waiting until \"networkidle\"\u001b[22m\n"
+  },
+  {
+    "slug": "numination-que-es",
+    "viewport": "mobile",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/numination-que-es\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3000/numination-que-es\", waiting until \"networkidle\"\u001b[22m\n"
+  },
+  {
+    "slug": "ia-para-programar",
+    "viewport": "desktop",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/ia-para-programar\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3000/ia-para-programar\", waiting until \"networkidle\"\u001b[22m\n"
+  },
+  {
+    "slug": "ia-para-programar",
+    "viewport": "mobile",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/ia-para-programar\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3000/ia-para-programar\", waiting until \"networkidle\"\u001b[22m\n"
+  },
+  {
+    "slug": "ia-revisar-codigo",
+    "viewport": "desktop",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/ia-revisar-codigo\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3000/ia-revisar-codigo\", waiting until \"networkidle\"\u001b[22m\n"
+  },
+  {
+    "slug": "ia-revisar-codigo",
+    "viewport": "mobile",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/ia-revisar-codigo\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3000/ia-revisar-codigo\", waiting until \"networkidle\"\u001b[22m\n"
+  },
+  {
+    "slug": "ia-explicar-error",
+    "viewport": "desktop",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/ia-explicar-error\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3000/ia-explicar-error\", waiting until \"networkidle\"\u001b[22m\n"
+  },
+  {
+    "slug": "ia-explicar-error",
+    "viewport": "mobile",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/ia-explicar-error\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3000/ia-explicar-error\", waiting until \"networkidle\"\u001b[22m\n"
+  },
+  {
+    "slug": "ia-para-estudiar",
+    "viewport": "desktop",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/ia-para-estudiar\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3000/ia-para-estudiar\", waiting until \"networkidle\"\u001b[22m\n"
+  },
+  {
+    "slug": "ia-para-estudiar",
+    "viewport": "mobile",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/ia-para-estudiar\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3000/ia-para-estudiar\", waiting until \"networkidle\"\u001b[22m\n"
+  },
+  {
+    "slug": "numination-proyectos",
+    "viewport": "desktop",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/numination-proyectos\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3000/numination-proyectos\", waiting until \"networkidle\"\u001b[22m\n"
+  },
+  {
+    "slug": "numination-proyectos",
+    "viewport": "mobile",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/numination-proyectos\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3000/numination-proyectos\", waiting until \"networkidle\"\u001b[22m\n"
+  },
+  {
+    "slug": "numination-memoria",
+    "viewport": "desktop",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/numination-memoria\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3000/numination-memoria\", waiting until \"networkidle\"\u001b[22m\n"
+  },
+  {
+    "slug": "numination-memoria",
+    "viewport": "mobile",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/numination-memoria\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3000/numination-memoria\", waiting until \"networkidle\"\u001b[22m\n"
+  },
+  {
+    "slug": "numination-creditos",
+    "viewport": "desktop",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/numination-creditos\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3000/numination-creditos\", waiting until \"networkidle\"\u001b[22m\n"
+  },
+  {
+    "slug": "numination-creditos",
+    "viewport": "mobile",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/numination-creditos\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3000/numination-creditos\", waiting until \"networkidle\"\u001b[22m\n"
+  },
+  {
+    "slug": "numination-incognito",
+    "viewport": "desktop",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/numination-incognito\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3000/numination-incognito\", waiting until \"networkidle\"\u001b[22m\n"
+  },
+  {
+    "slug": "numination-incognito",
+    "viewport": "mobile",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/numination-incognito\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3000/numination-incognito\", waiting until \"networkidle\"\u001b[22m\n"
+  },
+  {
+    "slug": "numination-descargar",
+    "viewport": "desktop",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/numination-descargar\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3000/numination-descargar\", waiting until \"networkidle\"\u001b[22m\n"
+  },
+  {
+    "slug": "numination-descargar",
+    "viewport": "mobile",
+    "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/numination-descargar\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3000/numination-descargar\", waiting until \"networkidle\"\u001b[22m\n"
+  }
+]

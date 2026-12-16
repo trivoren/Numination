@@ -1,0 +1,123 @@
+.section {
+  padding: var(--spacing-space-xl) var(--spacing-margin);
+}
+
+.sectionInner {
+  max-width: 48rem;
+  margin: 0 auto;
+}
+
+.heading {
+  font-size: var(--text-headline-md);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--color-on-surface);
+  margin: 0 0 var(--spacing-space-md);
+}
+
+@media (min-width: 768px) {
+  .heading {
+    font-size: var(--text-headline-lg);
+  }
+}
+
+.content {
+  font-size: var(--text-body-md);
+  line-height: 1.6;
+  color: var(--color-on-surface);
+}
+
+.paragraph {
+  margin: 0 0 var(--spacing-space-md);
+  line-height: 1.7;
+}
+
+.paragraph:last-child {
+  margin-bottom: 0;
+}
+
+.stepList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-space-md);
+}
+
+.stepItem {
+  display: flex;
+  gap: var(--spacing-space-md);
+  padding: var(--spacing-space-md);
+  background-color: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-lg);
+  line-height: 1.6;
+}
+
+.stepNumber {
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary);
+  font-weight: 700;
+  font-size: var(--text-label-md);
+  border-radius: var(--radius-lg);
+}
+
+.stepText {
+  flex: 1;
+  padding-top: 0.125rem;
+}
+
+.bulletList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-space-sm);
+}
+
+.bulletItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-space-sm);
+  padding: var(--spacing-space-sm) var(--spacing-space-md);
+  background-color: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-lg);
+  line-height: 1.6;
+}
+
+.bulletItem::before {
+  content: "";
+  flex-shrink: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: 0.5rem;
+  background-color: var(--color-primary-container);
+  border-radius: 50%;
+}
+
+.codeBlock {
+  margin: var(--spacing-space-md) 0;
+  padding: var(--spacing-space-lg);
+  background-color: #1a1f2e;
+  border-radius: var(--radius-lg);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-body-sm);
+  line-height: 1.55;
+  color: #e2e8f0;
+}
+
+.codeBlock code {
+  font-family: inherit;
+  font-size: inherit;
+}

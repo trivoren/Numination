@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { getAllSlugs } from "./(seo)/lib/seo-content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://numination.app";
@@ -12,5 +13,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/legal/privacy`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
   ];
 
-  return staticPages;
+  const seoPages = getAllSlugs().map((slug) => ({
+    url: `${base}/${slug}`,
+    lastModified: now,
+    changeFrequency: "weekly" as const,
+    priority: 0.7,
+  }));
+
+  return [...staticPages, ...seoPages];
 }

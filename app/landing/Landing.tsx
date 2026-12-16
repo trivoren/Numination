@@ -124,7 +124,7 @@ export function Landing() {
       <main id="inicio">
         <section className={s.hero}>
           <h1>Tu chat, tu código y tus proyectos en una sola app.</h1>
-          <p>Pregunta, programa y guarda el contexto sin saltar entre ventanas.</p>
+          <p>IA para chatear y programar: chatea con IA y programa en el mismo lugar, sin cambiar de herramienta.</p>
           <div className={s.actions}>
             <DownloadButton />
             <a href={registro} className={s.ghost}>

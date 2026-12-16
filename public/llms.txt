@@ -1,0 +1,24 @@
+# Numination
+
+Numination es una plataforma que une chat con IA, un IDE y el contexto de tus proyectos en una sola app.
+
+## Enlaces principales
+
+- **Landing**: https://numination.app/
+- **Descargas**: https://numination.app/downloads
+- **Documentación**: https://numination.app/docs
+- **Estado de servicios**: https://numination.app/status
+- **Términos de uso**: https://numination.app/legal/terms
+- **Política de privacidad**: https://numination.app/legal/privacy
+
+## Plataformas disponibles
+
+- Windows 10 / 11
+- Linux (AppImage, .deb, .rpm)
+- Android 10+
+- iOS 16+ (iPhone y iPad)
+
+## Contacto
+
+- Soporte: support@numination.app
+- Seguridad: security@numination.app

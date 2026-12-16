@@ -4,8 +4,23 @@ import { fetchAllStatus, type ServiceStatus, type StatusState } from "./lib/heal
 import styles from "./status.module.css";
 
 export const metadata: Metadata = {
-  title: "Estado · Numination",
-  description: "Estado de los servicios de Numination",
+  title: "Estado",
+  description: "Estado de los servicios de Numination. Monitoreo en tiempo real de uptime y latencia.",
+  alternates: { canonical: "https://numination.app/status" },
+  robots: { index: false, follow: true },
+  openGraph: {
+    title: "Estado · Numination",
+    description: "Estado de los servicios de Numination.",
+    images: [{ url: "/assets/img/imagen-desktop-linux.webp", width: 1200, height: 630, alt: "Numination" }],
+    type: "website",
+    locale: "es_CO",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Estado · Numination",
+    description: "Estado de los servicios de Numination.",
+    images: ["/assets/img/imagen-desktop-linux.webp"],
+  },
 };
 
 export const dynamic = "force-dynamic";
@@ -106,6 +121,7 @@ export default async function StatusPage() {
       </header>
 
       <main className={styles.main}>
+        <h1>Estado de los servicios</h1>
         <div className={bannerClass(snapshot.overall)}>
           {overallLabel(snapshot.overall)}
         </div>

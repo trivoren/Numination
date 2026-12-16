@@ -7,7 +7,7 @@
 
 ## 1. Resumen ejecutivo
 
-Numination es un **monolito modular** desplegable en dos topologías incompatibles entre sí:
+IA para chatear y programar: Numination es un **monolito modular** desplegable en dos topologías incompatibles entre sí:
 
 | Topología | Cuándo | Entrada | Estado |
 |---|---|---|---|

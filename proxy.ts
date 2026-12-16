@@ -13,7 +13,9 @@ const HOST_PREFIXES: Record<string, string> = {
   "status.localhost": "/status",
 };
 
-const INTERNAL_PREFIXES = ["/chat", "/coder", "/docs", "/status", "/auth"];
+const INTERNAL_PREFIXES = ["/chat", "/coder", "/docs", "/status", "/auth", "/blog"];
+
+const MAIN_DOMAIN_PREFIXES = ["/status", "/docs", "/chat", "/blog"];
 
 function resolveHost(request: NextRequest): string | null {
   const hostHeader = request.headers.get("host");
@@ -29,6 +31,16 @@ function isInternalRoute(pathname: string): boolean {
   );
 }
 
+function isMainDomainBlockedRoute(pathname: string): boolean {
+  return MAIN_DOMAIN_PREFIXES.some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
+  );
+}
+
+function isMainDomain(host: string): boolean {
+  return host === "numination.app" || host === "localhost";
+}
+
 export function proxy(request: NextRequest) {
   const host = resolveHost(request);
   if (host === null) {
@@ -37,9 +49,16 @@ export function proxy(request: NextRequest) {
 
   const prefix = HOST_PREFIXES[host];
   if (prefix === undefined || prefix === "/") {
+    // Dominio principal (numination.app o localhost)
+    const { pathname } = request.nextUrl;
+    if (isMainDomainBlockedRoute(pathname)) {
+      // Bloquear rutas internas en dominio principal -> 404
+      return new NextResponse(null, { status: 404 });
+    }
     return NextResponse.next();
   }
 
+  // Subdominios (chat., docs., status.)
   const { pathname } = request.nextUrl;
   if (isInternalRoute(pathname)) {
     return NextResponse.next();

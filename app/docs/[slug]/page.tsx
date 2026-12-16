@@ -20,6 +20,7 @@ import SiteFooter from "../../shared/components/SiteFooter";
 import SiteHeader from "../../shared/components/SiteHeader";
 import styles from "./reader.module.css";
 import type { CategoryId } from "../lib/docs";
+import { urls } from "@/app/shared/lib/urls";
 
 interface DocPageProps {
   params: Promise<{ slug: string }>;
@@ -97,7 +98,7 @@ export default async function DocPage({ params }: DocPageProps) {
         <SiteHeader search={<SearchField mode="navigate" />} />
 
         <main className={styles.main}>
-          <Link className={styles.backLink} href="/docs">
+          <Link className={styles.backLink} href={urls.docs}>
             <span aria-hidden="true">←</span>
             <span>Volver a documentación</span>
           </Link>
@@ -142,7 +143,7 @@ export default async function DocPage({ params }: DocPageProps) {
               <MarkdownContent content={content} />
 
               <footer className={styles.articleFooter}>
-                <Link className={styles.backLink} href="/docs">
+                <Link className={styles.backLink} href={urls.docs}>
                   <span aria-hidden="true">←</span>
                   <span>Volver a documentación</span>
                 </Link>

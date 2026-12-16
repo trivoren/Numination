@@ -2073,6 +2073,880 @@ export const seoPages: SeoPageContent[] = [
         answer: "Sí. 'Guarda esta plantilla como: seguimiento-frío-v1'. La IA la recuerda para la próxima vez que pidas 'usa mi plantilla de seguimiento'."
       }
     ]
+  },
+  {
+    slug: "ia-mejorar-texto",
+    title: "Cómo mejorar un texto con IA | Claridad, tono, estructura",
+    description: "Mejora textos con IA: claridad (Flesch-Kincaid), tono, fluidez, eliminación de ruido, estructura lógica, persuasión. Antes/después con diff. Artículos, docs, posts, informes.",
+    h1: "Cómo mejorar un texto con IA",
+    intro: [
+      "Mejorar un texto no es solo corregir ortografía: es claridad, ritmo, tono, estructura al servicio del lector. La IA actúa como editor: te devuelve versión limpia con diff, te explica qué cambió y por qué, y te da variantes por objetivo (más corto, más persuasivo, más técnico, más accesible).",
+      "En Numination, pegas el texto en el chat y pides el tipo de mejora. La IA itera contigo hasta versión final."
+    ],
+    prerequisites: [
+      "Texto a mejorar (pegado, archivo o URL accesible)",
+      "Objetivo claro: claridad, tono, longitud, persuasión, estructura",
+      "Cuenta en Numination para guardar historial de versiones"
+    ],
+    steps: [
+      "Pega el texto y di: 'Mejora claridad y fluidez. Mantén mi voz'.",
+      "O especifica objetivo: 'Reescribe para audiencia no técnica (nivel lectura 12 años)', 'Hazlo persuasivo para landing page', 'Convierte a documentación técnica con estructura estándar'.",
+      "La IA muestra diff (original vs mejorado) y explica cambios clave.",
+      "Pide ajustes: 'Recupera este matiz que perdiste', 'Más directo, menos adjetivos', 'Añade transición entre sección 2 y 3'.",
+      "Finaliza: 'Dame versión final en Markdown limpio'."
+    ],
+    examplePrompt: "Mejora este párrafo para web: claridad, frases cortas, voz activa, elimina relleno.\n\nOriginal: 'Con el objetivo de proceder a la implementación de la funcionalidad solicitada por el cliente, nuestro equipo de desarrollo ha llevado a cabo las tareas necesarias para que la misma se encuentre disponible en el entorno de producción en el menor tiempo posible.'",
+    mistakes: [
+      {
+        title: "No dar muestra de tu 'voz'",
+        description: "Si no das 3 párrafos tuyos de referencia, la IA escribe genérico. Di: 'Mi voz: directa, datos > opiniones, humor seco'. La IA la replica."
+      },
+      {
+        title: "Aceptar la primera versión sin iterar",
+        description: "La mejora es proceso. Pide: 'Más corto', 'Recupera este dato', 'Cambia tono a conversacional'. Cada vuelta acerca al objetivo."
+      },
+      {
+        title: "No verificar datos críticos tras reescritura",
+        description: "La IA puede cambiar cifras, nombres o referencias al reescribir. Compara versión final contra original en datos duros."
+      }
+    ],
+    numinationHelp: "El chat de Numination edita textos con diff, explicación de cambios, variantes por objetivo y métricas de legibilidad. Iteras hasta versión final. Historial de versiones.",
+    faq: [
+      {
+        question: "¿La IA respeta terminología técnica de mi dominio?",
+        answer: "Sí. 'Mantén términos: [lista]. No los sustituyas por sinónimos'. La IA protege glosario."
+      },
+      {
+        question: "¿Puedo mejorar código (comentarios, naming, README)?",
+        answer: "Sí. Pega código/documentación. 'Mejora naming, comentarios JSDoc, README'. La IA aplica convención consistente."
+      },
+      {
+        question: "¿Funciona para textos muy largos (capítulos, papers)?",
+        answer: "Por secciones. 'Mejora capítulo 1'. La IA mantiene coherencia global si le das outline del libro/paper."
+      },
+      {
+        question: "¿La IA optimiza para SEO (keywords, estructura, meta)?",
+        answer: "Sí. 'Optimiza para keyword X: densidad natural, H2s semánticos, meta description 150 chars, FAQ schema'. La IA entrega listo para publicar."
+      }
+    ]
+  },
+  {
+    slug: "ia-resumir-documentos",
+    title: "Cómo resumir documentos con IA | PDFs, papers, informes",
+    description: "Resumen de documentos: arrastra PDF, pega texto, da URL. Formatos: ejecutivo, bullets, action items, mapa conceptual, tabla comparativa. Control de longitud y foco. Verificación anti-alucinación.",
+    h1: "Cómo resumir documentos con IA",
+    intro: [
+      "La IA resume PDFs, papers, informes, actas, transcripciones: arrastras el archivo al chat y pides el formato. Extrae señal, descarta ruido, estructura para decisión. En Numination, subes el PDF (hasta 50MB) y la IA procesa el contenido completo.",
+      "Formatos: ejecutivo (3 bullets), estudio (puntos clave + flashcards), acción (decisiones + quién + cuándo), comparativa (tabla pros/contras), mapa conceptual (Mermaid)."
+    ],
+    prerequisites: [
+      "Documento a resumir (PDF, texto largo, URL pública)",
+      "Objetivo del resumen: ejecutivo, estudio, acción, decisión",
+      "Cuenta en Numination para subir archivos y guardar historial"
+    ],
+    steps: [
+      "Arrastra el PDF al chat de Numination (o pega texto / da URL pública).",
+      "Define objetivo: 'Resumen ejecutivo para CEO (3 bullets, métricas clave)', 'Puntos clave para estudio (10 bullets + 5 flashcards)'.",
+      "Especifica foco: 'Enfoca en implicaciones financieras / riesgos / decisiones técnicas / acción items'.",
+      "La IA entrega resumen con citas de página/sección para verificación.",
+      "Verifica: 'Confirma que la cifra X en página Y es correcta'. Ajusta si hay alucinación."
+    ],
+    examplePrompt: "Resume este paper de 20 páginas sobre RAG (Retrieval-Augmented Generation):\n- Formato: ejecutivo (5 bullets) + puntos clave (10 bullets)\n- Foco: arquitectura, métricas de retrieval, limitaciones declaradas\n- Longitud: máx 300 palabras total\n- Incluye: tabla comparativa con RAG básico, RAG avanzado, fine-tuning si aparece en el paper",
+    mistakes: [
+      {
+        title: "Confiar ciegamente en cifras y nombres propios",
+        description: "La IA alucina números, fechas y autores en resúmenes. Verifica cada cifra crítica (porcentajes, métricas, autores, años) contra el original antes de compartir."
+      },
+      {
+        title: "No definir el foco y audiencia",
+        description: "Un resumen para CTO (métricas, ROI) difiere de uno para devs (arquitectura, trade-offs). Sin foco, la IA da resumen genérico que no sirve a nadie. Di para quién y qué decisión apoya."
+      },
+      {
+        title: "Resumir documentos muy largos de una vez",
+        description: "PDFs de 100+ páginas exceden ventana de contexto. Divide: 'Resume capítulo 1', 'Resume capítulo 2', luego 'Une resúmenes en uno coherente'. O usa IA con ventana grande."
+      }
+    ],
+    numinationHelp: "El chat de Numination acepta PDFs (hasta 50MB), texto y URLs. Resume con formato y foco a medida. Citas de página para verificación. Historial de resúmenes.",
+    faq: [
+      {
+        question: "¿La IA alucina en resúmenes?",
+        answer: "Menos que en generación libre, pero verifica datos críticos (cifras, nombres, fechas) contra la fuente original."
+      },
+      {
+        question: "¿Límite de longitud del texto de entrada?",
+        answer: "Depende del modelo y créditos. Textos muy grandes se trocean. Para libros, resume por capítulos."
+      },
+      {
+        question: "¿Puedo resumir videos de YouTube?",
+        answer: "Si tienes la transcripción (YouTube -> ... -> Mostrar transcripción), pégala. La IA resume igual que texto."
+      },
+      {
+        question: "¿Puedo comparar dos documentos (diff semántico)?",
+        answer: "Sí. Sube ambos: 'Compara v1 y v2 del contrato. ¿Qué cláusulas cambiaron? ¿Impacto?' La IA hace diff semántico."
+      }
+    ]
+  },
+  {
+    slug: "ia-organizar-ideas",
+    title: "Cómo organizar ideas con IA | Brainstorming, mapas, estructura",
+    description: "Organiza ideas con IA: brainstorming guiado, clustering, mapas conceptuales (Mermaid), outline jerárquico, priorización (ICE/RICE), plan de acción. De caos a estructura en minutos.",
+    h1: "Cómo organizar ideas con IA",
+    intro: [
+      "Tienes ideas sueltas. La IA las estructura: agrupa por temas, jerarquiza, prioriza, genera mapa visual (Mermaid), outline para documento/proyecto y plan de primeros pasos. En Numination, vuelcas todo en el chat (voz -> texto, notas, capturas) y la IA devuelve orden.",
+      "Útil para: inicio de proyecto, escritura de artículo, planificación de producto, resolución de problemas complejos, toma de decisiones."
+    ],
+    prerequisites: [
+      "Ideas en bruto (notas, voz, capturas, links, fragmentos)",
+      "Objetivo: documento, proyecto, decisión, presentación",
+      "Cuenta en Numination para guardar sesiones de ideación"
+    ],
+    steps: [
+      "Vuelca todo: pega notas, graba voz (tu SO transcribe), arrastra capturas. Di: 'Aquí están mis ideas en bruto'.",
+      "Pide clustering: 'Agrupa por temas. Dame 5-7 clusters con nombre y bullets por cluster'.",
+      "Pide priorización: 'Aplica ICE (Impacto, Confianza, Facilidad) a cada idea. Dame top 3'.",
+      "Pide mapa visual: 'Genera diagrama Mermaid de clusters y relaciones'.",
+      "Pide outline + plan: 'Outline jerárquico para [documento/proyecto]. Primeros 3 pasos accionables'."
+    ],
+    examplePrompt: "Tengo estas ideas para side project SaaS (pegadas abajo).\n1. Agrupa en clusters con nombre.\n2. Aplica ICE a cada idea.\n3. Genera Mermaid de clusters y dependencias.\n4. Outline para spec técnico + primeros 3 pasos para MVP.\n\n[pega tus notas]",
+    mistakes: [
+      {
+        title: "Filtrar antes de volcar",
+        description: "No te autocensures al volcar. Cantidad > calidad inicial. La IA filtra y agrupa. Si filtras tú, pierdes conexiones que la IA vería."
+      },
+      {
+        title: "No pedir 'Devil's advocate'",
+        description: "Pide: '¿Qué riesgos/objeciones tiene la idea top?'. La IA te da contrapuntos que tú no ves por sesgo de confirmación."
+      },
+      {
+        title: "Aceptar la primera estructura sin refinar",
+        description: "La primera agrupación es borrador. Pide: 'Reagrupa fusionando X e Y', 'Sube nivel de abstracción', 'Separa estrategia de táctica'. Itera hasta que encaje."
+      }
+    ],
+    numinationHelp: "El chat de Numination estructura tu caos: clustering, ICE/RICE, Mermaid, outline, plan de acción. Vuelcas notas/voz/capturas, la IA ordena. Historial de sesiones de ideación.",
+    faq: [
+      {
+        question: "¿La IA puede facilitar una sesión de brainstorming en grupo?",
+        answer: "Sí. 'Actúa como facilitador: ronda 1 divergente, ronda 2 convergente, votación dot-voting, síntesis'. La IA guía el proceso."
+      },
+      {
+        question: "¿Genera presentaciones (slides) desde las ideas organizadas?",
+        answer: "Sí. 'Genera estructura de 10 slides: título, problema, solución, mercado, tracción, equipo, ask'. La IA da contenido por slide."
+      },
+      {
+        question: "¿Funciona para investigación de mercado / descubrimiento de cliente?",
+        answer: "Sí. Vuelcas entrevistas/notas: 'Extrae pains, gains, jobs-to-be-done, citas textuales. Agrupa por segmento'. La IA hace síntesis cualitativa."
+      },
+      {
+        question: "¿Puedo usar esto para planificar un libro / curso?",
+        answer: "Sí. Vuelca ideas: 'Genera outline de 12 capítulos con 3 secciones cada uno, objetivos de aprendizaje, ejercicios por capítulo'."
+      }
+    ]
+  },
+  {
+    slug: "ia-para-freelancers",
+    title: "IA para freelancers: qué tareas puede hacer | Productividad real",
+    description: "IA para freelancers: propuestas, presupuestos, contratos, facturación, comunicación cliente, delivery, portfolio, marketing personal. Tareas concretas, no promesas de ingresos. Ahorro de horas/semana.",
+    h1: "IA para freelancers: qué tareas puede hacer",
+    intro: [
+      "El freelancer lleva todos los sombreros: comercial, legal, admin, delivery, marketing. La IA quita carga de las tareas repetitivas: redacta propuestas desde brief, genera presupuestos con desglose, adapta contratos, pulsa comunicación con cliente, documenta delivery, actualiza portfolio.",
+      "En Numination, el chat recuerda tu perfil, tarifas, plantillas y cliente actual para coherencia. No sustituye tu criterio: acelera la ejecución."
+    ],
+    prerequisites: [
+      "Perfil freelancer definido: servicios, tarifas, tipo de clientes",
+      "Plantillas base (propuesta, contrato, factura) o disposición a crearlas",
+      "Cuenta en Numination para guardar plantillas y contexto por cliente"
+    ],
+    steps: [
+      "Define tu perfil: stack, tarifas (hora/proyecto), tipo de clientes, plantillas base.",
+      "Propuesta: 'Genera propuesta para [cliente/brief]: alcance, hitos, precio, timeline, términos, CTA'.",
+      "Presupuesto: 'Desglosa en tabla: fases, entregables, horas, rate, total, assumptions, exclusiones'.",
+      "Contrato: 'Adapta mi plantilla de contrato para este proyecto: IP, confidencialidad, pagos, terminación'.",
+      "Comunicación: 'Redacta update semanal para cliente: hecho, en progreso, bloqueos, decisiones necesarias'.",
+      "Facturación: 'Genera factura profesional con mis datos, datos cliente, líneas, IVA, total, pago'."
+    ],
+    examplePrompt: "Cliente nuevo: startup SaaS B2B, 15 empleados, necesitan API REST + dashboard admin.\n- Brief: 3 endpoints, auth JWT, panel React, deploy AWS.\n- Genera: propuesta (alcance, precio, timeline), presupuesto desglosado, contrato adaptado, primer update semanal.\n- Mi rate: 80€/h. Asume 60h totales. Incluye assumptions y exclusiones.",
+    mistakes: [
+      {
+        title: "Dejar que la IA negocie por ti",
+        description: "La IA prepara argumentos, contrapuntos, emails de negociación. Tú decides y envías. No des control de la relación comercial."
+      },
+      {
+        title: "Usar IA para gestión fiscal/contable sin supervisión",
+        description: "La IA explica conceptos (IVA, IRPF, deducibles, modelo 130/303) y genera recordatorios. Para declaraciones, usa gestor/software contable. La IA no firma."
+      },
+      {
+        title: "Pegar datos de clientes en el chat",
+        description: "Nombres, emails, importes, contratos son datos personales/confidenciales. Usa placeholders: 'Cliente: [NOMBRE]', 'Importe: [IMPORTE]'. La IA rellena estructura, tú datos reales."
+      }
+    ],
+    numinationHelp: "El chat de Numination actúa como asistente freelance: propuestas, presupuestos, contratos, updates, facturas, portfolio. Recuerda tu perfil, tarifas y plantillas. 2.000 créditos gratis.",
+    faq: [
+      {
+        question: "¿La IA negocia por mí?",
+        answer: "No. La IA prepara argumentos, contrapuntos, emails de negociación. Tú decides y envías."
+      },
+      {
+        question: "¿Puede gestionar impuestos/contabilidad?",
+        answer: "No. La IA explica conceptos (IVA, IRPF, deducibles, modelo 130/303) y genera recordatorios. Para declaraciones, usa gestor/software contable."
+      },
+      {
+        question: "¿Funciona para plataformas (Upwork, Malt, Toptal)?",
+        answer: "Sí. 'Genera proposal Upwork: cover letter + preguntas cliente + precio'. La IA adapta a formato de cada plataforma."
+      },
+      {
+        question: "¿La IA me ayuda a subir mis tarifas?",
+        answer: "Sí. 'Analiza mi rate actual vs mercado, dame argumentos para subir 20% a cliente X, redacta email de comunicación'. La IA estructura la conversación."
+      }
+    ]
+  },
+  {
+    slug: "ia-propuesta-trabajo",
+    title: "Cómo preparar una propuesta de trabajo con IA | Estructura ganadora",
+    description: "Prepara propuestas con IA: análisis de brief, estructura (problema, solución, prueba, precio, siguiente paso), personalización, objeciones anticipadas, CTA claro. Plantillas por tipo de proyecto.",
+    h1: "Cómo preparar una propuesta de trabajo con IA",
+    intro: [
+      "Una propuesta ganadora no vende horas: vende resultado. Estructura: 1) Problema del cliente (demuestras que escuchaste), 2) Tu solución (qué + cómo), 3) Prueba (caso similar, testimonio, demo), 4) Inversión (precio + ROI estimado), 5) Siguiente paso (CTA bajo fricción). La IA la redacta desde tu brief.",
+      "En Numination, guardas plantillas por tipo de proyecto y la IA las personaliza en minutos."
+    ],
+    prerequisites: [
+      "Brief del cliente / notas de llamada / requisitos del proyecto",
+      "Tu rate / precio objetivo / estructura de costes",
+      "Plantillas base (propuesta, presupuesto, contrato) o disposición a crearlas",
+      "Cuenta en Numination para guardar plantillas por tipo"
+    ],
+    steps: [
+      "Pega el brief / notas de la llamada / requisitos del cliente.",
+      "Pide: 'Analiza el brief: extrae problema real, restricciones, criterios de decisión, stakeholders'.",
+      "Genera propuesta: 'Redacta propuesta con estructura problema-solución-prueba-precio-paso. Tono profesional directo. 1 página'.",
+      "Personaliza: 'Adapta para [cliente]: usa su jerga, referencia su sector, alinea con sus KPIs'.",
+      "Pulido: 'Añade objeciones anticipadas (precio, tiempo, confianza) con respuestas. CTA: llamada 15 min esta semana'."
+    ],
+    examplePrompt: "Brief cliente: 'Necesitamos migrar nuestro monolito Rails a microservicios en AWS. Equipo 5 devs. Timeline 3 meses. Presupuesto cerrado'.\n\nGenera propuesta:\n- Estructura: problema -> solución -> prueba -> precio -> CTA\n- Incluye: fases, hitos, riesgos mitigados, equipo asignado, assumptions\n- Precio: rate 90€/h * horas estimadas + buffer 20%\n- CTA: '¿15 min jueves 10-11h? Elige: [Calendly]'",
+    mistakes: [
+      {
+        title: "Vender horas, no resultado",
+        description: "El cliente compra outcome, no tiempo. Estructura: 'Este proyecto reduce costes AWS 30% / acelera deploys 5x / elimina single point of failure'. Ancla precio en valor."
+      },
+      {
+        title: "No incluir 'fuera de alcance' explícito",
+        description: "Scope creep mata márgenes. Añade sección: 'Fuera de alcance: migración de datos legacy, cambios en frontend, soporte post-lanzamiento >2 semanas'. Protege tu margen."
+      },
+      {
+        title: "CTA de alta fricción",
+        description: "'Avísame si te interesa' no cierra. CTA bajo fricción: '¿15 min el jueves 10-11h para resolver dudas? Elige slot: [Calendly]'. La IA lo redacta si se lo pides."
+      }
+    ],
+    numinationHelp: "El chat de Numination genera propuestas estructuradas, personalizadas, con objeciones anticipadas y CTA claro. Plantillas guardadas por tipo de proyecto. Historial de propuestas enviadas.",
+    faq: [
+      {
+        question: "¿La IA calcula el precio óptimo?",
+        answer: "No. Tú das tu rate / precio objetivo. La IA ayuda a justificarlo (ROI, comparativa mercado, desglose) y a presentarlo sin disculparse."
+      },
+      {
+        question: "¿Plantillas por tipo (web, app, API, data, consulting)?",
+        answer: "Sí. 'Dame plantilla propuesta para: desarrollo web / API backend / pipeline data / consulting estratégico'. La IA adapta estructura y secciones."
+      },
+      {
+        question: "¿Funciona para RFPs / licitaciones formales?",
+        answer: "Sí. 'Analiza pliego: requisitos obligatorios, criterios evaluación, formato respuesta. Genera matriz de cumplimiento + propuesta técnica + económica'."
+      },
+      {
+        question: "¿La IA me ayuda a responder a objeciones de precio?",
+        answer: "Sí. 'Cliente dice caro. Dame 3 respuestas: ROI, comparativa mercado, faseo pagos. Tono empático pero firme'."
+      }
+    ]
+  },
+  {
+    slug: "ia-crear-contenido",
+    title: "Cómo crear contenido con IA: guía básica | Blog, social, video, newsletter",
+    description: "Crea contenido con IA: ideación, outline, redacción, edición, repurposing, calendario editorial, SEO básico. Flujo completo sin alucinaciones. Control de voz y hechos.",
+    h1: "Cómo crear contenido con IA: guía básica",
+    intro: [
+      "Crear contenido con IA no es 'escribe un post sobre X'. Es un flujo: investigación -> ángulo único -> outline -> redacción por secciones -> edición -> repurposing (hilo X, LinkedIn, newsletter, script video) -> calendario. La IA acelera cada paso, tú aportas experiencia y verificación.",
+      "En Numination, el chat recuerda tu nicho, voz, pilares de contenido y calendario para coherencia."
+    ],
+    prerequisites: [
+      "Tema o nicho definido (tech, marketing, productividad, etc.)",
+      "Objetivo: artículo, hilo, post, script, newsletter",
+      "Cuenta en Numination para guardar voz, pilares y calendario"
+    ],
+    steps: [
+      "Define pilares: 3-5 temas centrales de tu nicho (ej: 'IA para devs', 'productividad técnica', 'carrera dev').",
+      "Ideación: 'Dame 10 ángulos frescos para [pilar] esta semana. Evita lo obvio'.",
+      "Outline: 'Outline para artículo 1500 palabras: H2s, bullets clave, datos a verificar, CTA'.",
+      "Redacción: 'Escribe intro + H2 1 + H2 2...' (por secciones, iterando). Tú verificas datos.",
+      "Repurposing: 'De este artículo: hilo X 10 tweets, post LinkedIn, script Reels 60s, asunto newsletter'.",
+      "Calendario: 'Genera 4 semanas de contenido: 2 artículos, 8 hilos, 4 LinkedIn, 4 Reels, 4 newsletters'."
+    ],
+    examplePrompt: "Mi nicho: IA para desarrolladores. Pilar: 'testing con IA'.\n- Dame 5 ángulos no obvios para esta semana\n- Outline para artículo: 'Por qué tus tests generados por IA fallan en CI'\n- Escribe intro + H2 1 (problema: mocks frágiles)\n- Repurposing: hilo X 8 tweets + post LinkedIn + script Reels 45s",
+    mistakes: [
+      {
+        title: "Publicar sin verificar hechos",
+        description: "La IA alucina cifras, citas y referencias. Verifica cada dato duro antes de publicar. 'Cita fuente para esta cifra' debe ser tu mantra."
+      },
+      {
+        title: "No definir tu voz antes de empezar",
+        description: "Sin voz, la IA escribe genérico. Da 3 ejemplos tuyos: 'Mi voz: directa, datos > opiniones, humor seco, párrafos cortos'. La IA la replica."
+      },
+      {
+        title: "Usar IA para todo el flujo sin revisión humana",
+        description: "La IA acelera, tú decides. Revisa outline, edita redacción, aprueba repurposing. El contenido sale con tu nombre, no el de la IA."
+      }
+    ],
+    numinationHelp: "El chat de Numination gestiona tu contenido: ideación, outline, redacción por secciones, repurposing multi-formato, calendario editorial. Voz y pilares persistentes. 2.000 créditos gratis.",
+    faq: [
+      {
+        question: "¿La IA optimiza para SEO (keywords, estructura, meta)?",
+        answer: "Sí. 'Optimiza para keyword X: densidad natural, H2s semánticos, meta description 150 chars, FAQ schema'. La IA entrega listo para publicar."
+      },
+      {
+        question: "¿Puedo generar imágenes/prompts para Midjourney/DALL-E?",
+        answer: "Sí. 'Genera 5 prompts Midjourney v6 para ilustraciones de este artículo: estilo, composición, paleta'. La IA da prompts listos."
+      },
+      {
+        question: "¿Funciona para video (guion, storyboard, títulos, descripciones)?",
+        answer: "Sí. 'Guion YouTube 10 min: hook, intro, 3 actos, CTA, timestamps. Título CTR-alto. Descripción SEO. Tags'."
+      },
+      {
+        question: "¿La IA me ayuda a crear un lead magnet (PDF, checklist, mini-curso)?",
+        answer: "Sí. 'Genera checklist de 10 pasos para [tema] con intro, pasos accionables, CTA final. Formato Markdown para convertir a PDF'."
+      }
+    ]
+  },
+  {
+    slug: "ia-investigar-mercado",
+    title: "Cómo investigar un mercado con IA | TAM/SAM/SOM, competidores, tendencias",
+    description: "Investiga mercados con IA: sizing (TAM/SAM/SOM), mapa competitivo, tendencias, jobs-to-be-done, pricing, barreras entrada. Fuentes: datos públicos, reports, reviews, SEO. Verificación obligatoria.",
+    h1: "Cómo investigar un mercado con IA",
+    intro: [
+      "La IA acelera research: estructura el marco (TAM/SAM/SOM, 5 fuerzas Porter, PESTEL), extrae señales de fuentes públicas (Gartner, Statista, Crunchbase, reviews G2, SEO keywords), mapea competidores y su positioning. Tú verificas cifras clave en fuentes primarias.",
+      "En Numination, el chat recuerda tu mercado objetivo y va construyendo el dossier iterativamente."
+    ],
+    prerequisites: [
+      "Definición clara del mercado: producto, géografía, segmento",
+      "Acceso a fuentes públicas (web, reports gratuitos, reviews)",
+      "Cuenta en Numination para dossier persistente y actualizable"
+    ],
+    steps: [
+      "Define mercado: 'SaaS B2B de observabilidad para Kubernetes en Europa'.",
+      "Sizing: 'Estima TAM/SAM/SOM con metodología bottom-up. Dame supuestos y fuentes para cada cifra'.",
+      "Competidores: 'Lista top 10: pricing, positioning, features clave, reviews G2/Capterra, keywords SEO'.",
+      "Tendencias: 'Señales emergentes 2024-25: funding, lanzamientos, hiring, papers, regulatory'.",
+      "Síntesis: 'Matriz de oportunidad: huecos, barreras, ventana de entrada, go/no-go preliminar'."
+    ],
+    examplePrompt: "Mercado: plataformas de feature flagging para dev teams (SaaS B2B, global).\n- TAM/SAM/SOM con bottom-up: suposiciones y fuentes\n- Top 10 competidores: pricing, positioning, reviews G2\n- Tendencias 2024: funding, M&A, nuevas features\n- Matriz oportunidad: ¿hay hueco para entrada tardía?",
+    mistakes: [
+      {
+        title: "Tomar cifras de la IA sin verificar en fuente primaria",
+        description: "La IA inventa números de mercado. Exige: 'Para cada cifra, dame fuente (URL, informe, página)'. Verifica en Statista, Gartner, Crunchbase, web de la empresa."
+      },
+      {
+        title: "No usar SEO como proxy de demanda",
+        description: "Keywords 'feature flags' volúmenes, dificultad, intención = señal de demanda real. Pide a la IA: 'Keywords del mercado: volúmenes, intención, competidores orgánicos'."
+      },
+      {
+        title: "Ignorar jobs-to-be-done",
+        description: "Features no venden; jobs sí. Pide: 'Entrevista simulada a 3 perfiles buyer: pains, gains, current solutions, switch triggers'. La IA genera insights cualitativos."
+      }
+    ],
+    numinationHelp: "El chat de Numination estructura research de mercado: sizing, competitive mapping, tendencias, JTBD, pricing. Exige citas y verifica. Dossier persistente y actualizable. 2.000 créditos gratis.",
+    faq: [
+      {
+        question: "¿La IA accede a datos de pago (Gartner, IDC, Statista)?",
+        answer: "No. Solo fuentes públicas. Tú pasas extractos de reports de pago y la IA los integra en el análisis."
+      },
+      {
+        question: "¿Puedo analizar competidores privados (sin funding público)?",
+        answer: "Sí. Con señales indirectas: hiring (LinkedIn), traffic (Similarweb), reviews, SEO keywords, hiring keywords, glassdoor."
+      },
+      {
+        question: "¿La IA hace research cualitativo (entrevistas cliente)?",
+        answer: "Diseña guión y analiza transcripciones que le pases. 'Extrae pains, gains, JTBD, quotes, segmentos'. No hace las llamadas."
+      },
+      {
+        question: "¿Puedo usar esto para validar una idea de startup antes de construir?",
+        answer: "Sí. 'Valida idea: [descripción]. Dame TAM, competidores, señales de demanda, riesgos, experimentos de validación baratos'."
+      }
+    ]
+  },
+  {
+    slug: "glosario-ia",
+    title: "Glosario de IA para principiantes | Términos clave explicados",
+    description: "Glosario de IA: LLM, RAG, fine-tuning, embedding, token, context window, temperature, hallucination, prompt engineering, agent, chain-of-thought, multimodal. Definiciones claras, ejemplos, analogías.",
+    h1: "Glosario de IA para principiantes",
+    intro: [
+      "La jerga de IA frena el aprendizaje. Este glosario define los términos esenciales en lenguaje llano: qué significa, para qué sirve, analogía cotidiana y ejemplo técnico mínimo. No es exhaustivo: cubre lo que necesitas para leer docs, papers y hablar con IA sin perderte.",
+      "En Numination, el chat te explica cualquier término en contexto: '¿Qué es RAG? Explícamelo como si tuviera 15 años'."
+    ],
+    prerequisites: [
+      "Interés por entender IA sin jerga innecesaria",
+      "Cuenta en Numination para preguntar dudas en contexto",
+      "Disposición a pedir analogías de tu dominio (cocina, código, deportes, finanzas)"
+    ],
+    steps: [
+      "Lee la tabla de términos (abajo). Marca los que no conoces.",
+      "Para cada término dudoso, pide al chat: 'Explícame [término] con analogía de [tu dominio] y ejemplo de código si aplica'.",
+      "Usa el glosario como referencia: vuelve cuando veas un término nuevo en docs o papers.",
+      "Profundiza: '¿Cómo se relacionan embedding, vector DB y RAG? Dame diagrama Mermaid'.",
+      "Aplica: identifica qué términos afectan tu uso diario de IA (temperature, context window, tokens)."
+    ],
+    examplePrompt: "No entiendo 'embedding'. Explícamelo:\n1. Definición en 2 frases\n2. Analogía de cocina (soy chef)\n3. Ejemplo: 'manzana' -> vector [0.1, -0.3, 0.7...]\n4. Para qué sirve: búsqueda semántica, clustering, RAG\n5. Dime 1 error común al usar embeddings",
+    mistakes: [
+      {
+        title: "Memorizar definiciones sin intuición",
+        description: "No memorices: entiende la intuición. 'Temperature = creatividad vs determinismo' es más útil que la fórmula matemática."
+      },
+      {
+        title: "Confundir context window con knowledge cutoff",
+        description: "Context window = memoria de trabajo de la IA (cuánto 'recuerda' en la conversación). Knowledge cutoff = fecha hasta la que sabe hechos del mundo. Son cosas distintas."
+      },
+      {
+        title: "Pensar que RAG y fine-tuning son lo mismo",
+        description: "RAG = buscar en tus docs + pasar a la IA (dinámico, citable, barato). Fine-tuning = enseñar patrones a la IA (estático, internaliza patrones, caro). Son complementarios."
+      }
+    ],
+    numinationHelp: "El chat de Numination explica cualquier término de IA en tu lenguaje, con analogías a tu dominio y ejemplos ejecutables en el Coder. Glosario vivo que crece con tus dudas.",
+    faq: [
+      {
+        question: "¿Qué es un token exactamente?",
+        answer: "Unidad de texto (~0.75 palabras en inglés, ~0.5 en español). La IA procesa y factura por tokens. 1k tokens ≈ 750 palabras EN / 500 ES."
+      },
+      {
+        question: "Diferencia entre RAG y fine-tuning",
+        answer: "RAG: buscas en tu base de conocimiento y pasas contexto a la IA (dinámico, citable, barato). Fine-tuning: entrenas el modelo con tus datos (estático, internaliza patrones, caro)."
+      },
+      {
+        question: "¿Qué es chain-of-thought?",
+        answer: "Técnica: obligas a la IA a razonar paso a paso antes de responder. Mejora lógica, matemáticas, código. 'Piensa paso a paso' en el prompt activa CoT."
+      },
+      {
+        question: "¿Qué significa 'multimodal'?",
+        answer: "La IA acepta y genera múltiples modalidades: texto, imagen, audio, video. Ej: GPT-4o ve imágenes, oye audio, genera texto. No es 'hace todo perfecto', pero integra modalidades."
+      }
+    ]
+  },
+  {
+    slug: "que-es-chat-ia",
+    title: "¿Qué es un chat con IA? | Definición, funcionamiento, límites",
+    description: "Chat con IA: interfaz conversacional sobre LLM. Contexto, memoria, tokens, temperature, system prompt, streaming. Qué hace bien, qué no, cómo usarlo eficazmente. Ejemplos de uso real.",
+    h1: "¿Qué es un chat con IA?",
+    intro: [
+      "Un chat con IA es una interfaz que envía tus mensajes a un LLM (Large Language Model) y muestra su respuesta en streaming. El LLM predice el siguiente token basándose en: system prompt (instrucciones), historial de conversación (contexto) y tu mensaje actual. No 'piensa', 'sabe' ni 'recuerda' como humano: procesa patrones estadísticos aprendidos en entrenamiento masivo.",
+      "En Numination, el chat añade: memoria persistente entre sesiones, proyectos con contexto de código, modo incógnito, Coder integrado y apps nativas multiplataforma."
+    ],
+    prerequisites: [
+      "Cuenta en Numination (2.000 créditos gratis)",
+      "Entender que la IA no es humana: no piensa, predice tokens",
+      "Saber qué es un prompt (tu mensaje) y qué es completion (respuesta)"
+    ],
+    steps: [
+      "Entiende el flujo: tú escribes -> se añade al contexto -> LLM genera respuesta token a token -> ves streaming.",
+      "Controla: system prompt (comportamiento), temperature (creatividad), context window (memoria).",
+      "Úsalo bien: da contexto, pide razonamiento (CoT), verifica hechos, itera en lugar de esperar perfección.",
+      "Conoce límites: alucina, no navega web (salvo tools), no ejecuta código (salvo tools), sesgo de entrenamiento.",
+      "En Numination: usa proyectos para contexto de código, Coder para ejecutar, incógnito para privacidad."
+    ],
+    examplePrompt: "Actúa como senior React dev. Stack: Next.js 14, Tailwind, TypeScript estricto.\nContexto: migramos de pages a app router.\nTarea: revisa este componente y sugiere migración paso a paso.\nFormato: lista numerada con código antes/después.",
+    mistakes: [
+      {
+        title: "Tratar a la IA como persona que 'sabe'",
+        description: "La IA no sabe: predice tokens probables. Si le pides '¿cuál es la capital de Francia?', predice 'París' porque es lo más probable en su entrenamiento, no porque lo sepa."
+      },
+      {
+        title: "Dar prompts vagos sin contexto",
+        description: "'Arréglalo' no sirve. Da contexto: stack, archivos, error, objetivo. 'Next.js 14, app router, error hydration en layout.tsx, quiero SSR'."
+      },
+      {
+        title: "No verificar outputs críticos",
+        description: "Código, datos, decisiones importantes: siempre verifica. La IA alucina con confianza. 'Corre los tests', 'confirma la cifra en la fuente', 'revisa el diff'."
+      }
+    ],
+    numinationHelp: "El chat de Numination = LLM + memoria persistente + proyectos (contexto código) + Coder (ejecución) + incógnito + apps nativas. 2.000 créditos gratis para probar.",
+    faq: [
+      {
+        question: "¿El chat 'aprende' de mis conversaciones?",
+        answer: "No en el sentido de entrenamiento. En Numination, el historial persiste como contexto para sesiones futuras (memoria), pero no modifica los pesos del modelo."
+      },
+      {
+        question: "¿Por qué a veces la IA se contradice?",
+        answer: "Genera token a token sin 'verdad' interna. Si el contexto es ambiguo o largo, puede contradecirse. Pide: 'Verifica coherencia con tu respuesta anterior'."
+      },
+      {
+        question: "Diferencia entre chat web y API",
+        answer: "Chat web = interfaz lista (system prompt fijo, memoria gestionada). API = tú controlas todo: system prompt, historial, temperature, tools, streaming."
+      },
+      {
+        question: "¿Puedo usar el chat para datos sensibles?",
+        answer: "Solo en modo incógnito (no guarda historial, no da contexto a proyectos). Para máximo control, usa modelos locales (Ollama)."
+      }
+    ]
+  },
+  {
+    slug: "que-es-agente-ia",
+    title: "¿Qué es un agente de IA? | Definición, arquitectura, casos de uso",
+    description: "Agente de IA: sistema que percibe, decide y actúa en bucle (ReAct, planificación, tools, memoria). Diferencia vs chat simple. Niveles de autonomía. Ejemplos: coding agent, research agent, personal assistant. Riesgos y guardrails.",
+    h1: "¿Qué es un agente de IA?",
+    intro: [
+      "Un agente de IA no solo responde: actúa. Bucle: observa (input/estado) -> planifica (razonamiento, CoT) -> actúa (tools: código, web, API, archivos) -> observa resultado -> repite hasta objetivo. Tiene: memoria (corto/largo plazo), tools (funciones ejecutables), planificador (descompone objetivo en pasos), criterio de parada.",
+      "En Numination, el Coder con chat lateral es un agente de coding: percibe tu código/terminal, planifica edits/tests, actúa (aplica diffs, corre tests), itera hasta pasar."
+    ],
+    prerequisites: [
+      "Entender diferencia: chat (responde) vs agente (actúa en bucle)",
+      "Conocer conceptos: tool/function calling, memory, planning, ReAct",
+      "Cuenta en Numination para probar agente de coding en el Coder"
+    ],
+    steps: [
+      "Identifica componentes: LLM (cerebro) + Tools (manos) + Memoria (contexto) + Planificador (estrategia) + Loop (bucle).",
+      "Niveles: 1) Chat con tools (tú pides, él ejecuta uno). 2) Agente supervisado (planifica, tú apruebas pasos). 3) Agente autónomo (objetivo alto, él itera solo).",
+      "Patrones: ReAct (Reason+Act), Plan-and-Execute, Multi-agent (especialistas coordinados).",
+      "Casos uso: coding agent (escribe/testea/debugea), research agent (busca/sintetiza/entrega), personal assistant (calendar/email/tasks).",
+      "Riesgos: loops infinitos, acciones irreversibles, coste tokens, alucinación en tools. Guardrails: aprobación humana, timeouts, presupuestos, sandbox."
+    ],
+    examplePrompt: "Objetivo: 'Crea API REST en Fastify para gestión de tareas con auth JWT, tests, Docker'.\nAgente coding en Coder:\n1. Planifica: estructura, endpoints, auth, tests, Docker\n2. Ejecuta: crea archivos, escribe código, corre tests\n3. Itera: si falla test, arregla y vuelve a correr\n4. Entrega: proyecto funcional + docs\n\nTú apruebas cada paso o das autonomía total.",
+    mistakes: [
+      {
+        title: "Dar autonomía total sin guardrails",
+        description: "Agente sin límites = bucles infinitos, borrado accidental, coste descontrolado. Siempre: aprobación humana en pasos irreversibles, timeout, presupuesto tokens, sandbox."
+      },
+      {
+        title: "No definir criterio de parada claro",
+        description: "'Hazlo bonito' no es criterio. Define: 'Tests pasan', 'Build compila', 'Lighthouse > 90', '0 errores TypeScript'. Sin criterio medible, el agente no sabe cuándo parar."
+      },
+      {
+        title: "Confundir agente con workflow (n8n, Zapier)",
+        description: "Workflow = pasos fijos determinísticos. Agente = LLM decide qué tool usar y cuándo, basándose en razonamiento. Flexibilidad vs control. No son lo mismo."
+      }
+    ],
+    numinationHelp: "El Coder de Numination con chat lateral es un agente de coding supervisado: ve código/terminal, planifica diffs/tests, tú apruebas, él aplica. Memoria de proyecto para contexto. Sandbox incluido.",
+    faq: [
+      {
+        question: "¿Numination tiene agentes autónomos?",
+        answer: "Actualmente: agente de coding supervisado (Coder + chat lateral). Agentes autónomos multi-paso en roadmap."
+      },
+      {
+        question: "Diferencia entre agente y workflow (n8n, Zapier)?",
+        answer: "Workflow = pasos fijos determinísticos. Agente = LLM decide qué herramienta usar y cuándo, basándose en razonamiento. Flexibilidad vs control."
+      },
+      {
+        question: "¿Puedo construir mi propio agente con Numination?",
+        answer: "Puedes usar el chat + Coder como base: das objetivo alto, la IA planifica y propone pasos, tú apruebas/ejecutas en el Coder. Para agentes propios, usa la API de Numination (próximamente)."
+      },
+      {
+        question: "¿Qué herramientas (tools) puede usar un agente en Numination?",
+        answer: "En el Coder: leer/escribir archivos, terminal, git, búsqueda en código, linter, tests. En roadmap: web search, API calls, database queries."
+      }
+    ]
+  },
+  {
+    slug: "elegir-ia-programar",
+    title: "Cómo elegir una IA para programar | Criterios y comparativa honesta",
+    description: "Elige IA para programar: calidad de código, contexto de proyecto, integración (IDE, CLI, web), privacidad, coste, modelos disponibles, latencia. Preguntas clave para tu caso. Sin sesgos de marca.",
+    h1: "Cómo elegir una IA para programar",
+    intro: [
+      "No hay 'mejor IA' universal: hay la mejor para TU caso. Criterios: 1) Calidad en TU stack (prueba con tu código real), 2) Contexto: ¿ve tu proyecto entero o solo archivo?, 3) Integración: ¿dónde programa? (IDE, CLI, web, móvil), 4) Privacidad: ¿tus datos entrenan modelos?, 5) Coste: suscripción vs créditos vs local, 6) Modelos: ¿acceso a mejores modelos (Claude, GPT-4, especializados)?.",
+      "Numination Coder: contexto de proyecto completo, web + apps nativas, sin entrenamiento con tus datos, créditos por uso (2.000 gratis), modelos top accesibles."
+    ],
+    prerequisites: [
+      "Tener código propio para probar (archivo real de tu proyecto)",
+      "Definir qué valoras más: calidad, privacidad, coste, integración",
+      "Cuenta en Numination para probar el Coder gratis"
+    ],
+    steps: [
+      "Define tu prioridad: calidad código > coste, o privacidad > comodidad, o contexto proyecto > velocidad.",
+      "Prueba con TU código: abre un archivo real en cada candidato. Pide: 'Refactoriza', 'Escribe tests', 'Explica este bug'. Compara.",
+      "Verifica contexto: ¿la IA ve imports, tipos, configs del proyecto? ¿O alucina rutas?",
+      "Comprueba integración: ¿funciona en tu IDE? ¿CLI? ¿Web? ¿Móvil? ¿Offline?",
+      "Revisa privacidad y coste: ¿tus datos entrenan? ¿Suscripción fija o pay-per-use? ¿Modelo local?"
+    ],
+    examplePrompt: "Tengo este archivo TypeScript (pega tu código). Haz: 1) Refactor a clean architecture, 2) Añade tests Vitest, 3) Explica decisiones. Quiero ver calidad de código, si usa mi contexto y si alucina imports.",
+    mistakes: [
+      {
+        title: "Confiar en benchmarks genéricos sin probar tu código",
+        description: "Benchmarks usan problemas estándar. Tu código real tiene librerías, tipos, patrones propios. Haz 'test drive' de 30 min con tarea real antes de decidir."
+      },
+      {
+        title: "Ignorar el contexto de proyecto",
+        description: "Sin indexado de codebase, la IA alucina imports y tipos. Para codebases reales, el contexto de proyecto (indexado) es obligatorio. Verifica que el IDE lo tenga."
+      },
+      {
+        title: "Elegir solo por precio o marca",
+        description: "El mejor IA es el que se adapta a TU flujo. Prueba 30 min con tu código real: abre un archivo, pide refactor, test, explicación. Compara la experiencia real, no la landing page."
+      }
+    ],
+    numinationHelp: "Numination Coder: contexto proyecto completo, web + apps nativas (Win/Linux/Android/iOS), privacidad (no entrenamiento), créditos por uso (2.000 gratis), modelos top. Pruébalo en chat.numination.app/coder.",
+    faq: [
+      {
+        question: "¿Qué modelo de IA usa Numination?",
+        answer: "Acceso a modelos de última generación (familia Claude, GPT-4, especializados code). Eliges según tarea: rápido/barato vs potente/caro."
+      },
+      {
+        question: "¿Puedo usar modelo local (Ollama, LM Studio) con Numination?",
+        answer: "En roadmap. Actualmente modelos en la nube para calidad y latencia óptimas sin requerir GPU local."
+      },
+      {
+        question: "¿Hay versión enterprise/equipos?",
+        answer: "En desarrollo: workspace compartido, políticas privacidad, SSO, facturación centralizada, auditoría. Contacta para early access."
+      },
+      {
+        question: "¿Cómo comparo calidad de código entre IAs?",
+        answer: "Usa el mismo archivo real en cada una. Pide: refactor, tests, explicación. Compara: ¿compila? ¿pasan tests? ¿respeta mis tipos? ¿alucina imports?"
+      }
+    ]
+  },
+  {
+    slug: "verificar-respuestas-ia",
+    title: "Cómo verificar las respuestas de una IA | Anti-alucinación práctica",
+    description: "Verifica respuestas de IA: cita fuentes, cross-check, prueba código, validación lógica, red teaming. Checklist: hechos, código, matemáticas, referencias. Cuándo confiar y cuándo dudar.",
+    h1: "Cómo verificar las respuestas de una IA",
+    intro: [
+      "La IA alucina: inventa hechos, cita papers inexistentes, escribe código que no compila, da matemáticas rotas. Verificar no es opcional. Checklist práctico: 1) Hechos: exige cita + verifica en fuente. 2) Código: ejecuta en sandbox (Coder). 3) Matemáticas: recalcula con Python/calculadora. 4) Lógica: pide razonamiento paso a paso (CoT) y verifica cada paso. 5) Consistencia: '¿Esto contradice tu respuesta anterior?'.",
+      "En Numination, el Coder ejecuta código al instante. El chat pide citas y razonamiento CoT por defecto."
+    ],
+    prerequisites: [
+      "Respuesta de IA a verificar",
+      "Acceso a fuentes primarias (docs oficiales, papers, código fuente)",
+      "Coder de Numination o entorno de ejecución para código",
+      "Calculadora/Python para matemáticas"
+    ],
+    steps: [
+      "Hechos (cifras, fechas, nombres): 'Cita fuente exacta (URL, paper, página)'. Verifica en fuente primaria.",
+      "Código: copia al Coder, ejecuta. Si falla, pega error -> la IA arregla. Repite hasta pasar.",
+      "Matemáticas: 'Genera código Python para verificar este cálculo'. Ejecuta en Coder.",
+      "Referencias (papers, docs, leyes): 'Dame DOI / URL oficial / artículo exacto'. Busca en Google Scholar / web oficial.",
+      "Lógica: 'Razonamiento paso a paso (Chain-of-Thought)'. Verifica cada inferencia."
+    ],
+    examplePrompt: "La IA dice: 'React 19 usa concurrent features por defecto'. Verifica:\n1. Busca en docs oficiales de React 19\n2. Cita la sección exacta\n3. Si no existe, corrige la afirmación",
+    mistakes: [
+      {
+        title: "Confiar en la estructura, no en el contenido",
+        description: "La IA acierta patrones, falla en detalles. Regla: confía en la estructura, verifica el contenido."
+      },
+      {
+        title: "No ejecutar código generado",
+        description: "Tests que pasan > 'te aseguro que funciona'. Para código: pide tests + ejecuta."
+      },
+      {
+        title: "No hacer red teaming a la propia respuesta",
+        description: "Pide: 'Ataca tu respuesta anterior: ¿dónde falla? ¿qué asunciones son frágiles?'. La IA encuentra sus propios huecos."
+      }
+    ],
+    numinationHelp: "Numination Coder = sandbox de verificación instantánea. Ejecutas código, pruebas, cálculos en la terminal integrada. Chat pide CoT y citas. Verificas sin salir de la app.",
+    faq: [
+      {
+        question: "¿La IA puede auto-verificarse?",
+        answer: "Parcial. 'Critica tu respuesta anterior' ayuda, pero no sustituye verificación externa (ejecución, fuente primaria)."
+      },
+      {
+        question: "¿Herramientas para fact-checking automático?",
+        answer: "Existen (Consensus, Elicit, Perplexity con citations), pero para decisiones críticas: verificación manual en fuente primaria."
+      },
+      {
+        question: "¿Umbral de confianza: cuándo aceptar sin verificar?",
+        answer: "Tareas de bajo riesgo (ideas, borradores, refactor simple con tests). Alto riesgo (prod, legal, médico, financiero, seguridad): verifica siempre."
+      },
+      {
+        question: "¿Cómo detecto alucinación en citas de papers?",
+        answer: "Pide DOI/URL. Busca en Google Scholar. Si no existe, la IA lo inventó. 'Cita paper real sobre X' fuerza a la IA a buscar de verdad."
+      }
+    ]
+  },
+  {
+    slug: "privacidad-ia",
+    title: "Privacidad al usar IA: qué debes saber | Datos, entrenamiento, soberanía",
+    description: "Privacidad en IA: qué datos se envían, si entrenan modelos, retención, cumplimiento GDPR, opciones locales, enterprise. Numination: no entrenamiento, datos tuyos, borrado bajo demanda, apps nativas sandbox.",
+    h1: "Privacidad al usar IA",
+    intro: [
+      "Usar IA envía tus prompts (y a veces contexto) a servidores de inferencia. Riesgos: entrenamiento con tus datos, retención indefinida, acceso por proveedor/subprocesadores, fuga en logs, jurisdicciones (EE.UU. Cloud Act). Mitigaciones: no envíes secretos/PII, usa modo incógnito/ephemeral, elige proveedores con 'no training' contractual, evalúa modelos locales (Ollama) para datos sensibles.",
+      "Numination: no usa tus datos para entrenar. Historial y proyectos son tuyos. Borrado bajo demanda. Modo incógnito = cero persistencia. Apps nativas con sandbox local."
+    ],
+    prerequisites: [
+      "Clasificar tus datos: público, interno, confidencial, secreto (claves, PII, código propietario)",
+      "Entender qué envías en cada prompt",
+      "Cuenta en Numination para usar modo incógnito y borrado",
+      "Opcional: Ollama/LM Studio para modelo 100% local"
+    ],
+    steps: [
+      "Clasifica tus datos: público, interno, confidencial, secreto (claves, PII, código propietario).",
+      "Regla: nunca pegues secretos (API keys, passwords, tokens) en chat. Usa variables de entorno / secret managers.",
+      "Elige proveedor: 'no training' en términos (Numination, Anthropic API, OpenAI API enterprise). Evita chat web gratuito para datos sensibles.",
+      "Usa modos efímeros: incógnito en Numination, chat temporal en otros. Sin historial = sin riesgo de fuga posterior.",
+      "Para máximo control: modelos locales (Ollama, LM Studio) en tu máquina. Sin red, sin proveedor externo."
+    ],
+    examplePrompt: "Tengo este código con API key hardcodeada (pega código).\n1. Identifica el secreto\n2. Muestra cómo moverlo a variable de entorno\n3. Explica por qué no pegar secretos en chat con IA",
+    mistakes: [
+      {
+        title: "Pegar secretos reales en chat con IA",
+        description: "API keys, passwords, tokens, conexión BD, JWTs, claves SSH, certificados. Nunca. Usa placeholders: process.env.API_KEY. La IA entiende el patrón."
+      },
+      {
+        title: "Creer que 'no training' = privacidad total",
+        description: "'No training' evita que tus datos entrenen el modelo base. Pero el proveedor ve el prompt en inferencia (logs, subprocesadores, jurisdicción). Para datos muy sensibles, usa modelo local."
+      },
+      {
+        title: "No revisar retención y subprocesadores",
+        description: "¿Cuánto guardan logs? ¿Puedes pedir borrado? ¿Certifican borrado? ¿Subprocesadores (AWS, GCP, Azure) cumplen GDPR? Lee DPA y política de privacidad."
+      }
+    ],
+    numinationHelp: "Numination: no entrenamiento con tus datos. Historial y proyectos tuyos (borrado bajo demanda). Modo incógnito = cero persistencia. Apps nativas sandbox. 2.000 créditos gratis.",
+    faq: [
+      {
+        question: "¿Mis conversaciones en Numination se usan para entrenar modelos?",
+        answer: "No. Explícito en términos: tus conversaciones, código, proyectos y archivos no se usan para entrenar modelos de IA."
+      },
+      {
+        question: "¿Puedo borrar todo mi historial de golpe?",
+        answer: "Sí. Ajustes > Datos > Borrar todo mi historial. O usa solo hilos incógnito para cero persistencia por diseño."
+      },
+      {
+        question: "¿Dónde se alojan los datos de Numination?",
+        answer: "Infraestructura cloud en UE (GCP/AWS EU regions). Cumplimiento GDPR. DPA disponible para empresas."
+      },
+      {
+        question: "¿Qué pasa con mis datos si cierro la cuenta?",
+        answer: "Se borran según política de retención (configurable). Puedes exportar todo antes: Ajustes > Datos > Exportar."
+      }
+    ]
+  },
+  {
+    slug: "preguntas-frecuentes-numination",
+    title: "Preguntas frecuentes sobre Numination | FAQ oficial",
+    description: "FAQ oficial de Numination: qué es, precios, plataformas, privacidad, sincronización, modelos, límites, soporte, roadmap. Respuestas directas, sin marketing. Actualizado continuamente.",
+    h1: "Preguntas frecuentes sobre Numination",
+    intro: [
+      "Esta FAQ cubre las dudas más comunes sobre Numination. Respuestas directas, sin rodeos. Se actualiza con cada release. Si no está tu pregunta, abre un hilo en el chat de soporte o email a soporte@numination.app.",
+      "Numination = chat IA + Coder + proyectos + memoria + apps nativas. Una cuenta, una factura, 2.000 créditos gratis al empezar."
+    ],
+    prerequisites: [
+      "Cuenta en Numitation (gratis, 2.000 créditos al crear)",
+      "Navegador moderno o app nativa",
+      "Si no está tu duda: support@numination.app"
+    ],
+    steps: [
+      "Lee las preguntas por categorías (abajo). Usa búsqueda del navegador (Ctrl+F) para términos clave.",
+      "Si tu duda no está aquí, pregunta en el chat de Numination: la IA de soporte accede a docs y FAQ en tiempo real.",
+      "Para temas de facturación/cuenta: email a facturacion@numination.app.",
+      "Para bugs/feedback: botón 'Reportar' en la app o GitHub Issues (repo público).",
+      "Roadmap público: numination.app/roadmap (próximas features, votos de usuarios, ETAs)."
+    ],
+    examplePrompt: "¿Cómo funciona la sincronización entre dispositivos en Numination?",
+    mistakes: [
+      {
+        title: "Asumir que todo está en la FAQ",
+        description: "La FAQ cubre lo frecuente. Casos edge, bugs, dudas específicas: usa el chat de soporte o email. Responden humanos en horario laboral, IA 24/7."
+      },
+      {
+        title: "No verificar versión de la FAQ",
+        description: "La FAQ se actualiza con cada release. Lee la fecha de actualización. Lo que era verdad en v1.0 puede cambiar en v1.5."
+      },
+      {
+        title: "Confundir roadmap con promesa",
+        description: "Roadmap = intención, no compromiso. Features pueden moverse, cortarse, re-priorizarse. Votos de usuarios influyen, no garantizan."
+      }
+    ],
+    numinationHelp: "Numination une chat, Coder, proyectos, memoria y apps nativas en una cuenta. 2.000 créditos gratis. Soporte real por email y chat. Roadmap público.",
+    faq: [
+      {
+        question: "¿Qué es Numination?",
+        answer: "Plataforma que une chat con IA, editor de código con IA (Coder), proyectos con contexto, memoria persistente y apps nativas multiplataforma. Una cuenta para todo."
+      },
+      {
+        question: "¿Cómo creo mi cuenta?",
+        answer: "Entra a chat.numination.app, clic en 'Registrarse'. Email + contraseña, o GitHub/Google. Verificas email y edad (18+). Recibes 2.000 créditos gratis al instante."
+      },
+      {
+        question: "¿Qué son los créditos?",
+        answer: "Unidad de consumo de IA. Cada mensaje gasta créditos según tokens (entrada + salida). 2.000 gratis al registrarte. Se recargan comprando paquetes. No caducan."
+      },
+      {
+        question: "¿Hay suscripción mensual?",
+        answer: "No. Modelo pay-per-use: compras créditos cuando los necesitas. Sin renovación automática, sin compromiso."
+      },
+      {
+        question: "¿En qué plataformas funciona?",
+        answer: "Web (cualquier navegador), Windows (.exe), Linux (.AppImage/.deb), Android (Play Store/APK), iOS (App Store cuando esté disponible)."
+      },
+      {
+        question: "¿Mis datos se usan para entrenar IA?",
+        answer: "No. Tus conversaciones, código, proyectos y archivos no se usan para entrenar modelos."
+      },
+      {
+        question: "¿Cómo funciona la sincronización?",
+        answer: "Cuenta única. Proyectos, hilos, créditos, ajustes se sincronizan en tiempo real entre web, apps de escritorio y móvil."
+      },
+      {
+        question: "¿Qué modelos de IA están disponibles?",
+        answer: "Familia Claude (Sonnet, Opus), GPT-4o, modelos especializados code. Eliges por tarea: velocidad/coste vs potencia."
+      },
+      {
+        question: "¿Hay límite de proyectos / hilos / archivos?",
+        answer: "No hay límites duros. Límites blandos por créditos (tokens) y tamaño de contexto del modelo activo."
+      },
+      {
+        question: "¿Puedo usar Numination offline?",
+        answer: "Apps nativas: ves proyectos, archivos, historial offline. Chat y Coder requieren conexión para inferencia."
+      },
+      {
+        question: "¿Dónde reporto bugs o pido features?",
+        answer: "Botón 'Reportar' en la app, GitHub Issues, o email a soporte@numination.app. Roadmap público en numination.app/roadmap."
+      }
+    ]
+  },
+  {
+    slug: "empezar-ia-sin-experiencia",
+    title: "Cómo empezar a usar IA sin experiencia | Primeros pasos guiados",
+    description: "Empieza con IA sin saber nada: crea cuenta, primer prompt, entiende respuestas, itera, descubre casos de uso. Guía paso a paso sin jerga. Incluye ejercicios prácticos en Numination Coder.",
+    h1: "Cómo empezar a usar IA sin experiencia",
+    intro: [
+      "No necesitas saber programar, ni matemáticas, ni 'prompt engineering'. La IA te entiende en lenguaje natural. Empiezas: creas cuenta, escribes lo que necesitas como se lo pedirías a una persona, lees la respuesta, pides ajustes. En Numination, 2.000 créditos gratis te dan margen para explorar sin presión.",
+      "Esta guía te lleva de cero a uso útil en 15 minutos: cuenta, primer chat, entiendes tokens, descubres 3 casos de uso para tu día a día."
+    ],
+    prerequisites: [
+      "Navegador moderno (Chrome, Firefox, Safari, Edge)",
+      "Email o cuenta GitHub para registrarte",
+      "Curiosidad y disposición a probar"
+    ],
+    steps: [
+      "Cuenta: entra a chat.numination.app, regístrate (email/GitHub). Verás 2.000 créditos en la esquina.",
+      "Primer prompt: escribe 'Hola, ¿qué puedes hacer por mí?'. Lee la respuesta. No te preocupes por 'hacerlo bien'.",
+      "Entiende tokens: esquina superior derecha = créditos. Cada mensaje gasta unos cuantos. 2.000 = muchas conversaciones.",
+      "Descubre 3 usos: 1) 'Resumí este texto [pega texto]'. 2) 'Explícame [tema] como si tuviera 15 años'. 3) 'Ayúdame a redactar un email para [situación]'.",
+      "Itera: 'Más corto', 'Más formal', 'Dame 3 opciones', 'Corrige esto'. La IA se adapta.",
+      "Prueba el Coder: 'Escribe un script Python que me salude por nombre'. Ejecuta, modifica, aprende."
+    ],
+    examplePrompt: "No sé nada de IA. Quiero que me ayudes a organizar mi semana.\nMi input: 'Tengo reuniones lunes-miércoles 9-13h, gym martes/jueves 19h, quiero estudiar 1h/día, dormir 8h'.\nTu output: horario semanal con bloques, buffer, recordatorios.",
+    mistakes: [
+      {
+        title: "Pensar que hay prompts 'mágicos'",
+        description: "No los hay. Habla natural. Si no te entiende, reformula como lo harías con una persona."
+      },
+      {
+        title: "No usar modo incógnito para pruebas",
+        description: "Pruebas raras, datos sensibles, experimentos: usa incógnito (icono gafas). No guarda historial, no consume memoria de proyecto, desaparece al cerrar."
+      },
+      {
+        title: "Rendirse ante la primera respuesta imperfecta",
+        description: "La IA itera. 'Más corto', 'Cámbialo', 'Explícamelo de otra forma', 'Pon ejemplo'. Cada vuelta mejora. No esperes perfección en el primer tiro."
+      }
+    ],
+    numinationHelp: "Numination te da 2.000 créditos gratis, chat natural, Coder para código, apps nativas. Sin curva de aprendizaje: hablas, la IA responde, iteras. Soporte real si te atascas.",
+    faq: [
+      {
+        question: "¿Necesito tarjeta de crédito para registrarme?",
+        answer: "No. Registro gratis con email o GitHub. 2.000 créditos instantáneos. Tarjeta solo si compras más créditos después."
+      },
+      {
+        question: "¿Puedo romper algo probando?",
+        answer: "No. El chat solo genera texto. El Coder corre en sandbox aislado. Nada afecta tu máquina ni datos reales."
+      },
+      {
+        question: "¿Dónde pido ayuda si me quedo atascado?",
+        answer: "Botón 'Ayuda' en la app -> chat de soporte (humano en horario laboral, IA 24/7). Email: soporte@numination.app."
+      },
+      {
+        question: "¿Puedo usar Numination en mi móvil?",
+        answer: "Sí. Web en navegador, app Android (Play Store/APK), iOS (App Store próximamente). Misma cuenta, sincronizado."
+      }
+    ]
   }
 ];
 

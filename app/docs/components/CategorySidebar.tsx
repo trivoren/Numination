@@ -9,6 +9,7 @@ import {
   ensureFilterState,
   setCategoryFilter,
 } from "./docs-filter";
+import { urls } from "@/app/shared/lib/urls";
 
 interface CategorySidebarProps {
   categories: ReadonlyArray<CategorySummary>;
@@ -64,7 +65,7 @@ export default function CategorySidebar({
           <span className={styles.categoryCount}>{total}</span>
         </button>
       ) : (
-        <Link className={className(selected === null)} href="/docs">
+        <Link className={className(selected === null)} href={urls.docs}>
           <span>Todas</span>
           <span className={styles.categoryCount}>{total}</span>
         </Link>
@@ -93,7 +94,7 @@ export default function CategorySidebar({
           <Link
             key={category.id}
             className={className(active)}
-            href={`/docs?categoria=${category.id}`}
+            href={`${urls.docs}?categoria=${category.id}`}
           >
             {content}
           </Link>

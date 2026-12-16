@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import numinationLogo from "../../assets/numination.webp";
 import styles from "./StatusTopbar.module.css";
+import { urls } from "@/app/shared/lib/urls";
 
 type StatusTopbarProps = {
   active?: "status";
@@ -28,7 +29,7 @@ export default function StatusTopbar({ active }: StatusTopbarProps) {
 
       <nav className={styles.nav} aria-label="Navegación de estado">
         <Link
-          href="/status"
+          href={urls.status}
           className={`${styles.navLink} ${statusActive ? styles.navLinkActive : ""}`}
           aria-current={statusActive ? "page" : undefined}
         >
@@ -56,7 +57,7 @@ export default function StatusTopbar({ active }: StatusTopbarProps) {
         </summary>
         <nav className={styles.menuPanel} aria-label="Navegación de estado móvil">
           <Link
-            href="/status"
+            href={urls.status}
             className={`${styles.menuItem} ${statusActive ? styles.menuItemActive : ""}`}
             aria-current={statusActive ? "page" : undefined}
           >

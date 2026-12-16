@@ -4,6 +4,7 @@ import type { LegalDocument } from "../lib/legal";
 import { LegalSection } from "./LegalSection";
 import s from "@/app/landing/landing.module.css";
 import styles from "./legal.module.css";
+import { urls } from "@/app/shared/lib/urls";
 
 type LegalLayoutProps = {
   document: LegalDocument;
@@ -40,8 +41,8 @@ export function LegalLayout({ document }: LegalLayoutProps) {
         <nav aria-label="Principal">
           <Link href="/#funciones">Funciones</Link>
           <Link href="/#planes">Planes</Link>
-          <Link href="/docs">Docs</Link>
-          <Link href="/status">Estado</Link>
+          <Link href={urls.docs}>Docs</Link>
+          <Link href={urls.status}>Estado</Link>
         </nav>
         <Link href="/downloads" className={s.pill}>
           Descargas
@@ -106,8 +107,8 @@ export function LegalLayout({ document }: LegalLayoutProps) {
 
       <footer className={s.footer}>
         <strong>Numination</strong>
-        <Link href="/docs">Documentación</Link>
-        <Link href="/status">Estado</Link>
+        <Link href={urls.docs}>Documentación</Link>
+        <Link href={urls.status}>Estado</Link>
         <Link href="/legal/privacy">Privacidad</Link>
         <Link href="/legal/terms">Términos</Link>
       </footer>

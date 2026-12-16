@@ -1,5 +1,6 @@
 import Link from "next/link";
 import s from "./landing/landing.module.css";
+import { urls } from "@/app/shared/lib/urls";
 
 export default function NotFound() {
   return (
@@ -16,7 +17,7 @@ export default function NotFound() {
           <Link href="/#funciones">Funciones</Link>
           <Link href="/#planes">Planes</Link>
           <Link href="/#preguntas">Preguntas</Link>
-          <Link href="/docs">Docs</Link>
+          <Link href={urls.docs}>Docs</Link>
         </nav>
         <Link href="/downloads" className={s.pill}>Descargas</Link>
       </header>
@@ -38,8 +39,8 @@ export default function NotFound() {
 
       <footer className={s.footer}>
         <strong>Numination</strong>
-        <Link href="/docs">Documentación</Link>
-        <Link href="/status">Estado</Link>
+        <Link href={urls.docs}>Documentación</Link>
+        <Link href={urls.status}>Estado</Link>
         <Link href="/legal/privacy">Privacidad</Link>
         <Link href="/legal/terms">Términos</Link>
       </footer>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import styles from "./status.module.css";
+import { urls } from "@/app/shared/lib/urls";
 
 export const metadata: Metadata = {
   title: "No encontrado · Estado",
@@ -10,11 +11,11 @@ export default function StatusNotFound() {
   return (
     <div className={styles.page}>
       <header className={styles.topbar}>
-        <Link href="/status" className={styles.brand}>
+        <Link href={urls.status} className={styles.brand}>
           <span className={styles.brandMark} aria-hidden />
           Numination Status
         </Link>
-        <Link href="/" className={styles.subscribe}>
+        <Link href={urls.landing} className={styles.subscribe}>
           Inicio
         </Link>
       </header>
@@ -28,16 +29,16 @@ export default function StatusNotFound() {
           Esta ruta de estado no existe.
         </p>
         <p>
-          <Link href="/status" style={{ color: "#3d8b40", fontWeight: 600 }}>
+          <Link href={urls.status} style={{ color: "#3d8b40", fontWeight: 600 }}>
             Volver al estado de servicios →
           </Link>
         </p>
       </main>
 
       <footer className={styles.footer}>
-        <Link href="/">Numination</Link>
-        <Link href="/docs">Docs</Link>
-        <Link href="/status">Status</Link>
+        <Link href={urls.landing}>Numination</Link>
+        <Link href={urls.docs}>Docs</Link>
+        <Link href={urls.status}>Status</Link>
       </footer>
     </div>
   );

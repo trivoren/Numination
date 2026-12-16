@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { fetchAllStatus, type ServiceStatus, type StatusState } from "./lib/health";
 import styles from "./status.module.css";
+import { urls } from "@/app/shared/lib/urls";
 
 export const metadata: Metadata = {
   title: "Estado",
@@ -112,8 +113,8 @@ export default async function StatusPage() {
         </Link>
         <nav className={styles.navPills} aria-label="Principal">
           <Link href="/#funciones">Funciones</Link>
-          <Link href="/docs">Docs</Link>
-          <Link href="/status">Estado</Link>
+          <Link href={urls.docs}>Docs</Link>
+          <Link href={urls.status}>Estado</Link>
         </nav>
         <Link href="/downloads" className={styles.subscribe}>
           Descargas
@@ -176,8 +177,8 @@ export default async function StatusPage() {
 
       <footer className={styles.footer}>
         <strong>Numination</strong>
-        <Link href="/docs">Docs</Link>
-        <Link href="/status">Estado</Link>
+        <Link href={urls.docs}>Docs</Link>
+        <Link href={urls.status}>Estado</Link>
         <Link href="/legal/privacy">Privacidad</Link>
         <Link href="/legal/terms">Términos</Link>
       </footer>

@@ -57,7 +57,7 @@ export default function DocsNotFound() {
           </p>
 
           <div className={styles.notFoundActions}>
-            <Link className={styles.notFoundPrimary} href="/docs">
+            <Link className={styles.notFoundPrimary} href={urls.docs}>
               Ver toda la documentación
               <svg
                 aria-hidden="true"

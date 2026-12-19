@@ -4,36 +4,41 @@ import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 import s from "../landing.module.css";
 
-type Theme = "dark" | "light";
+type Theme = "light" | "dark";
+
+function getPreferred(): Theme {
+  if (typeof window === "undefined") return "light";
+  const saved = localStorage.getItem("numination-theme") as Theme | null;
+  if (saved === "light" || saved === "dark") return saved;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>("light");
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const stored = (localStorage.getItem("numination-theme") as Theme | null) || "dark";
-    setTheme(stored);
-    document.documentElement.dataset.theme = stored;
+    const t = getPreferred();
+    setTheme(t);
+    document.documentElement.setAttribute("data-theme", t);
     setReady(true);
   }, []);
 
-  const toggle = () => {
+  function toggle() {
     const next: Theme = theme === "dark" ? "light" : "dark";
     setTheme(next);
-    document.documentElement.dataset.theme = next;
+    document.documentElement.setAttribute("data-theme", next);
     localStorage.setItem("numination-theme", next);
-  };
-
-  if (!ready) {
-    return <button type="button" className={s.themeBtn} aria-label="Cambiar tema" disabled />;
   }
+
+  if (!ready) return <span className={s.themeBtn} aria-hidden />;
 
   return (
     <button
       type="button"
       className={s.themeBtn}
       onClick={toggle}
-      aria-label={theme === "dark" ? "Cambiar a tema claro" : "Cambiar a tema oscuro"}
+      aria-label={theme === "dark" ? "Tema claro" : "Tema oscuro"}
     >
       {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
     </button>

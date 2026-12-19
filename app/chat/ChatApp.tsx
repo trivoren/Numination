@@ -1,13 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   Menu,
   Plus,
   Folder,
-  Users,
   Paperclip,
   Plug,
   Bell,
@@ -28,11 +27,22 @@ import {
 import styles from "./chat.module.css";
 
 const SUGGESTIONS = [
-  "Busca un libro",
-  "Explícame un concepto",
-  "Planea mi semana",
-  "Mejora este texto",
-  "Revisa mi código",
+  {
+    title: "Explicar un concepto",
+    desc: "Desglosa temas complejos de forma clara",
+  },
+  {
+    title: "Planificar un proyecto",
+    desc: "Estructura fases, metas y entregables",
+  },
+  {
+    title: "Redactar un correo",
+    desc: "Crea mensajes profesionales al instante",
+  },
+  {
+    title: "Resumir un texto",
+    desc: "Extrae las ideas clave en segundos",
+  },
 ];
 
 export function ChatApp() {
@@ -62,16 +72,20 @@ export function ChatApp() {
 
   const refreshChats = useCallback(async () => {
     setLoadingChats(true);
-    setError("");
     try {
       const list = await listChats();
       setChats(list);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "No se pudieron cargar los chats");
+      const msg = e instanceof Error ? e.message : "Error cargando chats";
+      if (msg === "UNAUTHENTICATED") {
+        router.replace("/auth/login?next=/chat");
+        return;
+      }
+      setError(msg);
     } finally {
       setLoadingChats(false);
     }
-  }, []);
+  }, [router]);
 
   useEffect(() => {
     if (ready) void refreshChats();
@@ -86,8 +100,7 @@ export function ChatApp() {
     setSidebarOpen(false);
     setError("");
     try {
-      const msgs = await listMessages(id);
-      setMessages(msgs);
+      setMessages(await listMessages(id));
     } catch (e) {
       setMessages([]);
       setError(e instanceof Error ? e.message : "No se pudieron cargar mensajes");
@@ -95,16 +108,10 @@ export function ChatApp() {
   }
 
   async function onNewChat() {
+    setActiveId(null);
+    setMessages([]);
     setError("");
-    try {
-      const chat = await createChat();
-      setChats((prev) => [chat, ...prev]);
-      setActiveId(chat.id);
-      setMessages([]);
-      setSidebarOpen(false);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "No se pudo crear el chat");
-    }
+    setSidebarOpen(false);
   }
 
   async function onSend(text?: string) {
@@ -115,7 +122,20 @@ export function ChatApp() {
     setError("");
     setInput("");
 
+    // Optimistic UI: no salir de la pantalla
+    setMessages((prev) => [
+      ...prev,
+      { id: `tmp-user-${Date.now()}`, role: "user", content },
+    ]);
+
     try {
+      const { data } = await supabase.auth.getSession();
+      if (!data.session) {
+        setError("Tu sesión expiró. Vuelve a iniciar sesión.");
+        setSending(false);
+        return;
+      }
+
       let chatId = activeId;
       if (!chatId) {
         const chat = await createChat(content.slice(0, 60));
@@ -124,31 +144,21 @@ export function ChatApp() {
         setChats((prev) => [chat, ...prev]);
       }
 
-      setMessages((prev) => [
-        ...prev,
-        { id: `tmp-${Date.now()}`, role: "user", content },
-      ]);
-
       const res = await sendMessage(chatId, content);
       if (res.messages) {
         setMessages(res.messages);
       } else {
-        const next: ChatMessage[] = [];
-        if (res.user) next.push(res.user);
-        if (res.assistant) next.push(res.assistant);
-        if (next.length) {
-          setMessages((prev) => {
-            const withoutTmp = prev.filter((m) => !m.id.startsWith("tmp-"));
-            return [...withoutTmp, ...next];
-          });
-        } else {
-          const msgs = await listMessages(chatId);
-          setMessages(msgs);
-        }
+        const msgs = await listMessages(chatId);
+        setMessages(msgs);
       }
       void refreshChats();
     } catch (e) {
-      setError(e instanceof Error ? e.message : "No se pudo enviar el mensaje");
+      const msg = e instanceof Error ? e.message : "No se pudo enviar";
+      if (msg === "UNAUTHENTICATED") {
+        setError("Tu sesión expiró. Vuelve a iniciar sesión.");
+      } else {
+        setError(msg);
+      }
     } finally {
       setSending(false);
     }
@@ -159,11 +169,6 @@ export function ChatApp() {
     router.replace("/auth/login");
   }
 
-  const title = useMemo(() => {
-    if (!activeId) return null;
-    return chats.find((c) => c.id === activeId)?.title || "Chat";
-  }, [activeId, chats]);
-
   if (!ready) {
     return (
       <div className={styles.page} style={{ alignItems: "center", justifyContent: "center" }}>
@@ -171,6 +176,8 @@ export function ChatApp() {
       </div>
     );
   }
+
+  const showHero = messages.length === 0 && !sending;
 
   return (
     <div className={styles.page}>
@@ -181,7 +188,7 @@ export function ChatApp() {
       <aside className={`${styles.sidebar} ${sidebarOpen ? styles.sidebarOpen : ""}`}>
         <div className={styles.sidebarHead}>
           <Link href="/" className={styles.brand}>
-            Numination
+            Numination.
           </Link>
         </div>
 
@@ -191,11 +198,13 @@ export function ChatApp() {
 
         <nav className={styles.nav}>
           <Link href="/chat"><Folder size={16} /> Proyectos</Link>
-          <Link href="/chat"><Users size={16} /> Chats compartidos</Link>
           <Link href="/chat"><Paperclip size={16} /> Artefactos</Link>
           <Link href="/chat"><Plug size={16} /> Conectores</Link>
           <Link href="/chat"><Bell size={16} /> Notificaciones</Link>
-          <Link href="/chat"><Coins size={16} /> Créditos</Link>
+          <Link href="/chat">
+            <Coins size={16} /> Créditos
+            <span className={styles.credits}>—</span>
+          </Link>
         </nav>
 
         <div className={styles.sectionLabel}>Chats</div>
@@ -217,9 +226,9 @@ export function ChatApp() {
         </div>
 
         <div className={styles.userBox}>
-          <div>{email}</div>
+          <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{email}</span>
           <button type="button" className={styles.menuBtn} onClick={logout} title="Salir">
-            <LogOut size={16} /> Salir
+            <LogOut size={16} />
           </button>
         </div>
       </aside>
@@ -234,31 +243,37 @@ export function ChatApp() {
           >
             <Menu size={20} />
           </button>
-          <span style={{ marginRight: "auto", fontWeight: 600 }}>{title}</span>
         </div>
 
         <div className={styles.content}>
           {error && (
             <p className={styles.emptyHint} style={{ color: "#b91c1c" }}>
-              {error}
+              {error}{" "}
+              {error.includes("sesión") && (
+                <Link href="/auth/login?next=/chat" style={{ color: "var(--accent)" }}>
+                  Iniciar sesión
+                </Link>
+              )}
             </p>
           )}
 
-          {messages.length === 0 && !sending ? (
+          {showHero ? (
             <>
-              <h1 className={styles.heroTitle}>¿Qué tienes en mente?</h1>
+              <div className={styles.logoMark}>N</div>
+              <h1 className={styles.heroTitle}>¿Qué vamos a resolver hoy?</h1>
               <p className={styles.heroSub}>
-                Pregunta, explora una idea o empieza algo nuevo.
+                Escribe una pregunta o empieza con una de estas ideas rápidas.
               </p>
               <div className={styles.chips}>
                 {SUGGESTIONS.map((s) => (
                   <button
-                    key={s}
+                    key={s.title}
                     type="button"
                     className={styles.chip}
-                    onClick={() => void onSend(s)}
+                    onClick={() => void onSend(s.title)}
                   >
-                    {s}
+                    <strong>{s.title}</strong>
+                    <span>{s.desc}</span>
                   </button>
                 ))}
               </div>
@@ -283,7 +298,7 @@ export function ChatApp() {
           <div className={styles.composer}>
             <textarea
               rows={1}
-              placeholder="Escribe un mensaje…"
+              placeholder="Escribe tu mensaje…"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => {
@@ -297,12 +312,13 @@ export function ChatApp() {
               type="button"
               className={styles.send}
               disabled={sending || !input.trim()}
-              onClick={() => onSend()}
+              onClick={() => void onSend()}
               aria-label="Enviar"
             >
               {sending ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} />}
             </button>
           </div>
+          <p className={styles.hint}>Enter para enviar · Shift + Enter salto de línea</p>
         </div>
       </section>
     </div>
